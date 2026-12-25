@@ -17,6 +17,7 @@ use std::{
 use tauri::ipc::Channel;
 use tempfile::NamedTempFile;
 mod film;
+mod migration;
 
 const INDEX: &str = "library.sqlite";
 const SCHEMA:&str="
@@ -36,6 +37,11 @@ COMMIT;";
 #[serde(tag = "action", rename_all = "camelCase")]
 pub enum Action {
     List,
+    Migrate,
+    FilmPack,
+    ExportRecord {
+        id: i64,
+    },
     Project {
         name: String,
     },
@@ -129,7 +135,7 @@ impl Store {
         let legacy = base.join("workspace-v1.json");
         if legacy.try_exists()? {
             let (folder, id): (PathBuf, String) = serde_json::from_reader(File::open(legacy)?)?;
-            let old = Self::open(folder, false)
+            let old = Self::open_index(folder, false)
                 .context("Reconnect the previous library to finish importing it.")?;
             ensure!(old.id == id, "Previous library identity changed.");
             let index = stage.path().join(INDEX);
@@ -159,6 +165,11 @@ impl Store {
         Self::open(root, false)
     }
     fn open(root: PathBuf, create: bool) -> Result<Self> {
+        let store = Self::open_index(root, create)?;
+        store.db.execute_batch(migration::TABLES)?;
+        Ok(store)
+    }
+    fn open_index(root: PathBuf, create: bool) -> Result<Self> {
         local_folder(&root)?;
         let index = root.join(INDEX);
         if create {
@@ -283,6 +294,16 @@ impl Store {
             [asset],
             |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
         )?;
+        self.export_blob(&name, &hash, size, folder, report)
+    }
+    fn export_blob(
+        &self,
+        name: &str,
+        hash: &str,
+        size: u64,
+        folder: &Path,
+        report: &Report,
+    ) -> Result<PathBuf> {
         ensure!(
             Path::new(&name).file_name() == Some(name.as_ref()) && !name.contains(':'),
             "Invalid filename"
@@ -293,7 +314,7 @@ impl Store {
             "A file with this name already exists. Choose another folder."
         );
         let mut temp = NamedTempFile::new_in(folder)?;
-        check(&self.blob(&hash)?, &hash, size, &mut temp, report)?;
+        check(&self.blob(hash)?, hash, size, &mut temp, report)?;
         temp.as_file().sync_all()?;
         temp.persist_noclobber(&target)?;
         Ok(target)
@@ -344,7 +365,7 @@ impl Store {
             |r| Ok((r.get(0)?, r.get(1)?)),
         )?;
         Ok(
-            json!({"id":self.id,"root":self.root,"projects":projects,"assets":assets,"bytes":bytes,"count":count,"free":fs2::available_space(&self.root)?}),
+            json!({"id":self.id,"root":self.root,"projects":projects,"assets":assets,"bytes":bytes,"count":count,"free":fs2::available_space(&self.root)?,"migration":self.migration_view()?}),
         )
     }
 }
@@ -520,16 +541,48 @@ pub async fn storage(
         );
         let mut result = json!({});
         match action {
-            Action::List => {
+            Action::List | Action::Migrate => {
                 let path = PathBuf::from(
                     std::env::var_os("APPDATA").context("Film data folder unavailable")?,
                 )
                 .join("com.deepaktiwari09.videoagentstudio/studio.sqlite");
-                if path.is_file() {
-                    result["errors"] = json!(store
-                        .sync_film(&path)
-                        .unwrap_or_else(|e| vec![format!("Film refresh failed: {e:#}")]));
+                let sound = PathBuf::from(
+                    std::env::var_os("LOCALAPPDATA").context("Sound data folder unavailable")?,
+                )
+                .join("io.github.deepaktiwari09.audioagentstudio/studio.sqlite");
+                let force = matches!(action, Action::Migrate);
+                let mut errors = vec![];
+                for (editor, file) in [("Film", path), ("Sound", sound)] {
+                    if !file.is_file() {
+                        continue;
+                    }
+                    if let Err(e) = store.migrate(editor, &file, force, &report) {
+                        errors.push(format!("{editor}: {e:#}"));
+                    }
                 }
+                if force && errors.is_empty() {
+                    result["message"] =
+                        json!("Checked available editor databases. Review imported records below.");
+                }
+                result["errors"] = json!(errors);
+            }
+            Action::FilmPack => {
+                let Some(file) = rfd::FileDialog::new()
+                    .add_filter("Verified Film pack", &["vagent"])
+                    .pick_file()
+                else {
+                    return Ok(Value::Null);
+                };
+                result["message"] = json!(store.pack_media(&file, &report)?);
+            }
+            Action::ExportRecord { id } => {
+                let Some(dir) = pick("Export a verified record") else {
+                    return Ok(Value::Null);
+                };
+                result["message"] = json!(format!(
+                    "Saved {}",
+                    store.export_record(id, &dir, &report)?.display()
+                ));
             }
             Action::Project { name } => result["project"] = json!(store.project(&name)?),
             Action::Assign {

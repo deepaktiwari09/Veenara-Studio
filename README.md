@@ -2,15 +2,20 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
-## 0.4.2 · One shared library
+## 0.5.0 · Film and Sound migration
 
-Studio keeps one library per Windows user under `%LOCALAPPDATA%\OpenSchooler\Veenara\Library`. Open **Library** to see saved Film projects automatically. Returning focus to the library or choosing **Refresh** reads Film's latest saved revision in read-only mode. Project assets, stories and clips become JSON records. Previously saved record bytes are retained. Film 0.96 identifies projects and stories by name, so renamed items can appear alongside previous records. This one-way index does not replace a Film backup. Global assets, external media, IndexedDB content and full revision history remain in Film.
+Studio keeps one library per Windows user under `%LOCALAPPDATA%\OpenSchooler\Veenara\Library`. Opening **Library**, returning focus or selecting **Refresh** checks Film then Sound, one at a time. **Editor history → Recheck sources** forces a full read. The migration is one-way: SQLite sources are opened read-only; each editor continues saving in its native format. Identical stored bytes share one SHA-256 file in the library. Studio keeps imported history after an editor prunes its local revisions.
+
+- **Film** (schema 2): each saved library revision retains its ID, time, label and original JSON, including global definitions and project dependencies. Current characters, stories and clips also appear as individual assets. Film 0.96 uses project and story names, so renamed items can appear alongside earlier records.
+- **Film media**: the editor's private IndexedDB is separate. For missing references choose **Collect and verify portable pack** in Film, then **Library → Editor history → Import Film pack** in Studio. Import checks the VAS1 manifest and SHA-256 of each 8 MiB chunk. **Export pack** assembles an independent `.vagent` from the original header and verified media. A pack only supplies its included files; older revisions may reference other media.
+- **Sound** (schema 3): projects, timeline snapshots, timeline media, speech recipes and parts, voice profiles and aliases, effects, voice changes, dubbing, transcripts, screenplays, productions and workflow checkpoints are imported. Audio bytes appear as original binary assets. A JSON record references its binary columns by SHA-256 and byte count. Settings, model files and agent jobs are excluded. Paths to external files remain references.
+- **Export JSON** writes one history record, not a standalone editor project. For a complete library copy keep the database and blobs together. A stamp is recorded after each successful editor pass. If a source changes during import, refresh again. Previously imported records remain accessible when an editor is unavailable.
 
 On first use Studio imports the last selected legacy workspace from `workspace-v1.json` if present, verifying the SQLite snapshot and each file before publishing the central library. Existing legacy folders are not deleted. Later opens always use the central library. **Settings → Open Studio on** can open the library at startup.
 
 1. Create a project or leave **All assets** selected. **Import files** copies files one at a time. Original files stay in place. Each successful import is committed separately.
 2. Expand **Projects and file details** to share an asset between projects. Removing a link keeps the asset in the library. Identical content under different names has separate entries but uses one stored copy. Changed content with the same filename creates another entry.
-3. **Verify library** checks SQLite integrity, references, byte lengths and SHA-256 hashes. **Export copy** verifies content before publishing a separate file outside the workspace. It never overwrites an existing file. Use exported copies with Film and Sound. Existing editor projects, histories and databases are not migrated in this release.
+3. **Verify library** checks SQLite integrity, references, byte lengths and SHA-256 hashes. **Export copy** verifies content before publishing a separate file outside the library. It never overwrites an existing file.
 
 The workspace contains Studio's `library.sqlite` (schema 1, stable workspace/project/asset IDs) and immutable `blobs/<first two hex digits>/<sha256>` files. Asset identity is scoped to a workspace. Studio writes and verifies new content before committing references, so an interrupted import may leave unreferenced files. There is no automatic purge. Keep the entire folder together; close Studio before copying it. AI model packages use the separate model registry.
 

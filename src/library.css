@@ -75,6 +75,21 @@
 .library details {
   margin-top: 0.75rem;
 }
+.history summary {
+  font-weight: 600;
+  color: var(--accent);
+}
+.history summary svg {
+  vertical-align: text-bottom;
+  margin-inline: 0.3rem;
+}
+.history .record {
+  padding: 0.8rem 0;
+  border-top: 1px solid #ececf4;
+}
+.history p {
+  margin: 0.75rem 0;
+}
 .library button:disabled {
   cursor: not-allowed;
 }

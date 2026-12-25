@@ -14,6 +14,8 @@ import {
   Search,
   ShieldCheck,
   Download,
+  History,
+  PackageOpen,
 } from "lucide-react";
 import "./library.css";
 
@@ -26,6 +28,18 @@ type Asset = {
   projects: string[];
 };
 type Data = {
+  migration: {
+    checked: string[];
+    missing: number;
+    records: {
+      id: number;
+      editor: string;
+      kind: string;
+      title: string;
+      added: number;
+      hash: string;
+    }[];
+  };
   id: string;
   root: string;
   bytes: number;
@@ -71,6 +85,8 @@ export function Library({
   const [bad, setBad] = useState<string[]>([]);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [limit, setLimit] = useState(50);
+  const [editor, setEditor] = useState("");
+  const [historyLimit, setHistoryLimit] = useState(15);
   async function run(action: string, params: Record<string, unknown> = {}) {
     setBusy("library");
     setMessage("");
@@ -129,6 +145,8 @@ export function Library({
     return () => window.removeEventListener("focus", refresh);
   }, [busy, data]);
   const selected = data?.projects.find((p) => p.id === project);
+  const history =
+    data?.migration.records.filter((r) => !editor || editor === r.editor) ?? [];
   const damagedHashes = new Set(bad);
   const matches =
     data?.assets.filter(
@@ -147,7 +165,7 @@ export function Library({
       <div className="row">
         <div>
           <h1>Shared library</h1>
-          <p>Saved Film projects appear here automatically.</p>
+          <p>Film and Sound projects update here when you return to Studio.</p>
         </div>
         <button disabled={busy} onClick={() => run("list")}>
           <RefreshCw size={16} />
@@ -169,7 +187,7 @@ export function Library({
             </span>
             <span>
               <Archive />
-              {count(data.count, "unique file")} · {size(data.bytes)}
+              {size(data.bytes)} including history
             </span>
             <span>
               <HardDrive />
@@ -180,6 +198,79 @@ export function Library({
               Verify library
             </button>
           </div>
+          <details className="history">
+            <summary>
+              <History size={17} /> Editor history ·{" "}
+              {count(data.migration.records.length, "record")}
+            </summary>
+            <p>
+              {data.migration.checked.length
+                ? `Imported from ${data.migration.checked.join(" and ")}. Originals stay in the editors.`
+                : "No editor database imported yet. Save a project and refresh."}
+            </p>
+            <div className="row filters">
+              <select
+                aria-label="Filter editor history"
+                value={editor}
+                onChange={(e) => {
+                  setEditor(e.target.value);
+                  setHistoryLimit(15);
+                }}
+              >
+                <option value="">All editors</option>
+                <option>Film</option>
+                <option>Sound</option>
+              </select>
+              <button disabled={busy} onClick={() => run("migrate")}>
+                <RefreshCw size={16} />
+                Recheck sources
+              </button>
+              <button disabled={busy} onClick={() => run("filmPack")}>
+                <PackageOpen size={16} />
+                Import Film pack
+              </button>
+            </div>
+            <p>
+              Film revisions include the saved library. For embedded media, use
+              Film’s “Collect and verify portable pack” and import the .vagent
+              file. Sound records reference their audio by SHA-256.
+            </p>
+            {history.slice(0, historyLimit).map((r) => (
+              <div className="row record" key={r.id}>
+                <div>
+                  <strong>{r.title}</strong>
+                  <small>
+                    {r.editor} · {r.kind} · Imported{" "}
+                    {new Date(r.added * 1000).toLocaleString()}
+                  </small>
+                </div>
+                {damagedHashes.has(r.hash) ? (
+                  <span role="alert">Damaged record</span>
+                ) : (
+                  <button
+                    disabled={busy}
+                    aria-label={`Export ${r.title}`}
+                    onClick={() => run("exportRecord", { id: r.id })}
+                  >
+                    <Download size={16} />
+                    {r.kind === "pack" ? "Export pack" : "Export JSON"}
+                  </button>
+                )}
+              </div>
+            ))}
+            {history.length > historyLimit && (
+              <button onClick={() => setHistoryLimit(historyLimit + 15)}>
+                Show older records
+              </button>
+            )}
+          </details>
+          {data.migration.missing > 0 && (
+            <p className="notice">
+              {count(data.migration.missing, "Film media reference")} still in
+              Film. Import a verified pack under Editor history to include the
+              media.
+            </p>
+          )}
         </section>
       )}
       {progress && (
