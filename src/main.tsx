@@ -5,6 +5,8 @@ import {
   ArrowUpRight,
   Boxes,
   LayoutGrid,
+  PanelLeftClose,
+  PanelLeftOpen,
   Settings,
   Download,
   Wrench,
@@ -219,6 +221,12 @@ function Artwork({ id }: { id: ProductId }) {
 }
 
 function Studio() {
+  const [collapsed, setCollapsed] = useState(() => {
+    const saved = localStorage.getItem("sidebarCollapsed");
+    return saved === null ? window.innerWidth < 990 : saved === "true";
+  });
+  const ToggleIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
+  const toggleLabel = collapsed ? "Expand sidebar" : "Collapse sidebar";
   const [page, setPage] = useState<"Applications" | "AI models" | "Settings">(
     () =>
       localStorage.getItem("startPage") === "AI models"
@@ -324,7 +332,23 @@ function Studio() {
           </div>
         </div>
       </header>
-      <nav className="sidebar" aria-label="Studio">
+      <nav
+        className={collapsed ? "sidebar collapsed" : "sidebar"}
+        aria-label="Studio"
+      >
+        <button
+          className="sidebar-toggle"
+          aria-label={toggleLabel}
+          title={toggleLabel}
+          aria-expanded={!collapsed}
+          onClick={() => {
+            setCollapsed(!collapsed);
+            localStorage.setItem("sidebarCollapsed", String(!collapsed));
+          }}
+        >
+          <ToggleIcon size={22} aria-hidden="true" />
+          {!collapsed && "Collapse"}
+        </button>
         {(
           [
             ["Applications", LayoutGrid],
@@ -334,20 +358,24 @@ function Studio() {
         ).map(([name, Icon]) => (
           <button
             key={name}
+            aria-label={name}
+            title={collapsed ? name : undefined}
             className={name === "Settings" ? "preferences" : undefined}
             aria-current={page === name ? "page" : undefined}
             disabled={!!busy}
             onClick={() => setPage(name)}
           >
             <Icon size={21} aria-hidden="true" />
-            {name}
+            {!collapsed && name}
           </button>
         ))}
         <button
           onClick={() => about.current?.showModal()}
+          aria-label="About"
+          title={collapsed ? "About" : undefined}
           aria-haspopup="dialog"
         >
-          <Info size={21} aria-hidden="true" /> About
+          <Info size={21} aria-hidden="true" /> {!collapsed && "About"}
         </button>
       </nav>
       {page !== "Applications" ? (

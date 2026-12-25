@@ -4,7 +4,7 @@ An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09
 
 ## 0.3.0 · Shared AI models
 
-Use the right sidebar to switch between **Applications** and **AI models**. At the bottom, **Settings** lets you choose the startup page and model download folder. **About** shows the version and dedication.
+Use the left sidebar to switch between **Applications** and **AI models**. The top button collapses the sidebar to icons or expands it again. Studio remembers your choice. At the bottom, **Settings** lets you choose the startup page and model download folder. **About** shows the version and dedication.
 
 Open **AI models** at any time or after installing an editor. **Minimal** leaves the editors app-only. **Recommended** selects core packages based on RAM and GPU/loader detection. **Complete** includes eight packages (30.39 GB before reuse); **Custom** lets you choose individual features. Hardware estimates are guidance, not an inference benchmark. Expand a package to inspect its location and pinned sources. Check upstream terms, including Fish Audio's restrictions on commercial and hosted use.
 
