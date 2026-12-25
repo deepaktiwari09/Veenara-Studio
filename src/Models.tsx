@@ -8,7 +8,6 @@ import {
   Captions,
   Cpu,
   Download,
-  FolderOpen,
   FolderSearch,
   HardDrive,
   Languages,
@@ -181,9 +180,9 @@ export function Models({
       return "Verification complete. Connect a package to Sound to use it in Film and Sound.";
     });
   }
-  async function choose(destination: boolean) {
+  async function choose() {
     await run(async () => {
-      await invoke("choose_folder", { destination });
+      await invoke("choose_folder");
       return "";
     });
   }
@@ -208,13 +207,7 @@ export function Models({
           <p>
             <code>{data?.root}</code>
           </p>
-          <p>
-            Changing this folder only affects new downloads. Existing models
-            stay in place.
-          </p>
-          <button disabled={busy} onClick={() => choose(true)}>
-            <FolderOpen size={17} /> Change folder
-          </button>
+          <p>Studio reuses verified existing models without copying them.</p>
         </section>
         {error && <p role="alert">{error}</p>}
       </main>
@@ -270,10 +263,7 @@ export function Models({
           <code>{data?.root}</code>
         </div>
         <div className="row">
-          <button disabled={busy} onClick={() => choose(true)}>
-            <FolderOpen size={16} /> Change folder
-          </button>
-          <button disabled={busy} onClick={() => choose(false)}>
+          <button disabled={busy} onClick={choose}>
             <FolderSearch size={16} /> Find existing
           </button>
         </div>
@@ -319,7 +309,7 @@ export function Models({
           </div>
           {lowSpace && (
             <p role="alert">
-              Not enough free space. Choose a different folder or fewer
+              Not enough free space. Free up disk space or choose fewer
               packages.
             </p>
           )}

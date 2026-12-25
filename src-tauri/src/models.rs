@@ -61,7 +61,13 @@ impl Library {
         if !file.try_exists()? {
             return Ok(Self::default());
         }
-        Ok(serde_json::from_reader(File::open(file)?)?)
+        let mut lib: Self = serde_json::from_reader(File::open(file)?)?;
+        if let Some(previous) = lib.destination.take() {
+            if !lib.sources.contains(&previous) {
+                lib.sources.push(previous);
+            }
+        }
+        Ok(lib)
     }
     fn save(&self, base: &Path) -> Result<()> {
         fs::create_dir_all(base)?;
@@ -72,9 +78,7 @@ impl Library {
         Ok(())
     }
     fn root(&self, base: &Path) -> PathBuf {
-        self.destination
-            .clone()
-            .unwrap_or_else(|| base.join("Models"))
+        base.join("Models")
     }
 }
 fn length(path: &Path) -> u64 {
@@ -252,18 +256,14 @@ pub async fn model_inventory() -> Result<Value, String> {
 }
 
 #[tauri::command]
-pub async fn choose_folder(app: tauri::AppHandle, destination: bool) -> Result<(), String> {
+pub async fn choose_folder(app: tauri::AppHandle) -> Result<(), String> {
     blocking(move||{
-        let Some(folder)=rfd::FileDialog::new().set_title(if destination {"Choose parent for Veenara Models"}else{"Choose existing model package or library"}).pick_folder() else {return Ok(())};
+        let Some(folder)=rfd::FileDialog::new().set_title("Find existing model files").pick_folder() else {return Ok(())};
         ensure!(plain(&folder) && matches!(folder.components().next(),Some(std::path::Component::Prefix(p)) if matches!(p.kind(),std::path::Prefix::Disk(_))),"Choose a local drive folder.");
         let _guard=manage::launch_guard(&app).map_err(|e|anyhow!(e))?;
         let base=home()?;
         let mut lib=Library::load(&base)?;
-        if destination {
-            let previous=lib.root(&base);
-            if !lib.sources.contains(&previous){lib.sources.push(previous);}
-            lib.destination=Some(folder.join("Veenara Models"));
-        } else if !lib.sources.contains(&folder) {lib.sources.insert(0,folder);}
+        if !lib.sources.contains(&folder) {lib.sources.insert(0,folder);}
         lib.save(&base)
     }).await
 }

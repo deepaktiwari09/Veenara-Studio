@@ -1,8 +1,7 @@
 use super::*;
 use std::collections::BTreeSet;
 
-// Film 0.96 stores the whole library in each revision. Only a project explicitly
-// selected in this workspace is copied, never global assets or other projects.
+// Each Film revision includes all projects. Index only changed revisions.
 const TABLES:&str="
 CREATE TABLE IF NOT EXISTS film_links(name TEXT PRIMARY KEY,project TEXT UNIQUE NOT NULL REFERENCES projects(id),revision INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS film_items(project TEXT NOT NULL REFERENCES projects(id),source TEXT NOT NULL,asset TEXT UNIQUE NOT NULL REFERENCES assets(id),PRIMARY KEY(project,source));
@@ -85,30 +84,23 @@ fn items(project: &Value) -> Result<Vec<Item>> {
     Ok(out)
 }
 impl Store {
-    pub(super) fn film_project(&self, name: &str) -> Result<String> {
-        Ok(self
-            .db
-            .query_row("SELECT project FROM film_links WHERE name=?", [name], |r| {
-                r.get(0)
-            })?)
-    }
-    pub(super) fn sync_film(
-        &mut self,
-        path: &Path,
-        selected: Option<&str>,
-    ) -> Result<(Vec<String>, Vec<String>)> {
+    pub(super) fn sync_film(&mut self, path: &Path) -> Result<Vec<String>> {
         let db = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
         ensure!(
             db.query_row("PRAGMA user_version", [], |r| r.get::<_, i64>(0))? == 2,
             "Unsupported Film database version."
         );
-        let (rev, raw): (i64, String) = db
+        use rusqlite::OptionalExtension;
+        let Some((rev, raw)) = db
             .query_row(
                 "SELECT id,data FROM revisions ORDER BY id DESC LIMIT 1",
                 [],
-                |r| Ok((r.get(0)?, r.get(1)?)),
+                |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)),
             )
-            .context("No saved Film revision")?;
+            .optional()?
+        else {
+            return Ok(vec![]);
+        };
         drop(db);
         let library: Value = serde_json::from_str(&raw)?;
         let projects = array(&library, "projects")?;
@@ -117,24 +109,20 @@ impl Store {
             .filter_map(|p| p["name"].as_str().map(str::to_owned))
             .collect::<Vec<_>>();
         let mut errors = vec![];
-        if let Some(name) = selected {
-            self.db.execute_batch(TABLES)?;
-            self.pull(projects, name, rev)?;
-        } else if self.db.table_exists(None, "film_links")? {
-            let mut stmt = self
-                .db
-                .prepare("SELECT name FROM film_links WHERE revision<>?")?;
-            let links = stmt
-                .query_map([rev], |r| r.get::<_, String>(0))?
-                .collect::<rusqlite::Result<Vec<_>>>()?;
-            drop(stmt);
-            for name in links {
-                if let Err(e) = self.pull(projects, &name, rev) {
-                    errors.push(format!("{name}: {e:#}"));
-                }
+        self.db.execute_batch(TABLES)?;
+        for name in names {
+            if self.db.query_row(
+                "SELECT EXISTS(SELECT 1 FROM film_links WHERE name=? AND revision=?)",
+                params![name, rev],
+                |r| r.get::<_, bool>(0),
+            )? {
+                continue;
+            }
+            if let Err(e) = self.pull(projects, &name, rev) {
+                errors.push(format!("{name}: {e:#}"));
             }
         }
-        Ok((names, errors))
+        Ok(errors)
     }
     fn pull(&mut self, projects: &[Value], name: &str, revision: i64) -> Result<()> {
         let mut matches = projects.iter().filter(|p| p["name"] == name);

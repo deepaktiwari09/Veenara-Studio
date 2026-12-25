@@ -36,11 +36,6 @@ COMMIT;";
 #[serde(tag = "action", rename_all = "camelCase")]
 pub enum Action {
     List,
-    LinkFilm {
-        name: String,
-    },
-    Create,
-    Open,
     Project {
         name: String,
     },
@@ -120,6 +115,49 @@ fn local_folder(dir: &Path) -> Result<()> {
     Ok(())
 }
 impl Store {
+    fn central(base: &Path, report: &Report) -> Result<Self> {
+        fs::create_dir_all(base)?;
+        let root = base.join("Library");
+        if root.try_exists()? {
+            return Self::open(root, false);
+        }
+        // Publish the library only after a consistent SQLite snapshot and all
+        // referenced files have been verified. Never follow the old pointer again.
+        let stage = tempfile::Builder::new()
+            .prefix("library-stage-")
+            .tempdir_in(base)?;
+        let legacy = base.join("workspace-v1.json");
+        if legacy.try_exists()? {
+            let (folder, id): (PathBuf, String) = serde_json::from_reader(File::open(legacy)?)?;
+            let old = Self::open(folder, false)
+                .context("Reconnect the previous library to finish importing it.")?;
+            ensure!(old.id == id, "Previous library identity changed.");
+            let index = stage.path().join(INDEX);
+            old.db.execute(
+                "VACUUM INTO ?",
+                [index.to_str().context("Invalid library location")?],
+            )?;
+            fs::create_dir(stage.path().join("blobs"))?;
+            let next = Self::open(stage.path().to_owned(), false)?;
+            let mut stmt = next.db.prepare("SELECT hash,bytes FROM blobs")?;
+            for row in stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, u64>(1)?)))? {
+                let (hash, size) = row?;
+                let path = next.blob(&hash)?;
+                fs::create_dir_all(path.parent().unwrap())?;
+                let mut file = File::create_new(path)?;
+                check(&old.blob(&hash)?, &hash, size, &mut file, report)?;
+                file.sync_all()?;
+            }
+            ensure!(
+                next.verify(report)?.is_empty(),
+                "Library transfer verification failed."
+            );
+        } else {
+            Self::open(stage.path().to_owned(), true)?;
+        }
+        fs::rename(stage.path(), &root)?;
+        Self::open(root, false)
+    }
     fn open(root: PathBuf, create: bool) -> Result<Self> {
         local_folder(&root)?;
         let index = root.join(INDEX);
@@ -136,7 +174,7 @@ impl Store {
                 && plain(&index)
                 && root.join("blobs").is_dir()
                 && plain(&root.join("blobs")),
-            "Choose a Veenara workspace containing library.sqlite and blobs."
+            "Library index or blob folder is missing or invalid."
         );
         let db = Connection::open_with_flags(index, OpenFlags::SQLITE_OPEN_READ_WRITE)?;
         db.execute_batch("PRAGMA trusted_schema=OFF; PRAGMA foreign_keys=ON;")?;
@@ -147,7 +185,7 @@ impl Store {
         let version: i64 = db.query_row("PRAGMA user_version", [], |r| r.get(0))?;
         ensure!(
             app == 1447382610 && version == 1,
-            "Unknown workspace or unsupported schema version."
+            "Unknown library or unsupported schema version."
         );
         let id = db.query_row("SELECT id FROM workspace", [], |r| r.get(0))?;
         Ok(Self { root, db, id })
@@ -184,7 +222,7 @@ impl Store {
             .context("Unsupported filename")?;
         ensure!(
             !path.canonicalize()?.starts_with(self.root.canonicalize()?),
-            "Choose files outside the workspace."
+            "Choose files outside the library."
         );
         // Hash first: a duplicate must not need another file's worth of free space.
         let (hash, size) = stream(path, &mut std::io::sink(), report)?;
@@ -195,7 +233,7 @@ impl Store {
         } else {
             ensure!(
                 fs2::available_space(&self.root)? >= size.saturating_add(1024 * 1024),
-                "Not enough space in the workspace for {name}."
+                "Not enough space in the library for {name}."
             );
             fs::create_dir_all(target.parent().unwrap())?;
             let mut temp = NamedTempFile::new_in(self.root.join("blobs"))?;
@@ -238,7 +276,7 @@ impl Store {
             !folder
                 .canonicalize()?
                 .starts_with(self.root.canonicalize()?),
-            "Export outside the workspace."
+            "Export outside the library."
         );
         let (name, hash, size): (String, String, u64) = self.db.query_row(
             "SELECT name,hash,bytes FROM assets JOIN blobs USING(hash) WHERE id=?",
@@ -266,7 +304,7 @@ impl Store {
             .query_row("PRAGMA integrity_check", [], |r| r.get(0))?;
         ensure!(
             status == "ok" && !self.db.prepare("PRAGMA foreign_key_check")?.exists([])?,
-            "Workspace database integrity check failed."
+            "Library database integrity check failed."
         );
         let mut stmt = self.db.prepare("SELECT hash,bytes FROM blobs")?;
         let mut bad = vec![];
@@ -320,6 +358,36 @@ mod tests {
     use super::*;
     fn quiet(_: &str, _: u64, _: u64) {}
     #[test]
+    fn one_library_after_upgrade_and_on_fresh_install() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let base = tmp.path().join("central");
+        let old = tmp.path().join("old");
+        fs::create_dir(&old)?;
+        let mut s = Store::open(old.clone(), true)?;
+        let project = s.project("Old")?;
+        let file = tmp.path().join("take.wav");
+        fs::write(&file, b"take")?;
+        s.import(&file, Some(&project), &quiet)?;
+        fs::create_dir(&base)?;
+        let config = base.join("workspace-v1.json");
+        fs::write(&config, serde_json::to_vec(&(&old, &s.id))?)?;
+        let mut central = Store::central(&base, &quiet)?;
+        assert_eq!(central.id, s.id);
+        assert_eq!(central.root, base.join("Library"));
+        assert!(central.import(&file, None, &quiet)?);
+        assert_eq!(central.view()?["count"], 1);
+        drop(central);
+        fs::write(config, b"ignored after migration")?;
+        assert_eq!(
+            Store::central(&base, &quiet)?.view()?["assets"][0]["projects"],
+            json!([project])
+        );
+        let fresh = tmp.path().join("fresh");
+        let initial = Store::central(&fresh, &quiet)?.id;
+        assert_eq!(initial, Store::central(&fresh, &quiet)?.id);
+        Ok(())
+    }
+    #[test]
     fn film_project_records_sync_without_duplicate_assets() -> Result<()> {
         let dir = tempfile::tempdir()?;
         let root = dir.path().join("workspace");
@@ -339,20 +407,20 @@ mod tests {
         }).to_string()])
         };
         save("First")?;
-        let (_, errors) = s.sync_film(&source, Some("Example"))?;
+        let errors = s.sync_film(&source)?;
         assert!(errors.is_empty());
         let data = s.view()?;
         assert_eq!(data["assets"].as_array().unwrap().len(), 4);
-        assert_eq!(data["projects"].as_array().unwrap().len(), 1);
+        assert_eq!(data["projects"].as_array().unwrap().len(), 2);
         assert!(data["assets"]
             .as_array()
             .unwrap()
             .iter()
             .all(|a| a["projects"] == json!([data["projects"][0]["id"]])));
-        s.sync_film(&source, None)?;
+        s.sync_film(&source)?;
         assert_eq!(s.view()?["count"], 4);
         save("Second")?;
-        s.sync_film(&source, None)?;
+        s.sync_film(&source)?;
         assert_eq!(s.view()?["assets"].as_array().unwrap().len(), 4);
         assert_eq!(s.view()?["count"], 5);
         assert!(s.verify(&quiet)?.is_empty());
@@ -442,72 +510,27 @@ pub async fn storage(
     blocking(move || {
         let _guard = manage::launch_guard(&app).map_err(|e| anyhow!(e))?;
         let base = home()?;
-        let config = base.join("workspace-v1.json");
         let report = |name: &str, done: u64, total: u64| {
             let _ = progress.send(json!({"name":name,"done":done,"total":total}));
         };
-        if matches!(action, Action::Create | Action::Open) {
-            let create = matches!(action, Action::Create);
-            let Some(dir) = pick(if create {
-                "Choose an empty folder for your new workspace"
-            } else {
-                "Open Veenara workspace"
-            }) else {
-                return Ok(Value::Null);
-            };
-            let store = Store::open(dir, create)?;
-            let data = store.view()?;
-            fs::create_dir_all(&base)?;
-            let mut temp = NamedTempFile::new_in(&base)?;
-            serde_json::to_writer(&mut temp, &(&store.root, &store.id))?;
-            temp.as_file().sync_all()?;
-            temp.persist(config)?;
-            return Ok(json!({"data":data}));
-        }
-        if !config.try_exists()? && matches!(action, Action::List) {
-            return Ok(json!({"data":null}));
-        }
-        let (root, id): (PathBuf, String) = serde_json::from_reader(File::open(config)?)?;
-        let mut store = Store::open(root, false)
-            .context("Workspace unavailable. Reconnect the drive or open another workspace.")?;
+        let mut store = Store::central(&base, &report)?;
         ensure!(
-            id == store.id && (matches!(action, Action::List) || workspace.as_ref() == Some(&id)),
-            "Workspace changed. Refresh before continuing."
+            matches!(action, Action::List) || workspace.as_ref() == Some(&store.id),
+            "Library changed. Refresh before continuing."
         );
         let mut result = json!({});
         match action {
-            Action::List | Action::LinkFilm { .. } => {
+            Action::List => {
                 let path = PathBuf::from(
                     std::env::var_os("APPDATA").context("Film data folder unavailable")?,
                 )
                 .join("com.deepaktiwari09.videoagentstudio/studio.sqlite");
-                let selected = if let Action::LinkFilm { name } = &action {
-                    Some(name.as_str())
-                } else {
-                    None
-                };
-                if path.try_exists()? || selected.is_some() {
-                    match store.sync_film(&path, selected) {
-                        Ok((names, errors)) => {
-                            result["film"] = json!(names);
-                            result["errors"] = json!(errors);
-                            if let Some(name) = selected {
-                                result["project"] = json!(store.film_project(name)?);
-                                result["message"] = json!(format!(
-                                    "Linked {name}. Refresh to read the latest saved Film records."
-                                ));
-                            }
-                        }
-                        Err(e) if selected.is_none() => {
-                            result["errors"] = json!([format!("Film refresh failed: {e:#}")])
-                        }
-                        Err(e) => return Err(e),
-                    }
-                } else {
-                    result["film"] = json!([]);
+                if path.is_file() {
+                    result["errors"] = json!(store
+                        .sync_film(&path)
+                        .unwrap_or_else(|e| vec![format!("Film refresh failed: {e:#}")]));
                 }
             }
-            Action::Create | Action::Open => unreachable!(),
             Action::Project { name } => result["project"] = json!(store.project(&name)?),
             Action::Assign {
                 project,

@@ -10,7 +10,7 @@ use std::{
     process::Command,
     time::{Duration, Instant},
 };
-use tauri::{ipc::Channel, Manager};
+use tauri::ipc::Channel;
 use winreg::{
     enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE},
     RegKey,
@@ -193,13 +193,49 @@ fn options(current: &State, releases: &Catalog, dir: &Path) -> Options {
 }
 
 fn root(app: &tauri::AppHandle) -> Result<PathBuf> {
-    let root = app
-        .path()
-        .app_local_data_dir()
-        .map_err(|e| e.to_string())?
+    let base = crate::local::home().map_err(|e| e.to_string())?;
+    let root = base.join("installers");
+    let legacy = base
+        .parent()
+        .and_then(Path::parent)
+        .ok_or("Missing local profile")?
+        .join(&app.config().identifier)
         .join("installers");
     fs::create_dir_all(&root).map_err(|e| e.to_string())?;
+    if legacy.is_dir() && crate::local::plain(&legacy) {
+        move_packages(&legacy, &root)?;
+    }
     Ok(root)
+}
+
+fn move_packages(legacy: &Path, root: &Path) -> Result<()> {
+    // Windows cannot rename a directory containing the open setup lock.
+    let mut files = Vec::new();
+    for entry in fs::read_dir(legacy).map_err(|e| e.to_string())? {
+        let entry = entry.map_err(|e| e.to_string())?;
+        let name = entry.file_name();
+        let text = name.to_string_lossy();
+        let dest = root.join(&name);
+        if text.starts_with("Veenara-")
+            && (text.ends_with(".exe") || text.ends_with(".exe.json"))
+            && entry.path().is_file()
+            && crate::local::plain(&entry.path())
+            && !dest.exists()
+        {
+            files.push((entry.path(), dest));
+        }
+    }
+    if !files.is_empty() {
+        let _old = lock(legacy)?;
+        let _new = lock(root)?;
+        for (source, dest) in files {
+            if source.exists() && !dest.exists() {
+                fs::rename(source, dest)
+                    .map_err(|e| format!("Could not relocate cached installer: {e}"))?;
+            }
+        }
+    }
+    Ok(())
 }
 
 // Lock across windows and Studio processes, including during setup and recovery.
@@ -415,6 +451,18 @@ pub async fn manage_app(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn move_installer_files_without_moving_the_lock() {
+        let old = tempfile::tempdir().unwrap();
+        let new = tempfile::tempdir().unwrap();
+        let name = "Veenara-Film-0.96.0-Windows-x64.exe";
+        std::fs::write(old.path().join(name), b"cached").unwrap();
+        super::move_packages(old.path(), new.path()).unwrap();
+        super::move_packages(old.path(), new.path()).unwrap();
+        assert!(old.path().join("setup.lock").is_file());
+        assert!(!old.path().join(name).exists());
+        assert_eq!(std::fs::read(new.path().join(name)).unwrap(), b"cached");
+    }
     use super::*;
     #[test]
     #[ignore = "read-only Windows registration and available operation inspection"]

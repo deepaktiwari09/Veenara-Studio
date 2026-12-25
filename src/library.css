@@ -9,18 +9,6 @@
   border-radius: 1rem;
   padding: 1.1rem;
 }
-.library .welcome {
-  padding: clamp(1rem, 5vw, 4rem);
-  text-align: center;
-}
-.welcome p {
-  max-width: 52ch;
-  margin: 0.75rem auto 1.5rem;
-}
-.welcome .row {
-  justify-content: center;
-}
-.welcome > svg,
 .asset-name > svg,
 .stats span svg {
   color: var(--accent);

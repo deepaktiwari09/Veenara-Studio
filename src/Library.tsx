@@ -6,8 +6,6 @@ import {
   FileImage,
   FileVideo,
   FileText,
-  FolderOpen,
-  FolderPlus,
   HardDrive,
   Import,
   LibraryBig,
@@ -16,7 +14,6 @@ import {
   Search,
   ShieldCheck,
   Download,
-  Clapperboard,
 } from "lucide-react";
 import "./library.css";
 
@@ -39,7 +36,6 @@ type Data = {
 };
 type Progress = { name: string; done: number; total: number };
 type Reply = {
-  film?: string[];
   data: Data | null;
   project?: string;
   message?: string;
@@ -69,8 +65,6 @@ export function Library({
   const [data, setData] = useState<Data | null>(null);
   const [project, setProject] = useState("");
   const [name, setName] = useState("");
-  const [film, setFilm] = useState<string[]>([]);
-  const [source, setSource] = useState("");
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
@@ -84,28 +78,13 @@ export function Library({
     const channel = new Channel<Progress>();
     channel.onmessage = setProgress;
     try {
-      let reply = await invoke<Reply | null>("storage", {
+      const reply = await invoke<Reply | null>("storage", {
         workspace: data?.id ?? null,
         action: { action, ...params },
         progress: channel,
       });
       if (!reply) return;
-      if (action === "open" || action === "create") {
-        reply = await invoke<Reply>("storage", {
-          workspace: reply.data?.id,
-          action: { action: "list" },
-          progress: channel,
-        });
-      }
-      if (reply.film) {
-        setFilm(reply.film);
-        setSource(reply.film.includes(source) ? source : (reply.film[0] ?? ""));
-      }
-      if (
-        reply.data?.id !== data?.id ||
-        action === "open" ||
-        action === "create"
-      ) {
+      if (reply.data?.id !== data?.id) {
         setProject("");
         setQuery("");
         setName("");
@@ -143,6 +122,12 @@ export function Library({
   useEffect(() => {
     void run("list");
   }, []);
+  useEffect(() => {
+    if (busy) return;
+    const refresh = () => void run("list");
+    window.addEventListener("focus", refresh);
+    return () => window.removeEventListener("focus", refresh);
+  }, [busy, data]);
   const selected = data?.projects.find((p) => p.id === project);
   const damagedHashes = new Set(bad);
   const matches =
@@ -157,28 +142,12 @@ export function Library({
         Number(damagedHashes.has(b.hash)) - Number(damagedHashes.has(a.hash)),
     );
   }
-  const workspaceButtons = (
-    <div className="row">
-      <button disabled={busy} onClick={() => run("open")}>
-        <FolderOpen size={17} />
-        Open workspace
-      </button>
-      <button
-        className={data ? "" : "primary"}
-        disabled={busy}
-        onClick={() => run("create")}
-      >
-        <FolderPlus size={17} />
-        New workspace
-      </button>
-    </div>
-  );
   return (
     <main className="wrap library">
       <div className="row">
         <div>
           <h1>Shared library</h1>
-          <p>Local files for your creative projects.</p>
+          <p>Saved Film projects appear here automatically.</p>
         </div>
         <button disabled={busy} onClick={() => run("list")}>
           <RefreshCw size={16} />
@@ -189,10 +158,9 @@ export function Library({
         <section>
           <div className="row">
             <div>
-              <small>Active workspace</small>
+              <small>Local library</small>
               <strong>{data.root}</strong>
             </div>
-            {workspaceButtons}
           </div>
           <div className="stats">
             <span>
@@ -212,39 +180,6 @@ export function Library({
               Verify library
             </button>
           </div>
-          {film.length > 0 && (
-            <>
-              <div className="row filters">
-                <label>
-                  <Clapperboard size={18} />
-                  Film project
-                </label>
-                <select
-                  aria-label="Saved Film project"
-                  value={source}
-                  disabled={busy}
-                  onChange={(e) => setSource(e.target.value)}
-                >
-                  {film.map((n, i) => (
-                    <option key={i} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </select>
-                <button
-                  disabled={busy || !source}
-                  onClick={() => run("linkFilm", { name: source })}
-                >
-                  <RefreshCw size={16} />
-                  Link Film project
-                </button>
-              </div>
-              <p>
-                Link saved characters, stories and clips as JSON records.
-                Refresh updates linked projects. Original media stays in Film.
-              </p>
-            </>
-          )}
         </section>
       )}
       {progress && (
@@ -269,18 +204,7 @@ export function Library({
           ))}
         </div>
       )}
-      {!data ? (
-        <section className="welcome">
-          <LibraryBig size={44} />
-          <h2>Choose a workspace</h2>
-          <p>
-            Start with an empty local folder or open an existing Veenara
-            workspace. Import copies of your files and share them across
-            projects. Your originals stay in place.
-          </p>
-          {workspaceButtons}
-        </section>
-      ) : (
+      {data && (
         <>
           <section>
             <div className="row">

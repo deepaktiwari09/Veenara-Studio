@@ -2,11 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
-## 0.4.1 · Shared local storage
+## 0.4.2 · One shared library
 
-In **Library**, select a saved Film project and choose **Link Film project**. Studio reads Film's latest saved revision in read-only mode. Project assets, stories and clips become separate JSON records linked to the matching workspace project. Opening Library or choosing **Refresh** updates linked projects. Previously saved record bytes are retained. Unlinking an asset from a project does not remove its underlying record. Film 0.96 identifies projects and stories by name: after a rename, link the new project name; old records remain available. This is a one-way index, not a replacement for a Film project backup. Global assets, external media, IndexedDB content and full revision history remain in Film.
+Studio keeps one library per Windows user under `%LOCALAPPDATA%\OpenSchooler\Veenara\Library`. Open **Library** to see saved Film projects automatically. Returning focus to the library or choosing **Refresh** reads Film's latest saved revision in read-only mode. Project assets, stories and clips become JSON records. Previously saved record bytes are retained. Film 0.96 identifies projects and stories by name, so renamed items can appear alongside previous records. This one-way index does not replace a Film backup. Global assets, external media, IndexedDB content and full revision history remain in Film.
 
-Choose **Library → New workspace** and select an empty local folder outside any application installation. Use **Open workspace** to reconnect a library or switch between workspaces. The last selection is stored in `%LOCALAPPDATA%\OpenSchooler\Veenara\workspace-v1.json`. Studio never creates a replacement database when a drive is missing. **Settings → Open Studio on** can open the library at startup.
+On first use Studio imports the last selected legacy workspace from `workspace-v1.json` if present, verifying the SQLite snapshot and each file before publishing the central library. Existing legacy folders are not deleted. Later opens always use the central library. **Settings → Open Studio on** can open the library at startup.
 
 1. Create a project or leave **All assets** selected. **Import files** copies files one at a time. Original files stay in place. Each successful import is committed separately.
 2. Expand **Projects and file details** to share an asset between projects. Removing a link keeps the asset in the library. Identical content under different names has separate entries but uses one stored copy. Changed content with the same filename creates another entry.
@@ -16,11 +16,11 @@ The workspace contains Studio's `library.sqlite` (schema 1, stable workspace/pro
 
 ## Shared AI models
 
-Use the left sidebar to switch between **Applications**, **Library** and **AI models**. The top button collapses the sidebar to icons or expands it again. Studio remembers your choice. At the bottom, **Settings** lets you choose the startup page and model download folder. **About** shows the version and dedication.
+Use the left sidebar to switch between **Applications**, **Library** and **AI models**. The top button collapses the sidebar to icons or expands it again. Studio remembers your choice. **Settings** lets you choose the startup page. **About** shows the version and dedication.
 
 Open **AI models** at any time or after installing an editor. **Minimal** leaves the editors app-only. **Recommended** selects core packages based on RAM and GPU/loader detection. **Complete** includes eight packages (30.39 GB before reuse); **Custom** lets you choose individual features. Hardware estimates are guidance, not an inference benchmark. Expand a package to inspect its location and pinned sources. Check upstream terms, including Fish Audio's restrictions on commercial and hosted use.
 
-- **Find existing** adds a package folder or library to local discovery. Studio also checks Sound's default package folders and the standard `C:\AI-Models` layout. **Change folder** sets the parent of `Veenara Models` for new installations. The default is `%LOCALAPPDATA%\OpenSchooler\Veenara\Models`; the adjacent `models-v1.json` records locations and verification metadata.
+- **Find existing** adds a package folder to local discovery. Studio also checks Sound's default package folders and the standard `C:\AI-Models` layout. New downloads go to `%LOCALAPPDATA%\OpenSchooler\Veenara\Models`; the adjacent `models-v1.json` records locations and verification metadata.
 - **Verify offline** checks SHA-256 without downloading. **Set up** downloads missing assets one at a time, verifies them and prepares runtimes. Resume by selecting the same packages and choosing **Set up** again. Studio leaves damaged existing files in place: move the affected file aside and retry. Setup repeats full verification; the inventory uses size and modification times to display previous results.
 - **Connect** submits one configuration job through the installed Sound editor's local Agent. Enable local clients in Sound and check the job there. Sound's approval settings apply. Film uses this configuration through its Sound integration; standalone ComfyUI workflows have separate settings. Whisper and alignment require a common directory; Studio copies separated files into managed storage when necessary. Sound extracts verified CPU runtime archives on demand.
 - **Uninstall** on an installed editor's card requests confirmation. For externally managed installs, **Uninstall in Windows** opens Installed Apps. Model storage is independent of editor installations.
@@ -39,7 +39,7 @@ Studio checks Windows uninstall records and standard per-user and Program Files 
 
 - **Install** adds a missing application. A legacy edition can still be opened; installing the new edition does not remove the old one.
 - **Update** appears for a newer trusted version. Before updating, use **Manage installation → Save installer** for your current version if you want to keep a rollback option.
-- **Save installer** downloads without running setup. A copied installer with the exact release filename also works in `%LOCALAPPDATA%\com.openschooler.veenara.studio\installers` when its signed manifest is known. A cached label indicates a size match; Studio checks the full SHA-256 before execution.
+- **Save installer** downloads without running setup. A copied installer with the exact release filename also works in `%LOCALAPPDATA%\OpenSchooler\Veenara\installers` when its signed manifest is known. A cached label indicates a size match; Studio checks the full SHA-256 before execution.
 - **Repair** reinstalls the registered version when its manifest is available. This can restore a missing executable. **Uninstall** runs the registered per-user NSIS uninstaller without requesting app-data deletion. Neither operation deletes Studio's installer cache.
 - **Roll back** appears when the current and an older release are cached. Studio verifies both before removing the current application, installs the previous one and attempts to reinstall the original if setup fails. This restores application binaries, not databases. Back up projects first; newer project formats may not open in older versions.
 
