@@ -201,6 +201,7 @@ export function Models({
             <option>Applications</option>
             <option>Library</option>
             <option>AI models</option>
+            <option>Engine queue</option>
           </select>
         </section>
         <section>
@@ -327,8 +328,10 @@ export function Models({
             <div className="transfer">
               <div className="row">
                 <p>
-                  {progress.stage} · {progress.file} · {format(progress.bytes)}{" "}
-                  / {format(progress.total)}
+                  {progress.stage}
+                  {progress.total > 0
+                    ? ` · ${progress.file} · ${format(progress.bytes)} / ${format(progress.total)}`
+                    : ". Pause to return to queue controls."}
                 </p>
                 <button
                   type="button"
@@ -345,8 +348,8 @@ export function Models({
               </div>
               <progress
                 aria-label={`${progress.stage} ${progress.title}`}
-                max={progress.total}
-                value={progress.bytes}
+                max={progress.total || 1}
+                value={progress.total ? progress.bytes : undefined}
               />
             </div>
           )}

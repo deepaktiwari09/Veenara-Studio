@@ -298,8 +298,12 @@ pub async fn prepare_models(
     progress: Channel<Value>,
 ) -> Result<(), String> {
     blocking(move || {
-        let _guard = manage::launch_guard(&app).map_err(|e| anyhow!(e))?;
         PAUSED.store(false, Ordering::Relaxed);
+        let mut ticket=crate::engine::Ticket::new("Model setup").map_err(anyhow::Error::msg)?;
+        let _=progress.send(json!({"stage":"Waiting for engine queue","title":"Model setup","file":"","bytes":0,"total":0}));
+        ticket.wait(||PAUSED.load(Ordering::Relaxed)).map_err(anyhow::Error::msg)?;
+        let result=(||->Result<()>{
+        let _guard = manage::launch_guard(&app).map_err(|e| anyhow!(e))?;
         let base = home()?;
         let mut lib = Library::load(&base)?;
         let plans = order(&ids)?;
@@ -331,6 +335,7 @@ pub async fn prepare_models(
             let mut folder = p.locate(&base, &lib);
             let managed = folder == lib.root(&base).join(p.subdir());
             let report = |stage: &str, name: &str, bytes: u64, total: u64| {
+                if let Some(percent)=bytes.saturating_mul(100).checked_div(total) {let _=ticket.progress(percent.min(100) as u8);}
                 let _ = progress.send(
                     json!({"stage":stage,"title":p.title,"file":name,"bytes":bytes,"total":total}),
                 );
@@ -349,6 +354,9 @@ pub async fn prepare_models(
             lib.save(&base)?;
         }
         Ok(())
+        })();
+        ticket.finish(if result.is_ok(){"completed"}else if PAUSED.load(Ordering::Relaxed){"cancelled"}else{"failed"}).map_err(anyhow::Error::msg)?;
+        result
     })
     .await
 }

@@ -1,0 +1,39 @@
+.engines section,
+.engines details {
+  margin-top: 1rem;
+  padding: 1.2rem;
+  background: white;
+  border: 1px solid #dedeea;
+  border-radius: 1rem;
+}
+.engines summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.engines .task {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #ececf4;
+  gap: 0.6rem;
+}
+.engines small {
+  display: block;
+  margin-top: 0.25rem;
+  color: #62627a;
+}
+.engines .task span {
+  text-transform: capitalize;
+  font-weight: 600;
+}
+.engines .completed {
+  color: #176347;
+}
+.engines .failed,
+.engines .interrupted {
+  color: #9f2142;
+}
+.engines .engine-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  column-gap: 2rem;
+}

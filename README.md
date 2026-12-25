@@ -2,7 +2,19 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
-## 0.6.0 · One local MCP connection
+## 0.7.0 · Engine queue
+
+Use **Studio 0.7.0**, **Film 0.96.1** and **Sound 0.16.1** together. Each editor joins the queue itself, including when opened directly or through MCP. Older editors do not participate. Studio can be closed while work runs.
+
+**Engine queue** displays active work, waiting tasks and the 40 most recent outcomes. Pause the whole queue or individual engines under **Manage engines**. Pausing holds new starts and lets active work finish. Held engines do not block other eligible jobs. Cancel a waiting task from Studio; use the originating editor's controls for active work. Resume held engines in Studio, even after a restart.
+
+The queue covers Film frame rendering through encoding, Blender, Foley, speech and ComfyUI submissions, Sound synthesis, conversion, transcription, translation, dubbing, local LLM calls, mixes and exports, and Studio model preparation. Multi-stage productions can release the slot between stages. Editor approval and local render queues precede this queue. Film progress measures frame rendering, reserving the last part for encoding; model setup shows current file progress. Engines without progress reports display their state.
+
+`%LOCALAPPDATA%\OpenSchooler\Veenara\Engines\queue.sqlite` records engine names, app IDs, times, progress and status, without prompts or credentials. An immediate SQLite transaction selects the oldest eligible ticket and a unique index enforces one running ticket. OS file locks identify live owners. If an editor exits, the next queue check marks abandoned work interrupted. Check outputs before resubmitting; Studio does not replay jobs automatically. External servers or subprocesses can outlive an editor crash, disconnect or timeout. Unrelated jobs started outside the integrated apps are outside this queue.
+
+Developers: run `scripts/sync-engines.ps1` after changing `src-tauri/src/engine.rs`, `scripts/engine_client.rs` or `scripts/engine.ts` to refresh the two sibling editor checkouts. Commit the vendored copies in each independent repository. Building an individual app needs no sibling checkout.
+
+## One local MCP connection
 
 Open **Settings → Local MCP access**. Enable the editors you want, then copy **Connect your assistant** into your client's MCP server configuration. Use the installed Studio executable for a stable path. Reconnect the client to refresh its tool list. Access is checked again on every call.
 

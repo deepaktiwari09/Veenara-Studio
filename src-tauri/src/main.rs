@@ -1,10 +1,12 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod engine;
 mod library;
 mod local;
 mod manage;
 mod mcp;
 mod models;
+mod queue;
 mod releases;
 
 use serde::Serialize;
@@ -186,6 +188,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             inventory,
+            queue::engine_queue,
             mcp::connections,
             launch,
             library::storage,

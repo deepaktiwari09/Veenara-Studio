@@ -4,6 +4,7 @@ import { Channel, invoke } from "@tauri-apps/api/core";
 import {
   ArrowUpRight,
   Boxes,
+  ListOrdered,
   LayoutGrid,
   LibraryBig,
   PanelLeftClose,
@@ -24,6 +25,7 @@ import {
 import { version } from "../package.json";
 import { Models } from "./Models";
 import { Library } from "./Library";
+import { EngineQueue } from "./EngineQueue";
 import "./studio.css";
 
 const products = {
@@ -230,10 +232,12 @@ function Studio() {
   const ToggleIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
   const toggleLabel = collapsed ? "Expand sidebar" : "Collapse sidebar";
   const [page, setPage] = useState<
-    "Applications" | "AI models" | "Library" | "Settings"
+    "Applications" | "AI models" | "Library" | "Settings" | "Engine queue"
   >(() => {
     const saved = localStorage.getItem("startPage");
-    return saved === "AI models" || saved === "Library"
+    return saved === "AI models" ||
+      saved === "Library" ||
+      saved === "Engine queue"
       ? saved
       : "Applications";
   });
@@ -358,6 +362,7 @@ function Studio() {
             ["Applications", LayoutGrid],
             ["Library", LibraryBig],
             ["AI models", Boxes],
+            ["Engine queue", ListOrdered],
             ["Settings", Settings],
           ] as const
         ).map(([name, Icon]) => (
@@ -383,7 +388,14 @@ function Studio() {
           <Info size={21} aria-hidden="true" /> {!collapsed && "About"}
         </button>
       </nav>
-      {page === "Library" ? (
+      {page === "Engine queue" ? (
+        <EngineQueue
+          editors={entries.map((e) => ({
+            id: e.id,
+            version: e.installation?.version,
+          }))}
+        />
+      ) : page === "Library" ? (
         <Library busy={!!busy} setBusy={setBusy} />
       ) : page !== "Applications" ? (
         <Models
