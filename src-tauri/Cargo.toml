@@ -1,0 +1,17 @@
+[package]
+name = "veenara-studio"
+version = "0.1.0"
+edition = "2021"
+description = "Local application launcher for the Veenara creative suite"
+authors = ["OpenSchooler"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+winreg = "0.56"
+
+[dev-dependencies]
+tempfile = "3"
