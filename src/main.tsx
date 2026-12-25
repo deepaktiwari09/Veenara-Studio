@@ -3,8 +3,14 @@ import { createRoot } from "react-dom/client";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import {
   ArrowUpRight,
-  AudioLines,
-  Clapperboard,
+  Boxes,
+  LayoutGrid,
+  Download,
+  Wrench,
+  Trash2,
+  History,
+  ArrowUpCircle,
+  HardDriveDownload,
   CloudDownload,
   Info,
   Monitor,
@@ -12,17 +18,18 @@ import {
   X,
 } from "lucide-react";
 import { version } from "../package.json";
+import { Models } from "./Models";
 import "./studio.css";
 
 const products = {
   film: {
     name: "Veenara Film",
-    icon: Clapperboard,
+    icon: "/film.svg",
     description: "Storyboard, animate and edit your film.",
   },
   sound: {
     name: "Veenara Sound",
-    icon: AudioLines,
+    icon: "/sound.png",
     description: "Record voices, design effects and mix audio.",
   },
 };
@@ -34,6 +41,14 @@ const operations = {
   Download: "Save installer",
   Rollback: "Roll back",
   Uninstall: "Uninstall",
+};
+const operationIcons = {
+  Install: Download,
+  Update: ArrowUpCircle,
+  Repair: Wrench,
+  Download: HardDriveDownload,
+  Rollback: History,
+  Uninstall: Trash2,
 };
 type Plan = {
   action: keyof typeof operations;
@@ -66,6 +81,7 @@ function Confirmation({
     ref.current?.showModal();
   }, []);
   const { action, version, cached } = plan;
+  const ActionIcon = operationIcons[action];
   const name = products[id].name;
   return (
     <dialog ref={ref} aria-labelledby="confirmation" onClose={dismiss}>
@@ -123,6 +139,7 @@ function Confirmation({
             accept();
           }}
         >
+          <ActionIcon size={16} aria-hidden="true" />
           {operations[action]}
         </button>
       </form>
@@ -131,7 +148,6 @@ function Confirmation({
 }
 
 function Artwork({ id }: { id: ProductId }) {
-  const Icon = products[id].icon;
   return (
     <div className="art" aria-hidden="true">
       <svg viewBox="0 0 460 145" preserveAspectRatio="xMidYMid slice">
@@ -195,13 +211,14 @@ function Artwork({ id }: { id: ProductId }) {
         )}
       </svg>
       <span>
-        <Icon size={32} />
+        <img src={products[id].icon} alt="" width={58} height={58} />
       </span>
     </div>
   );
 }
 
 function Studio() {
+  const [models, setModels] = useState(false);
   const about = useRef<HTMLDialogElement>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
@@ -249,6 +266,7 @@ function Studio() {
       setMessage(
         await invoke<string>("manage_app", { id, plan, progress: channel }),
       );
+      if (plan.action === "Install") setModels(true);
     } catch (e) {
       setMessage("");
       setError(String(e));
@@ -294,166 +312,216 @@ function Studio() {
               Veenara Studio<small>by OpenSchooler</small>
             </div>
           </div>
+          <nav className="row" aria-label="Studio">
+            <button
+              aria-pressed={!models}
+              disabled={!!busy}
+              onClick={() => setModels(false)}
+            >
+              <LayoutGrid size={17} /> Applications
+            </button>
+            <button
+              aria-pressed={models}
+              disabled={!!busy}
+              onClick={() => setModels(true)}
+            >
+              <Boxes size={18} /> AI models
+            </button>
+          </nav>
           <button onClick={() => about.current?.showModal()}>
             <Info size={17} /> About
           </button>
         </div>
       </header>
-      <main className="wrap">
-        <div className="row">
-          <div>
-            <h1>Your applications</h1>
-            <p role="status">{message}</p>
-          </div>
+      {models ? (
+        <Models
+          setBusy={setBusy}
+          busy={!!busy}
+          sound={entries.some((e) => e.id === "sound" && e.installation)}
+        />
+      ) : (
+        <main className="wrap">
           <div className="row">
-            <button disabled={!!busy} onClick={() => scan()}>
-              <RefreshCw size={16} />{" "}
-              {busy === "scan" ? "Checking…" : "Refresh"}
-            </button>
-            <button
-              className="primary"
-              disabled={!!busy}
-              onClick={() => scan(true)}
-            >
-              <CloudDownload size={18} />
-              {busy === "check" ? "Checking GitHub…" : "Check for updates"}
-            </button>
+            <div>
+              <h1>Your applications</h1>
+              <p role="status">{message}</p>
+            </div>
+            <div className="row">
+              <button disabled={!!busy} onClick={() => scan()}>
+                <RefreshCw size={16} />{" "}
+                {busy === "scan" ? "Checking…" : "Refresh"}
+              </button>
+              <button
+                className="primary"
+                disabled={!!busy}
+                onClick={() => scan(true)}
+              >
+                <CloudDownload size={18} />
+                {busy === "check" ? "Checking GitHub…" : "Check for updates"}
+              </button>
+            </div>
           </div>
-        </div>
-        {checks.length > 0 && (
-          <p className="notice" role="status">
-            GitHub · {checks.join(" · ")}
-          </p>
-        )}
-        {progress && (
-          <div className="notice">
-            <span role="status">{progress.stage}</span>{" "}
-            {progress.bytes > 0 && size(progress.bytes)}
-            <progress
-              aria-label={progress.stage}
-              value={
-                progress.stage === "Downloading" ? progress.bytes : undefined
-              }
-              max={progress.total || 1}
-            />
-            <small>Keep Studio open until the operation finishes.</small>
-          </div>
-        )}
-        {error && <p role="alert">{error}</p>}
-        <ul>
-          {entries.map(({ id, installation: app, management }) => {
-            const { name, description } = products[id];
-            const plans = management.Ok?.plans ?? [];
-            const button = (plan: Plan, primary = false) => {
-              const label = operations[plan.action];
-              const showVersion = [
-                "Install",
-                "Update",
-                "Rollback",
-                "Download",
-              ].includes(plan.action);
-              return (
-                <button
-                  key={`${plan.action}-${plan.version}`}
-                  disabled={!!busy}
-                  className={
-                    primary
-                      ? "primary"
-                      : plan.action === "Uninstall"
-                        ? "remove"
-                        : ""
-                  }
-                  aria-label={`${label} ${name} v${plan.version}`}
-                  onClick={() => setRequest({ id, plan })}
-                >
-                  {label}
-                  {showVersion && ` v${plan.version}`}
-                </button>
-              );
-            };
-            return (
-              <li key={id} className={id}>
-                <Artwork id={id} />
-                <div className="body">
-                  <h2>{name}</h2>
-                  <p>{description}</p>
-                  <div className="row actions">
-                    <span className={app ? "installed" : ""}>
-                      {app
-                        ? `Installed${app.version ? ` · v${app.version}` : ""}`
-                        : "Not installed"}
-                    </span>
-                    {app && (
-                      <button
-                        className="primary"
-                        disabled={!!busy}
-                        aria-label={`Open ${app.name}`}
-                        onClick={() => open(id)}
-                      >
-                        {busy === id ? "Starting…" : "Open"}{" "}
-                        <ArrowUpRight size={18} />
-                      </button>
-                    )}
-                  </div>
-                  {plans
-                    .filter(
-                      (p) => p.action === "Install" || p.action === "Update",
-                    )
-                    .map((p) => button(p, true))}
-                  {management.Err && <p>{management.Err}</p>}
-                  <details>
-                    <summary>Manage installation</summary>
-                    {app && (
-                      <>
-                        {app.name !== name && <p>Legacy edition: {app.name}</p>}
-                        <code>{app.path}</code>
-                      </>
-                    )}
-                    {management.Ok?.external ? (
-                      <p>
-                        Use Windows Settings → Apps → Installed apps to manage
-                        this installation.
-                      </p>
-                    ) : (
-                      <div className="row tools">
-                        {plans
-                          .filter(
-                            (p) =>
-                              p.action !== "Install" && p.action !== "Update",
-                          )
-                          .map((p) => button(p))}
-                      </div>
-                    )}
-                    {plans.some((p) => p.cached) && (
-                      <p>
-                        Cached:{" "}
-                        {[
-                          ...new Set(
-                            plans
-                              .filter((p) => p.cached)
-                              .map((p) => `v${p.version}`),
-                          ),
-                        ].join(", ")}{" "}
-                        · Verified again before setup
-                      </p>
-                    )}
-                  </details>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        <footer className="row">
-          <span>
-            <Monitor size={17} /> On this PC
-          </span>
-          {last ? (
-            <span>Last launched: {last}</span>
-          ) : (
-            <span>Launch apps without an internet connection.</span>
+          {checks.length > 0 && (
+            <p className="notice" role="status">
+              GitHub · {checks.join(" · ")}
+            </p>
           )}
-        </footer>
-      </main>
+          {progress && (
+            <div className="notice">
+              <span role="status">{progress.stage}</span>{" "}
+              {progress.bytes > 0 && size(progress.bytes)}
+              <progress
+                aria-label={progress.stage}
+                value={
+                  progress.stage === "Downloading" ? progress.bytes : undefined
+                }
+                max={progress.total || 1}
+              />
+              <small>Keep Studio open until the operation finishes.</small>
+            </div>
+          )}
+          {error && <p role="alert">{error}</p>}
+          <ul>
+            {entries.map(({ id, installation: app, management }) => {
+              const { name, description } = products[id];
+              const plans = management.Ok?.plans ?? [];
+              const button = (plan: Plan, primary = false) => {
+                const label = operations[plan.action];
+                const Icon = operationIcons[plan.action];
+                const showVersion = [
+                  "Install",
+                  "Update",
+                  "Rollback",
+                  "Download",
+                ].includes(plan.action);
+                return (
+                  <button
+                    key={`${plan.action}-${plan.version}`}
+                    disabled={!!busy}
+                    className={
+                      primary
+                        ? "primary"
+                        : plan.action === "Uninstall"
+                          ? "remove"
+                          : ""
+                    }
+                    aria-label={`${label} ${name} v${plan.version}`}
+                    onClick={() => setRequest({ id, plan })}
+                  >
+                    <Icon size={16} aria-hidden="true" />
+                    {label}
+                    {showVersion && ` v${plan.version}`}
+                  </button>
+                );
+              };
+              return (
+                <li key={id} className={id}>
+                  <Artwork id={id} />
+                  <div className="body">
+                    <h2>{name}</h2>
+                    <p>{description}</p>
+                    <div className="row actions">
+                      <span className={app ? "installed" : ""}>
+                        {app
+                          ? `Installed${app.version ? ` · v${app.version}` : ""}`
+                          : "Not installed"}
+                      </span>
+                      <div className="row">
+                        {plans
+                          .filter((p) => p.action === "Uninstall")
+                          .map((p) => button(p))}
+                        {app &&
+                          !plans.some((p) => p.action === "Uninstall") && (
+                            <button
+                              className="remove"
+                              disabled={!!busy}
+                              aria-label={`Uninstall ${app.name} in Windows Settings`}
+                              onClick={() =>
+                                invoke("windows_apps").catch((e) =>
+                                  setError(String(e)),
+                                )
+                              }
+                            >
+                              <Trash2 size={16} /> Uninstall in Windows
+                            </button>
+                          )}
+                        {app && (
+                          <button
+                            className="primary"
+                            disabled={!!busy}
+                            aria-label={`Open ${app.name}`}
+                            onClick={() => open(id)}
+                          >
+                            {busy === id ? "Starting…" : "Open"}{" "}
+                            <ArrowUpRight size={18} />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    {plans
+                      .filter(
+                        (p) => p.action === "Install" || p.action === "Update",
+                      )
+                      .map((p) => button(p, true))}
+                    {management.Err && <p>{management.Err}</p>}
+                    <details>
+                      <summary>Manage installation</summary>
+                      {app && (
+                        <>
+                          {app.name !== name && (
+                            <p>Legacy edition: {app.name}</p>
+                          )}
+                          <code>{app.path}</code>
+                        </>
+                      )}
+                      {management.Ok?.external ? (
+                        <p>
+                          Use Windows Settings → Apps → Installed apps to manage
+                          this installation.
+                        </p>
+                      ) : (
+                        <div className="row tools">
+                          {plans
+                            .filter(
+                              (p) =>
+                                p.action !== "Install" &&
+                                p.action !== "Update" &&
+                                p.action !== "Uninstall",
+                            )
+                            .map((p) => button(p))}
+                        </div>
+                      )}
+                      {plans.some((p) => p.cached) && (
+                        <p>
+                          Cached:{" "}
+                          {[
+                            ...new Set(
+                              plans
+                                .filter((p) => p.cached)
+                                .map((p) => `v${p.version}`),
+                            ),
+                          ].join(", ")}{" "}
+                          · Verified again before setup
+                        </p>
+                      )}
+                    </details>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <footer className="row">
+            <span>
+              <Monitor size={17} /> On this PC
+            </span>
+            {last ? (
+              <span>Last launched: {last}</span>
+            ) : (
+              <span>Launch apps without an internet connection.</span>
+            )}
+          </footer>
+        </main>
+      )}
       {request && (
         <Confirmation
           request={request}

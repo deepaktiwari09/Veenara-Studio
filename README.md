@@ -2,7 +2,18 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
-## 0.2.0 · Install and manage local applications
+## 0.3.0 · Shared AI models
+
+Open **AI models** at any time or after installing an editor. **Minimal** leaves the editors app-only. **Recommended** selects core packages based on RAM and GPU/loader detection. **Complete** includes eight packages (30.39 GB before reuse); **Custom** lets you choose individual features. Hardware estimates are guidance, not an inference benchmark. Expand a package to inspect its location and pinned sources. Check upstream terms, including Fish Audio's restrictions on commercial and hosted use.
+
+- **Find existing** adds a package folder or library to local discovery. Studio also checks Sound's default package folders and the standard `C:\AI-Models` layout. **Change folder** sets the parent of `Veenara Models` for new installations. The default is `%LOCALAPPDATA%\OpenSchooler\Veenara\Models`; the adjacent `models-v1.json` records locations and verification metadata.
+- **Verify offline** checks SHA-256 without downloading. **Set up** downloads missing assets one at a time, verifies them and prepares runtimes. Resume by selecting the same packages and choosing **Set up** again. Studio leaves damaged existing files in place: move the affected file aside and retry. Setup repeats full verification; the inventory uses size and modification times to display previous results.
+- **Connect** submits one configuration job through the installed Sound editor's local Agent. Enable local clients in Sound and check the job there. Sound's approval settings apply. Film uses this configuration through its Sound integration; standalone ComfyUI workflows have separate settings. Whisper and alignment require a common directory; Studio copies separated files into managed storage when necessary. Sound extracts verified CPU runtime archives on demand.
+- **Uninstall** on an installed editor's card requests confirmation. For externally managed installs, **Uninstall in Windows** opens Installed Apps. Model storage is independent of editor installations.
+
+Optional Rust checks: `local_models` verifies the standard local Drama, MOSS and audio.cpp installation read-only. `archives` and `runtime_install` download pinned runtime archives and cleanup assets into temporary folders. Run each by name with `-- --ignored --nocapture`.
+
+## Install and manage local applications
 
 Open Studio to check installations. Expand **Installation details** to see the executable, or select **Open** to start an editor. Use **Refresh** after installing or removing an application. Studio can close independently of the editors.
 

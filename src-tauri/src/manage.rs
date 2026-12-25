@@ -28,6 +28,16 @@ pub fn launch_guard(app: &tauri::AppHandle) -> Result<File> {
 
 const UNINSTALL: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall";
 
+#[tauri::command]
+pub fn windows_apps() -> Result<()> {
+    let windows = std::env::var_os("SystemRoot").ok_or("Windows folder unavailable")?;
+    Command::new(PathBuf::from(windows).join("explorer.exe"))
+        .arg("ms-settings:appsfeatures")
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| e.to_string())
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 enum State {
     Missing,

@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod manage;
+mod models;
 mod releases;
 
 use serde::Serialize;
@@ -172,7 +173,13 @@ fn main() {
             inventory,
             launch,
             manage::check_updates,
-            manage::manage_app
+            manage::manage_app,
+            manage::windows_apps,
+            models::model_inventory,
+            models::choose_folder,
+            models::prepare_models,
+            models::pause_models,
+            models::sound::connect_sound
         ])
         .run(tauri::generate_context!())
         .expect("Unable to start Veenara Studio");

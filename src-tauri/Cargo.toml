@@ -1,6 +1,6 @@
 [package]
 name = "veenara-studio"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Local application launcher for the Veenara creative suite"
 authors = ["OpenSchooler"]
@@ -18,3 +18,8 @@ ring = "0.17"
 semver = "1"
 tempfile = "3"
 sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+anyhow = "1"
+fs2 = "0.4"
+zip = { version = "4", default-features = false, features = ["deflate"] }
+rfd = "0.18"
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
