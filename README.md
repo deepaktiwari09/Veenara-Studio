@@ -2,9 +2,19 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
-## 0.3.0 · Shared AI models
+## 0.4.0 · Shared local storage
 
-Use the left sidebar to switch between **Applications** and **AI models**. The top button collapses the sidebar to icons or expands it again. Studio remembers your choice. At the bottom, **Settings** lets you choose the startup page and model download folder. **About** shows the version and dedication.
+Choose **Library → New workspace** and select an empty local folder outside any application installation. Use **Open workspace** to reconnect a library or switch between workspaces. The last selection is stored in `%LOCALAPPDATA%\OpenSchooler\Veenara\workspace-v1.json`. Studio never creates a replacement database when a drive is missing. **Settings → Open Studio on** can open the library at startup.
+
+1. Create a project or leave **All assets** selected. **Import files** copies files one at a time. Original files stay in place. Each successful import is committed separately.
+2. Expand **Projects and file details** to share an asset between projects. Removing a link keeps the asset in the library. Identical content under different names has separate entries but uses one stored copy. Changed content with the same filename creates another entry.
+3. **Verify library** checks SQLite integrity, references, byte lengths and SHA-256 hashes. **Export copy** verifies content before publishing a separate file outside the workspace. It never overwrites an existing file. Use exported copies with Film and Sound. Existing editor projects, histories and databases are not migrated in this release.
+
+The workspace contains Studio's `library.sqlite` (schema 1, stable workspace/project/asset IDs) and immutable `blobs/<first two hex digits>/<sha256>` files. Asset identity is scoped to a workspace. Studio writes and verifies new content before committing references, so an interrupted import may leave unreferenced files. There is no automatic purge. Keep the entire folder together; close Studio before copying it. AI model packages use the separate model registry.
+
+## Shared AI models
+
+Use the left sidebar to switch between **Applications**, **Library** and **AI models**. The top button collapses the sidebar to icons or expands it again. Studio remembers your choice. At the bottom, **Settings** lets you choose the startup page and model download folder. **About** shows the version and dedication.
 
 Open **AI models** at any time or after installing an editor. **Minimal** leaves the editors app-only. **Recommended** selects core packages based on RAM and GPU/loader detection. **Complete** includes eight packages (30.39 GB before reuse); **Custom** lets you choose individual features. Hardware estimates are guidance, not an inference benchmark. Expand a package to inspect its location and pinned sources. Check upstream terms, including Fish Audio's restrictions on commercial and hosted use.
 

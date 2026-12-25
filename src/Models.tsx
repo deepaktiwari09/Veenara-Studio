@@ -199,6 +199,7 @@ export function Models({
             onChange={(e) => localStorage.setItem("startPage", e.target.value)}
           >
             <option>Applications</option>
+            <option>Library</option>
             <option>AI models</option>
           </select>
         </section>

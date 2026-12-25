@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Boxes,
   LayoutGrid,
+  LibraryBig,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
@@ -22,6 +23,7 @@ import {
 } from "lucide-react";
 import { version } from "../package.json";
 import { Models } from "./Models";
+import { Library } from "./Library";
 import "./studio.css";
 
 const products = {
@@ -227,12 +229,14 @@ function Studio() {
   });
   const ToggleIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
   const toggleLabel = collapsed ? "Expand sidebar" : "Collapse sidebar";
-  const [page, setPage] = useState<"Applications" | "AI models" | "Settings">(
-    () =>
-      localStorage.getItem("startPage") === "AI models"
-        ? "AI models"
-        : "Applications",
-  );
+  const [page, setPage] = useState<
+    "Applications" | "AI models" | "Library" | "Settings"
+  >(() => {
+    const saved = localStorage.getItem("startPage");
+    return saved === "AI models" || saved === "Library"
+      ? saved
+      : "Applications";
+  });
   useEffect(() => {
     document.title = `${page} | Veenara Studio`;
     window.scrollTo(0, 0);
@@ -352,6 +356,7 @@ function Studio() {
         {(
           [
             ["Applications", LayoutGrid],
+            ["Library", LibraryBig],
             ["AI models", Boxes],
             ["Settings", Settings],
           ] as const
@@ -378,7 +383,9 @@ function Studio() {
           <Info size={21} aria-hidden="true" /> {!collapsed && "About"}
         </button>
       </nav>
-      {page !== "Applications" ? (
+      {page === "Library" ? (
+        <Library busy={!!busy} setBusy={setBusy} />
+      ) : page !== "Applications" ? (
         <Models
           settings={page === "Settings"}
           setBusy={setBusy}

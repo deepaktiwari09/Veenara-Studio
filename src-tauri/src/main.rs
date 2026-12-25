@@ -1,5 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod library;
+mod local;
 mod manage;
 mod models;
 mod releases;
@@ -172,6 +174,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             inventory,
             launch,
+            library::storage,
             manage::check_updates,
             manage::manage_app,
             manage::windows_apps,

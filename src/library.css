@@ -1,0 +1,96 @@
+.library {
+  overflow-wrap: anywhere;
+}
+.library section,
+.library article {
+  margin: 1rem 0;
+  background: white;
+  border: 1px solid #dedeea;
+  border-radius: 1rem;
+  padding: 1.1rem;
+}
+.library .welcome {
+  padding: clamp(1rem, 5vw, 4rem);
+  text-align: center;
+}
+.welcome p {
+  max-width: 52ch;
+  margin: 0.75rem auto 1.5rem;
+}
+.welcome .row {
+  justify-content: center;
+}
+.welcome > svg,
+.asset-name > svg,
+.stats span svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.library .row > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.library form,
+.library label,
+.library .stats,
+.stats span,
+.asset-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.library form,
+.library .stats {
+  flex-wrap: wrap;
+}
+.library .stats,
+.library .filters {
+  margin-top: 1rem;
+}
+.library .stats {
+  font-size: 0.9rem;
+  gap: 1rem;
+  border-top: 1px solid #ececf4;
+  padding-top: 1rem;
+}
+.stats span svg {
+  width: 18px;
+}
+.library input:not([type="checkbox"]),
+.library select {
+  font: inherit;
+  color: inherit;
+  background: white;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d6d6e4;
+  border-radius: 0.6rem;
+}
+.library select {
+  max-width: min(100%, 18rem);
+}
+.library fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+.library label {
+  padding: 0.25rem 0;
+}
+.library input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.library details {
+  margin-top: 0.75rem;
+}
+.library button:disabled {
+  cursor: not-allowed;
+}
+.library [role="alert"] {
+  max-height: 12rem;
+  overflow: auto;
+}

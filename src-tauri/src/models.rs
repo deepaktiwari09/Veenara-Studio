@@ -1,4 +1,7 @@
-use crate::{manage, PRODUCTS};
+use crate::{
+    local::{blocking, home, plain},
+    manage, PRODUCTS,
+};
 use anyhow::{anyhow, bail, ensure, Context, Result};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -52,12 +55,6 @@ struct Record {
     stamps: Vec<(String, u64, u64)>,
 }
 
-fn home() -> Result<PathBuf> {
-    Ok(
-        PathBuf::from(std::env::var_os("LOCALAPPDATA").context("Local data folder unavailable")?)
-            .join("OpenSchooler/Veenara"),
-    )
-}
 impl Library {
     fn load(base: &Path) -> Result<Self> {
         let file = base.join("models-v1.json");
@@ -79,10 +76,6 @@ impl Library {
             .clone()
             .unwrap_or_else(|| base.join("Models"))
     }
-}
-fn plain(path: &Path) -> bool {
-    use std::os::windows::fs::MetadataExt;
-    fs::symlink_metadata(path).is_ok_and(|m| m.file_attributes() & 0x400 == 0)
 }
 fn length(path: &Path) -> u64 {
     fs::metadata(path).map(|m| m.len()).unwrap_or(0)
@@ -252,14 +245,6 @@ fn inventory(base: &Path) -> Result<Value> {
     let root = lib.root(base);
     Ok(json!({"root":root,"hardware":hardware(&root)?,
         "packages":catalog().iter().map(|p|p.view(base,&lib)).collect::<Vec<_>>() }))
-}
-async fn blocking<T: Send + 'static>(
-    job: impl FnOnce() -> Result<T> + Send + 'static,
-) -> Result<T, String> {
-    tauri::async_runtime::spawn_blocking(job)
-        .await
-        .map_err(|e| e.to_string())?
-        .map_err(|e| format!("{e:#}"))
 }
 #[tauri::command]
 pub async fn model_inventory() -> Result<Value, String> {
