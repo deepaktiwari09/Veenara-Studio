@@ -6,6 +6,22 @@ use std::{
 };
 
 fn request(exe: &Path, method: &str, args: Value) -> Result<Value> {
+    let result = rpc(
+        exe,
+        json!({"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":format!("audio.{method}"),"arguments":args}}),
+    )?;
+    let content = result["content"][0]["text"]
+        .as_str()
+        .context("Invalid response from Sound")?;
+    ensure!(result["isError"] != true, "Sound: {content}");
+    Ok(serde_json::from_str(content)?)
+}
+
+pub(crate) fn rpc(exe: &Path, request: Value) -> Result<Value> {
+    ensure!(
+        serde_json::to_vec(&request)?.len() < 262144,
+        "Sound request exceeds 256 KiB"
+    );
     let mut child = Command::new(exe)
         .arg("--mcp")
         .creation_flags(0x08000000)
@@ -17,7 +33,7 @@ fn request(exe: &Path, method: &str, args: Value) -> Result<Value> {
     for msg in [
         json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"veenara-studio","version":env!("CARGO_PKG_VERSION")}}}),
         json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
-        json!({"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":format!("audio.{method}"),"arguments":args}}),
+        request,
     ] {
         writeln!(input, "{msg}")?;
     }
@@ -25,12 +41,12 @@ fn request(exe: &Path, method: &str, args: Value) -> Result<Value> {
     let output = child.stdout.take().unwrap();
     let reader = std::thread::spawn(move || {
         let mut text = String::new();
-        output.take(1024 * 1024).read_to_string(&mut text)?;
+        output.take(34 * 1024 * 1024).read_to_string(&mut text)?;
         Ok::<_, std::io::Error>(text)
     });
     let start = Instant::now();
     while child.try_wait()?.is_none() {
-        if start.elapsed() > Duration::from_secs(15) {
+        if start.elapsed() > Duration::from_secs(40) {
             let _ = child.kill();
             let _ = child.wait();
             bail!("Sound timed out. Check Agent jobs before retrying.");
@@ -50,17 +66,18 @@ fn request(exe: &Path, method: &str, args: Value) -> Result<Value> {
                 r["result"]["serverInfo"]["name"].as_str(),
                 Some("audio-agent-studio" | "veenara-sound")
             )),
-        "Open Veenara Sound first and enable local clients in Agent."
+        "Sound did not complete the MCP handshake."
     );
     let result = &replies
         .iter()
         .find(|r| r["id"] == 2)
-        .context("Missing Sound response")?["result"];
-    let content = result["content"][0]["text"]
-        .as_str()
-        .context("Invalid response from Sound")?;
-    ensure!(result["isError"] != true, "Sound: {content}");
-    Ok(serde_json::from_str(content)?)
+        .context("Missing Sound response")?;
+    ensure!(
+        result.get("result").is_some(),
+        "Sound: {}",
+        result["error"]["message"]
+    );
+    Ok(result["result"].clone())
 }
 
 fn binding(id: &str, lib: &Library) -> Result<(&'static str, Value)> {
@@ -116,6 +133,7 @@ pub async fn connect_sound(app: tauri::AppHandle, id: String) -> Result<String, 
             .unwrap()
             .installed()
             .context("Install Veenara Sound first.")?;
+        crate::mcp::prepare_sound(&sound.path)?;
         let jobs = request(&sound.path, "list_jobs", json!({}))?;
         ensure!(
             !jobs

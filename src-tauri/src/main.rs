@@ -3,6 +3,7 @@
 mod library;
 mod local;
 mod manage;
+mod mcp;
 mod models;
 mod releases;
 
@@ -135,6 +136,9 @@ fn inventory(app: tauri::AppHandle) -> Vec<Entry> {
 fn start(path: &Path) -> Result<(), String> {
     let mut child = Command::new(path)
         .current_dir(path.parent().ok_or("Invalid installation directory")?)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
         .spawn()
         .map_err(|e| format!("Could not start the application: {e}"))?;
     std::thread::spawn(move || {
@@ -158,11 +162,20 @@ fn launch_product(id: String) -> Result<String, String> {
     let app = product
         .installed()
         .ok_or("Installation not found. Refresh the application list.")?;
-    start(&app.path)?;
+    if !mcp::restore(&app.path) {
+        start(&app.path)?;
+    }
     Ok(app.name.to_owned())
 }
 
 fn main() {
+    if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--mcp")) {
+        if let Err(e) = mcp::serve() {
+            eprintln!("{e:#}");
+            std::process::exit(1)
+        }
+        return;
+    }
     tauri::Builder::default()
         .on_window_event(|_, event| {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
@@ -173,6 +186,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             inventory,
+            mcp::connections,
             launch,
             library::storage,
             manage::check_updates,

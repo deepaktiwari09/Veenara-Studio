@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Channel, invoke } from "@tauri-apps/api/core";
+import { Connections } from "./Connections";
 import {
   AudioLines,
   BadgeCheck,
@@ -203,6 +204,9 @@ export function Models({
           </select>
         </section>
         <section>
+          <Connections busy={busy} />
+        </section>
+        <section>
           <h2>Model download folder</h2>
           <p>
             <code>{data?.root}</code>
@@ -355,7 +359,7 @@ export function Models({
             : `${batch.length} packages including dependencies. Files are downloaded and verified one at a time.`}
         </p>
         <p>
-          Open Sound and enable local clients under Agent before connecting.
+          Enable Sound local clients in Studio Settings before connecting.
           Review each job in Sound. Existing approval settings apply.
         </p>
         <fieldset disabled={busy} className="packages">

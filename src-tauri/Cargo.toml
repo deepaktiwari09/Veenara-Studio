@@ -1,6 +1,6 @@
 [package]
 name = "veenara-studio"
-version = "0.5.0"
+version = "0.6.0"
 edition = "2021"
 description = "Local application launcher for the Veenara creative suite"
 authors = ["OpenSchooler"]
@@ -23,4 +23,4 @@ rusqlite = { version = "0.37", features = ["bundled", "blob"] }
 fs2 = "0.4"
 zip = { version = "4", default-features = false, features = ["deflate"] }
 rfd = "0.18"
-windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem", "Win32_UI_WindowsAndMessaging", "Win32_Foundation"] }

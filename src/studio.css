@@ -201,6 +201,47 @@ header {
 .settings button {
   margin-top: 1rem;
 }
+.connections .row button {
+  margin-top: 0;
+}
+.connections label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  border-top: 1px solid #ececf4;
+  padding-top: 1rem;
+}
+.connections input {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  accent-color: #373264;
+}
+.connections span {
+  flex: 1;
+}
+.connections small {
+  display: block;
+  font-weight: 400;
+  margin-top: 0.25rem;
+}
+.connections details {
+  margin-top: 1rem;
+}
+.connections summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.connections textarea {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #dedeea;
+  border-radius: 0.6rem;
+  background: #fafafe;
+  resize: vertical;
+}
 .sidebar .sidebar-toggle {
   color: #585a70;
   margin-bottom: 0.6rem;

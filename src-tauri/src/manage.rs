@@ -239,7 +239,7 @@ fn move_packages(legacy: &Path, root: &Path) -> Result<()> {
 }
 
 // Lock across windows and Studio processes, including during setup and recovery.
-fn lock(dir: &Path) -> Result<File> {
+pub(crate) fn lock(dir: &Path) -> Result<File> {
     let f = File::options()
         .write(true)
         .create(true)

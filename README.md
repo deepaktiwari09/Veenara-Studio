@@ -2,7 +2,16 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
-## 0.5.0 · Film and Sound migration
+## 0.6.0 · One local MCP connection
+
+Open **Settings → Local MCP access**. Enable the editors you want, then copy **Connect your assistant** into your client's MCP server configuration. Use the installed Studio executable for a stable path. Reconnect the client to refresh its tool list. Access is checked again on every call.
+
+- `veenara-studio.exe --mcp` serves newline-delimited JSON-RPC over standard input/output without starting the launcher UI or opening a network port. Each connection handles one request at a time.
+- **Film live tools** exposes `film.*` through Film 0.96's live mailbox. Start with `film.list_projects`, then `film.open_project` before project-specific calls. Film validates calls in the receiving window. Standalone scene-file tools remain in Film's separate Node adapter. The bundled schema snapshot can be regenerated with `../Veenara-Film/node_modules/.bin/tsx.cmd scripts/film-tools.ts` from the Studio repo.
+- **Sound local clients** controls the same `agent_enabled` preference as Sound 0.16 (schema 3). Studio discovers `audio.*` from the installed editor. Sound's automatic execution is session-specific; pending jobs still require review in Sound when automatic execution is off. Studio does not grant microphone access. `audio.list_jobs`, `audio.get_job_status` and `audio.cancel_job` work without launching a desktop window.
+- **Launch editors minimized when needed** starts a missing desktop editor for live work, including Sound model connections. Existing windows are reused. Choose **Open** in Applications to restore an editor. Editors remain independent when the client disconnects. Project windows and interactive prompts may still appear. Film access and minimized launch are off by default and saved in `%LOCALAPPDATA%\OpenSchooler\Veenara\mcp-v1.json`.
+
+## Film and Sound migration
 
 Studio keeps one library per Windows user under `%LOCALAPPDATA%\OpenSchooler\Veenara\Library`. Opening **Library**, returning focus or selecting **Refresh** checks Film then Sound, one at a time. **Editor history → Recheck sources** forces a full read. The migration is one-way: SQLite sources are opened read-only; each editor continues saving in its native format. Identical stored bytes share one SHA-256 file in the library. Studio keeps imported history after an editor prunes its local revisions.
 
@@ -27,7 +36,7 @@ Open **AI models** at any time or after installing an editor. **Minimal** leaves
 
 - **Find existing** adds a package folder to local discovery. Studio also checks Sound's default package folders and the standard `C:\AI-Models` layout. New downloads go to `%LOCALAPPDATA%\OpenSchooler\Veenara\Models`; the adjacent `models-v1.json` records locations and verification metadata.
 - **Verify offline** checks SHA-256 without downloading. **Set up** downloads missing assets one at a time, verifies them and prepares runtimes. Resume by selecting the same packages and choosing **Set up** again. Studio leaves damaged existing files in place: move the affected file aside and retry. Setup repeats full verification; the inventory uses size and modification times to display previous results.
-- **Connect** submits one configuration job through the installed Sound editor's local Agent. Enable local clients in Sound and check the job there. Sound's approval settings apply. Film uses this configuration through its Sound integration; standalone ComfyUI workflows have separate settings. Whisper and alignment require a common directory; Studio copies separated files into managed storage when necessary. Sound extracts verified CPU runtime archives on demand.
+- **Connect** submits one configuration job through the installed Sound editor's local Agent. Enable Sound local clients in Studio Settings. Sound's approval settings apply. Film uses this configuration through its Sound integration; standalone ComfyUI workflows have separate settings. Whisper and alignment require a common directory; Studio copies separated files into managed storage when necessary. Sound extracts verified CPU runtime archives on demand.
 - **Uninstall** on an installed editor's card requests confirmation. For externally managed installs, **Uninstall in Windows** opens Installed Apps. Model storage is independent of editor installations.
 
 Optional Rust checks: `local_models` verifies the standard local Drama, MOSS and audio.cpp installation read-only. `archives` and `runtime_install` download pinned runtime archives and cleanup assets into temporary folders. Run each by name with `-- --ignored --nocapture`.

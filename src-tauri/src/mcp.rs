@@ -1,0 +1,469 @@
+//! One local stdio endpoint. Only the desktop settings command can change access.
+use crate::{local, manage, models::sound, PRODUCTS};
+use anyhow::{bail, ensure, Context, Result};
+use rusqlite::{Connection, OpenFlags};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use std::{
+    fs::{self, File},
+    io::{self, BufRead, Read, Write},
+    path::{Path, PathBuf},
+    thread::sleep,
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
+};
+use windows_sys::Win32::{
+    Foundation::{HWND, LPARAM},
+    UI::WindowsAndMessaging::*,
+};
+
+#[derive(Default, Serialize, Deserialize)]
+struct Policy {
+    film: bool,
+    background: bool,
+}
+fn config() -> Result<PathBuf> {
+    Ok(local::home()?.join("mcp-v1.json"))
+}
+fn policy() -> Result<Policy> {
+    let file = config()?;
+    if !file.try_exists()? {
+        return Ok(Policy::default());
+    }
+    Ok(serde_json::from_reader(File::open(file)?)?)
+}
+fn sound_db() -> Result<PathBuf> {
+    Ok(
+        PathBuf::from(std::env::var_os("LOCALAPPDATA").context("Missing local profile")?)
+            .join("io.github.deepaktiwari09.audioagentstudio/studio.sqlite"),
+    )
+}
+fn sound_access(path: &Path, change: Option<bool>) -> Result<bool> {
+    if !path.try_exists()? && change.is_none() {
+        return Ok(false);
+    }
+    ensure!(local::plain(path), "Sound database unavailable");
+    let db = Connection::open_with_flags(
+        path,
+        if change.is_some() {
+            OpenFlags::SQLITE_OPEN_READ_WRITE
+        } else {
+            OpenFlags::SQLITE_OPEN_READ_ONLY
+        },
+    )?;
+    db.busy_timeout(Duration::from_secs(3))?;
+    db.execute_batch("PRAGMA trusted_schema=OFF")?;
+    ensure!(
+        db.query_row("PRAGMA user_version", [], |r| r.get::<_, i64>(0))? == 3,
+        "Unsupported Sound database"
+    );
+    if let Some(on) = change {
+        db.execute("INSERT INTO settings(key,value) VALUES('agent_enabled',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",[if on{"1"}else{"0"}])?;
+    }
+    Ok(db.query_row(
+        "SELECT EXISTS(SELECT 1 FROM settings WHERE key='agent_enabled' AND value='1')",
+        [],
+        |r| r.get(0),
+    )?)
+}
+
+// Match the installed executable and a desktop window, never an --mcp subprocess.
+fn window(path: &Path) -> Option<HWND> {
+    let mut system = sysinfo::System::new();
+    system.refresh_processes(sysinfo::ProcessesToUpdate::All, true);
+    let mut found: (Vec<u32>, HWND) = (
+        system
+            .processes()
+            .values()
+            .filter(|p| {
+                p.exe()
+                    .is_some_and(|exe| exe.as_os_str().eq_ignore_ascii_case(path.as_os_str()))
+            })
+            .map(|p| p.pid().as_u32())
+            .collect(),
+        std::ptr::null_mut(),
+    );
+    unsafe extern "system" fn visit(hwnd: HWND, param: LPARAM) -> i32 {
+        // EnumWindows invokes the callback synchronously while `found` lives.
+        let (ids, slot) = unsafe { &mut *(param as *mut (Vec<u32>, HWND)) };
+        let mut pid = 0;
+        unsafe {
+            GetWindowThreadProcessId(hwnd, &mut pid);
+            if ids.contains(&pid)
+                && IsWindowVisible(hwnd) != 0
+                && GetWindow(hwnd, GW_OWNER).is_null()
+            {
+                *slot = hwnd;
+                return 0;
+            }
+        }
+        1
+    }
+    if found.0.is_empty() {
+        return None;
+    }
+    unsafe {
+        EnumWindows(Some(visit), (&mut found as *mut (Vec<u32>, HWND)) as LPARAM);
+    }
+    (!found.1.is_null()).then_some(found.1)
+}
+pub(super) fn restore(path: &Path) -> bool {
+    if let Some(hwnd) = window(path) {
+        unsafe {
+            ShowWindowAsync(hwnd, SW_RESTORE);
+            SetForegroundWindow(hwnd);
+        }
+        return true;
+    }
+    false
+}
+fn installed(index: usize) -> Option<PathBuf> {
+    let p = &PRODUCTS[index];
+    p.installed()
+        .filter(|a| a.name == p.editions[0].0)
+        .map(|a| a.path)
+}
+pub(crate) fn start_minimized(path: &Path) -> Result<()> {
+    if window(path).is_some() {
+        return Ok(());
+    }
+    crate::start(path).map_err(anyhow::Error::msg)?;
+    let start = Instant::now();
+    while start.elapsed() < Duration::from_secs(15) {
+        sleep(Duration::from_millis(250));
+        if let Some(hwnd) = window(path) {
+            unsafe {
+                ShowWindowAsync(hwnd, SW_SHOWMINNOACTIVE);
+            }
+            return Ok(());
+        }
+    }
+    bail!("Editor did not become ready. Check its window before retrying.")
+}
+
+pub(crate) fn prepare_sound(path: &Path) -> Result<()> {
+    ensure!(
+        sound_access(&sound_db()?, None)?,
+        "Enable Sound local clients in Studio Settings."
+    );
+    if policy()?.background {
+        start_minimized(path)?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn connections(
+    app: tauri::AppHandle,
+    setting: Option<String>,
+    enabled: Option<bool>,
+) -> Result<Value, String> {
+    local::blocking(move || connection_state(app, setting, enabled)).await
+}
+fn connection_state(
+    app: tauri::AppHandle,
+    setting: Option<String>,
+    enabled: Option<bool>,
+) -> Result<Value> {
+    let _guard = setting
+        .as_ref()
+        .map(|_| manage::launch_guard(&app))
+        .transpose()
+        .map_err(anyhow::Error::msg)?;
+    let mut p = policy()?;
+    let film = installed(0);
+    let sound = installed(1);
+    let db = sound_db()?;
+    if let Some(key) = setting {
+        let on = enabled.context("Missing setting")?;
+        match key.as_str() {
+            "film" | "background" => {
+                if key == "film" {
+                    p.film = on
+                } else {
+                    p.background = on
+                }
+                let mut tmp = tempfile::NamedTempFile::new_in(local::home()?)?;
+                serde_json::to_writer_pretty(&mut tmp, &p)?;
+                tmp.as_file().sync_all()?;
+                tmp.persist(config()?)?;
+            }
+            "sound" => {
+                if on && !db.try_exists()? {
+                    start_minimized(sound.as_deref().context("Install Sound first")?)?;
+                    for _ in 0..50 {
+                        if db.exists() && sound_access(&db, None).is_ok() {
+                            break;
+                        }
+                        sleep(Duration::from_millis(100));
+                    }
+                }
+                sound_access(&db, Some(on))?;
+            }
+            _ => bail!("Unknown connection setting"),
+        }
+    }
+    let status = |path: Option<PathBuf>| match path {
+        None => "Not installed",
+        Some(path) if window(&path).is_some() => "Running",
+        _ => "Installed",
+    };
+    let access = sound_access(&db, None);
+    let config =
+        json!({"mcpServers":{"veenara":{"command":std::env::current_exe()?,"args":["--mcp"]}}});
+    Ok(
+        json!({"film":p.film,"background":p.background,"sound":access.as_ref().copied().unwrap_or(false),"warning":access.err().map(|e|e.to_string()),"filmStatus":status(film),"soundStatus":status(sound),"config":serde_json::to_string_pretty(&config)?}),
+    )
+}
+
+fn film_tools() -> Result<Vec<Value>> {
+    Ok(serde_json::from_str(include_str!("film-tools.json"))?)
+}
+fn target(name: &str, args: &Value) -> Result<String> {
+    if !matches!(name, "open_project" | "build_status" | "control_build") {
+        if let Some(project) = args.get("project") {
+            return Ok(format!(
+                "project-{}",
+                project.as_u64().context("Invalid project index")?
+            ));
+        }
+    }
+    Ok("main".into())
+}
+fn film_call(dir: &Path, name: &str, args: &Value) -> Result<Value> {
+    let label = target(name, args)?;
+    fs::create_dir_all(dir)?;
+    ensure!(local::plain(dir), "Invalid Film mailbox");
+    let mut id = [0; 16];
+    ring::rand::SecureRandom::fill(&ring::rand::SystemRandom::new(), &mut id)
+        .map_err(|_| anyhow::anyhow!("Missing randomness"))?;
+    let h = format!("{:032x}", u128::from_be_bytes(id));
+    let stem = dir.join(format!(
+        "{label}-{}-{}-{}-{}-{}",
+        &h[..8],
+        &h[8..12],
+        &h[12..16],
+        &h[16..20],
+        &h[20..]
+    ));
+    let request = stem.with_extension("request");
+    let reply = stem.with_extension("reply");
+    let mut tmp = tempfile::NamedTempFile::new_in(dir)?;
+    let expires = SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis() as u64 + 15000;
+    serde_json::to_writer(
+        &mut tmp,
+        &json!({"name":name,"args":args,"expires":expires}),
+    )?;
+    drop(tmp.persist_noclobber(&request)?);
+    let start = Instant::now();
+    while !reply.try_exists()? {
+        if start.elapsed() > Duration::from_secs(15) && fs::remove_file(&request).is_ok() {
+            bail!("Film window {label} unavailable. Use film.open_project for project tools.")
+        }
+        ensure!(
+            start.elapsed() < Duration::from_secs(105),
+            "Film response timed out. Inspect the project before retrying."
+        );
+        sleep(Duration::from_millis(75));
+    }
+    let data = fs::read(&reply);
+    let _ = fs::remove_file(&reply);
+    let v: Value = serde_json::from_slice(&data?)?;
+    if let Some(e) = v["error"].as_str() {
+        bail!("{e}")
+    }
+    let data = &v["data"];
+    if let Some(png) = data["png"].as_str() {
+        return Ok(json!({"content":[{"type":"image","mimeType":"image/png","data":png}]}));
+    }
+    Ok(json!({"content":[{"type":"text","text":data.to_string()}]}))
+}
+fn guard() -> Result<File> {
+    let dir = local::home()?.join("installers");
+    fs::create_dir_all(&dir)?;
+    manage::lock(&dir).map_err(anyhow::Error::msg)
+}
+fn tools(method: &str, params: &Value) -> Result<Value> {
+    let _guard = guard()?;
+    let p = policy()?;
+    let list = method == "tools/list";
+    let name = params["name"].as_str().unwrap_or_default();
+    let mut catalog = vec![];
+    if p.film && (list || name.starts_with("film.")) {
+        if let Some(exe) = installed(0) {
+            catalog = film_tools()?;
+            if !list && catalog.iter().any(|t| t["name"] == name) {
+                let args = params.get("arguments").cloned().unwrap_or(json!({}));
+                ensure!(args.is_object(), "Expected tool arguments");
+                if p.background {
+                    start_minimized(&exe)?
+                } else {
+                    ensure!(
+                        window(&exe).is_some(),
+                        "Open Film or enable background launch"
+                    )
+                }
+                let dir =
+                    PathBuf::from(std::env::var_os("APPDATA").context("Missing Film profile")?)
+                        .join("com.deepaktiwari09.videoagentstudio/MCP/Live");
+                drop(_guard);
+                return film_call(&dir, &name[5..], &args);
+            }
+        }
+    }
+    if (list || name.starts_with("audio.")) && sound_access(&sound_db()?, None).unwrap_or(false) {
+        if let Some(exe) = installed(1) {
+            let polling = matches!(
+                name,
+                "audio.list_jobs" | "audio.cancel_job" | "audio.get_job_status"
+            );
+            if !list && p.background && !polling {
+                start_minimized(&exe)?;
+            }
+            let msg = json!({"jsonrpc":"2.0","id":2,"method":method,"params":params});
+            // Long polls must not block Settings, other clients or job cancellation.
+            if polling {
+                drop(_guard);
+            }
+            let result = sound::rpc(&exe, msg);
+            if !list {
+                return result;
+            }
+            match result {
+                Ok(v) => catalog.extend(
+                    v["tools"]
+                        .as_array()
+                        .context("Invalid Sound catalog")?
+                        .iter()
+                        .cloned(),
+                ),
+                Err(e) if !catalog.is_empty() => eprintln!("Sound unavailable: {e}"),
+                Err(e) => return Err(e),
+            }
+        }
+    }
+    ensure!(list, "Unknown or disabled tool. Check Studio Settings.");
+    Ok(json!({"tools":catalog}))
+}
+fn dispatch(msg: Value) -> Option<Value> {
+    let id = &msg["id"];
+    let err = |code, message: &str| json!({"jsonrpc":"2.0","id":id,"error":{"code":code,"message":message}});
+    if msg["jsonrpc"] != "2.0" || !msg["method"].is_string() {
+        return Some(err(-32600, "Invalid request"));
+    }
+    msg.get("id")?;
+    let params = &msg["params"];
+    let result = match msg["method"].as_str()? {
+        "initialize" => {
+            let version = params["protocolVersion"]
+                .as_str()
+                .filter(|v| ["2024-11-05", "2025-03-26", "2025-06-18"].contains(v))
+                .unwrap_or("2025-11-25");
+            json!({"protocolVersion":version,"serverInfo":{"name":"veenara-studio","version":env!("CARGO_PKG_VERSION")},"capabilities":{"tools":{}},"instructions":"Use film.list_projects then film.open_project before project tools. Sound jobs follow the editor's approval settings. Poll audio.get_job_status."})
+        }
+        "ping" => json!({}),
+        m @ ("tools/list" | "tools/call") => match tools(m, params) {
+            Ok(v) => v,
+            Err(e) if m == "tools/call" => {
+                json!({"isError":true,"content":[{"type":"text","text":format!("{e:#}")}]})
+            }
+            Err(e) => return Some(err(-32603, &format!("{e:#}"))),
+        },
+        _ => return Some(err(-32601, "Unknown method")),
+    };
+    Some(json!({"jsonrpc":"2.0","id":id,"result":result}))
+}
+pub fn serve() -> Result<()> {
+    let mut input = io::stdin().lock();
+    let mut out = io::stdout().lock();
+    loop {
+        let mut line = Vec::new();
+        let n = input
+            .by_ref()
+            .take(34 * 1024 * 1024 + 1)
+            .read_until(b'\n', &mut line)?;
+        if n == 0 {
+            return Ok(());
+        }
+        ensure!(n <= 34 * 1024 * 1024, "MCP request too large");
+        let reply = match serde_json::from_slice(&line) {
+            Ok(msg) => dispatch(msg),
+            Err(_) => Some(
+                json!({"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Parse error"}}),
+            ),
+        };
+        if let Some(reply) = reply {
+            writeln!(out, "{reply}")?;
+            out.flush()?;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn settings_change_only_sound_access() -> Result<()> {
+        let root = tempfile::tempdir()?;
+        let path = root.path().join("studio.sqlite");
+        assert!(!sound_access(&path, None)?);
+        assert!(!path.exists());
+        let db = Connection::open(&path)?;
+        db.execute_batch("PRAGMA user_version=3;CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT);INSERT INTO settings VALUES('workspace','keep');")?;
+        assert!(sound_access(&path, Some(true))?);
+        assert!(!sound_access(&path, Some(false))?);
+        assert_eq!(
+            db.query_row(
+                "SELECT value FROM settings WHERE key='workspace'",
+                [],
+                |r| r.get::<_, String>(0)
+            )?,
+            "keep"
+        );
+        db.execute_batch("PRAGMA user_version=4")?;
+        assert!(sound_access(&path, Some(true)).is_err());
+        Ok(())
+    }
+    #[test]
+    fn live_bridge_routes_to_editor_windows() -> Result<()> {
+        let args = json!({"project":2});
+        assert_eq!(target("open_project", &args)?, "main");
+        assert_eq!(target("inspect_project", &args)?, "project-2");
+        assert!(target("inspect_project", &json!({"project":"../"})).is_err());
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().to_owned();
+        let client = std::thread::spawn(move || film_call(&path, "inspect_project", &args));
+        for _ in 0..100 {
+            if let Some(file) = fs::read_dir(dir.path())?
+                .flatten()
+                .map(|f| f.path())
+                .find(|f| f.extension().is_some_and(|s| s == "request"))
+            {
+                assert!(file
+                    .file_name()
+                    .unwrap()
+                    .to_string_lossy()
+                    .starts_with("project-2-"));
+                let msg: Value = serde_json::from_reader(File::open(&file)?)?;
+                assert_eq!(msg["args"]["project"], 2);
+                fs::remove_file(&file)?;
+                fs::write(file.with_extension("reply"), br#"{"data":{"ok":true}}"#)?;
+                assert_eq!(
+                    client.join().unwrap()?["content"][0]["text"],
+                    r#"{"ok":true}"#
+                );
+                return Ok(());
+            }
+            sleep(Duration::from_millis(20));
+        }
+        bail!("Missing request")
+    }
+    #[test]
+    fn no_control_methods_or_notification_side_effects() {
+        assert!(dispatch(
+            json!({"jsonrpc":"2.0","method":"tools/call","params":{"name":"audio.snapshot"}})
+        )
+        .is_none());
+        let denied = dispatch(json!({"jsonrpc":"2.0","id":"x","method":"connections"})).unwrap();
+        assert_eq!(denied["error"]["code"], -32601);
+    }
+}
