@@ -1,6 +1,6 @@
 [package]
 name = "veenara-studio"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Local application launcher for the Veenara creative suite"
 authors = ["OpenSchooler"]
@@ -12,6 +12,9 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 winreg = "0.56"
-
-[dev-dependencies]
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "default-tls"] }
+ring = "0.17"
+semver = "1"
 tempfile = "3"
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }

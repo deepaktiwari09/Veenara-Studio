@@ -1,5 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod manage;
+mod releases;
+
 use serde::Serialize;
 use std::{
     path::{Path, PathBuf},
@@ -44,6 +47,7 @@ struct Installation {
 struct Entry {
     id: &'static str,
     installation: Option<Installation>,
+    management: Result<manage::Options, String>,
 }
 
 fn registered(name: &str) -> Vec<(PathBuf, Option<String>)> {
@@ -114,12 +118,13 @@ impl Product {
 }
 
 #[tauri::command]
-fn inventory() -> Vec<Entry> {
+fn inventory(app: tauri::AppHandle) -> Vec<Entry> {
     PRODUCTS
         .iter()
         .map(|p| Entry {
             id: p.id,
             installation: p.installed(),
+            management: manage::available(&app, p),
         })
         .collect()
 }
@@ -136,7 +141,12 @@ fn start(path: &Path) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn launch(id: String) -> Result<String, String> {
+fn launch(app: tauri::AppHandle, id: String) -> Result<String, String> {
+    let _guard = manage::launch_guard(&app)?;
+    launch_product(id)
+}
+
+fn launch_product(id: String) -> Result<String, String> {
     // Recheck disk on every launch; never accept a path or arguments from the webview.
     let product = PRODUCTS
         .iter()
@@ -151,7 +161,19 @@ fn launch(id: String) -> Result<String, String> {
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![inventory, launch])
+        .on_window_event(|_, event| {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if manage::setting_up() {
+                    api.prevent_close();
+                }
+            }
+        })
+        .invoke_handler(tauri::generate_handler![
+            inventory,
+            launch,
+            manage::check_updates,
+            manage::manage_app
+        ])
         .run(tauri::generate_context!())
         .expect("Unable to start Veenara Studio");
 }
@@ -188,12 +210,14 @@ mod tests {
         assert!(scan().is_none());
         fs::write(folder.path().join("veenara-sound.exe"), []).unwrap();
         assert_eq!(scan().unwrap().version.as_deref(), Some("1.2.3"));
-        assert!(launch("..\\other.exe".into()).is_err());
+        assert!(launch_product("..\\other.exe".into()).is_err());
     }
 
     #[test]
     #[ignore = "manual read-only check of this Windows installation"]
     fn local_inventory() {
-        println!("{:#?}", inventory());
+        for p in &PRODUCTS {
+            println!("{:#?}", p.installed());
+        }
     }
 }
