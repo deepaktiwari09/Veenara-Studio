@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Boxes,
   LayoutGrid,
+  Settings,
   Download,
   Wrench,
   Trash2,
@@ -218,7 +219,16 @@ function Artwork({ id }: { id: ProductId }) {
 }
 
 function Studio() {
-  const [models, setModels] = useState(false);
+  const [page, setPage] = useState<"Applications" | "AI models" | "Settings">(
+    () =>
+      localStorage.getItem("startPage") === "AI models"
+        ? "AI models"
+        : "Applications",
+  );
+  useEffect(() => {
+    document.title = `${page} | Veenara Studio`;
+    window.scrollTo(0, 0);
+  }, [page]);
   const about = useRef<HTMLDialogElement>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
@@ -266,7 +276,7 @@ function Studio() {
       setMessage(
         await invoke<string>("manage_app", { id, plan, progress: channel }),
       );
-      if (plan.action === "Install") setModels(true);
+      if (plan.action === "Install") setPage("AI models");
     } catch (e) {
       setMessage("");
       setError(String(e));
@@ -312,29 +322,37 @@ function Studio() {
               Veenara Studio<small>by OpenSchooler</small>
             </div>
           </div>
-          <nav className="row" aria-label="Studio">
-            <button
-              aria-pressed={!models}
-              disabled={!!busy}
-              onClick={() => setModels(false)}
-            >
-              <LayoutGrid size={17} /> Applications
-            </button>
-            <button
-              aria-pressed={models}
-              disabled={!!busy}
-              onClick={() => setModels(true)}
-            >
-              <Boxes size={18} /> AI models
-            </button>
-          </nav>
-          <button onClick={() => about.current?.showModal()}>
-            <Info size={17} /> About
-          </button>
         </div>
       </header>
-      {models ? (
+      <nav className="sidebar" aria-label="Studio">
+        {(
+          [
+            ["Applications", LayoutGrid],
+            ["AI models", Boxes],
+            ["Settings", Settings],
+          ] as const
+        ).map(([name, Icon]) => (
+          <button
+            key={name}
+            className={name === "Settings" ? "preferences" : undefined}
+            aria-current={page === name ? "page" : undefined}
+            disabled={!!busy}
+            onClick={() => setPage(name)}
+          >
+            <Icon size={21} aria-hidden="true" />
+            {name}
+          </button>
+        ))}
+        <button
+          onClick={() => about.current?.showModal()}
+          aria-haspopup="dialog"
+        >
+          <Info size={21} aria-hidden="true" /> About
+        </button>
+      </nav>
+      {page !== "Applications" ? (
         <Models
+          settings={page === "Settings"}
           setBusy={setBusy}
           busy={!!busy}
           sound={entries.some((e) => e.id === "sound" && e.installation)}

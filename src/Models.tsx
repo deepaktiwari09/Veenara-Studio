@@ -79,12 +79,14 @@ const format = (n: number) =>
       : `${(n / 2 ** 20).toFixed(1)} MiB`;
 
 export function Models({
+  settings,
   busy,
   setBusy,
   sound,
 }: {
   busy: boolean;
   setBusy: (s: string | null) => void;
+  settings: boolean;
   sound: boolean;
 }) {
   const [data, setData] = useState<Inventory>();
@@ -119,11 +121,7 @@ export function Models({
     }
   }
   useEffect(() => {
-    document.title = "AI models | Veenara Studio";
     void run(async () => "");
-    return () => {
-      document.title = "Applications | Veenara Studio";
-    };
   }, []);
   const h = data?.hardware;
   const packages = data?.packages ?? [];
@@ -189,6 +187,37 @@ export function Models({
       return "";
     });
   }
+  if (settings)
+    return (
+      <main className="wrap settings">
+        <h1>Settings</h1>
+        <section className="row">
+          <label htmlFor="startPage">Open Studio on</label>
+          <select
+            id="startPage"
+            defaultValue={localStorage.getItem("startPage") ?? "Applications"}
+            onChange={(e) => localStorage.setItem("startPage", e.target.value)}
+          >
+            <option>Applications</option>
+            <option>AI models</option>
+          </select>
+        </section>
+        <section>
+          <h2>Model download folder</h2>
+          <p>
+            <code>{data?.root}</code>
+          </p>
+          <p>
+            Changing this folder only affects new downloads. Existing models
+            stay in place.
+          </p>
+          <button disabled={busy} onClick={() => choose(true)}>
+            <FolderOpen size={17} /> Change folder
+          </button>
+        </section>
+        {error && <p role="alert">{error}</p>}
+      </main>
+    );
   return (
     <main className="wrap models">
       <div className="row">
