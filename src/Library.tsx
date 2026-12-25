@@ -16,6 +16,7 @@ import {
   Search,
   ShieldCheck,
   Download,
+  Clapperboard,
 } from "lucide-react";
 import "./library.css";
 
@@ -38,6 +39,7 @@ type Data = {
 };
 type Progress = { name: string; done: number; total: number };
 type Reply = {
+  film?: string[];
   data: Data | null;
   project?: string;
   message?: string;
@@ -67,6 +69,8 @@ export function Library({
   const [data, setData] = useState<Data | null>(null);
   const [project, setProject] = useState("");
   const [name, setName] = useState("");
+  const [film, setFilm] = useState<string[]>([]);
+  const [source, setSource] = useState("");
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
@@ -80,12 +84,23 @@ export function Library({
     const channel = new Channel<Progress>();
     channel.onmessage = setProgress;
     try {
-      const reply = await invoke<Reply | null>("storage", {
+      let reply = await invoke<Reply | null>("storage", {
         workspace: data?.id ?? null,
         action: { action, ...params },
         progress: channel,
       });
       if (!reply) return;
+      if (action === "open" || action === "create") {
+        reply = await invoke<Reply>("storage", {
+          workspace: reply.data?.id,
+          action: { action: "list" },
+          progress: channel,
+        });
+      }
+      if (reply.film) {
+        setFilm(reply.film);
+        setSource(reply.film.includes(source) ? source : (reply.film[0] ?? ""));
+      }
       if (
         reply.data?.id !== data?.id ||
         action === "open" ||
@@ -197,6 +212,39 @@ export function Library({
               Verify library
             </button>
           </div>
+          {film.length > 0 && (
+            <>
+              <div className="row filters">
+                <label>
+                  <Clapperboard size={18} />
+                  Film project
+                </label>
+                <select
+                  aria-label="Saved Film project"
+                  value={source}
+                  disabled={busy}
+                  onChange={(e) => setSource(e.target.value)}
+                >
+                  {film.map((n, i) => (
+                    <option key={i} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  disabled={busy || !source}
+                  onClick={() => run("linkFilm", { name: source })}
+                >
+                  <RefreshCw size={16} />
+                  Link Film project
+                </button>
+              </div>
+              <p>
+                Link saved characters, stories and clips as JSON records.
+                Refresh updates linked projects. Original media stays in Film.
+              </p>
+            </>
+          )}
         </section>
       )}
       {progress && (

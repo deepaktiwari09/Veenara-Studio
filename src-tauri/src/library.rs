@@ -16,6 +16,7 @@ use std::{
 };
 use tauri::ipc::Channel;
 use tempfile::NamedTempFile;
+mod film;
 
 const INDEX: &str = "library.sqlite";
 const SCHEMA:&str="
@@ -35,6 +36,9 @@ COMMIT;";
 #[serde(tag = "action", rename_all = "camelCase")]
 pub enum Action {
     List,
+    LinkFilm {
+        name: String,
+    },
     Create,
     Open,
     Project {
@@ -316,6 +320,49 @@ mod tests {
     use super::*;
     fn quiet(_: &str, _: u64, _: u64) {}
     #[test]
+    fn film_project_records_sync_without_duplicate_assets() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let root = dir.path().join("workspace");
+        fs::create_dir(&root)?;
+        let mut s = Store::open(root, true)?;
+        let source = dir.path().join("studio.sqlite");
+        let film = Connection::open(&source)?;
+        film.execute_batch(
+            "PRAGMA user_version=2; CREATE TABLE revisions(id INTEGER PRIMARY KEY,data TEXT);",
+        )?;
+        let save = |script: &str| {
+            film.execute("INSERT INTO revisions(data) VALUES(?)",[json!({
+            "global":[{"kind":"Character","name":"Not shared"}],
+            "projects":[{"name":"Example","assets":[{"name":"A","kind":"Character","id":"a"},{"name":"B","kind":"Character","id":"b"}],
+                "timelines":[{"name":"Opening","script":script,"clips":[{"id":"clip","scene":{}}]}]},
+                {"name":"Other","assets":[],"timelines":[]}]
+        }).to_string()])
+        };
+        save("First")?;
+        let (_, errors) = s.sync_film(&source, Some("Example"))?;
+        assert!(errors.is_empty());
+        let data = s.view()?;
+        assert_eq!(data["assets"].as_array().unwrap().len(), 4);
+        assert_eq!(data["projects"].as_array().unwrap().len(), 1);
+        assert!(data["assets"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|a| a["projects"] == json!([data["projects"][0]["id"]])));
+        s.sync_film(&source, None)?;
+        assert_eq!(s.view()?["count"], 4);
+        save("Second")?;
+        s.sync_film(&source, None)?;
+        assert_eq!(s.view()?["assets"].as_array().unwrap().len(), 4);
+        assert_eq!(s.view()?["count"], 5);
+        assert!(s.verify(&quiet)?.is_empty());
+        assert_eq!(
+            film.query_row("SELECT count(*) FROM revisions", [], |r| r.get::<_, i64>(0))?,
+            2
+        );
+        Ok(())
+    }
+    #[test]
     fn shared_assets_survive_unlink_reopen_and_source_edits() -> Result<()> {
         let dir = tempfile::tempdir()?;
         let root = dir.path().join("workspace");
@@ -429,7 +476,37 @@ pub async fn storage(
         );
         let mut result = json!({});
         match action {
-            Action::List => (),
+            Action::List | Action::LinkFilm { .. } => {
+                let path = PathBuf::from(
+                    std::env::var_os("APPDATA").context("Film data folder unavailable")?,
+                )
+                .join("com.deepaktiwari09.videoagentstudio/studio.sqlite");
+                let selected = if let Action::LinkFilm { name } = &action {
+                    Some(name.as_str())
+                } else {
+                    None
+                };
+                if path.try_exists()? || selected.is_some() {
+                    match store.sync_film(&path, selected) {
+                        Ok((names, errors)) => {
+                            result["film"] = json!(names);
+                            result["errors"] = json!(errors);
+                            if let Some(name) = selected {
+                                result["project"] = json!(store.film_project(name)?);
+                                result["message"] = json!(format!(
+                                    "Linked {name}. Refresh to read the latest saved Film records."
+                                ));
+                            }
+                        }
+                        Err(e) if selected.is_none() => {
+                            result["errors"] = json!([format!("Film refresh failed: {e:#}")])
+                        }
+                        Err(e) => return Err(e),
+                    }
+                } else {
+                    result["film"] = json!([]);
+                }
+            }
             Action::Create | Action::Open => unreachable!(),
             Action::Project { name } => result["project"] = json!(store.project(&name)?),
             Action::Assign {

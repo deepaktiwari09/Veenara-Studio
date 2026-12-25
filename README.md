@@ -2,7 +2,9 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
-## 0.4.0 · Shared local storage
+## 0.4.1 · Shared local storage
+
+In **Library**, select a saved Film project and choose **Link Film project**. Studio reads Film's latest saved revision in read-only mode. Project assets, stories and clips become separate JSON records linked to the matching workspace project. Opening Library or choosing **Refresh** updates linked projects. Previously saved record bytes are retained. Unlinking an asset from a project does not remove its underlying record. Film 0.96 identifies projects and stories by name: after a rename, link the new project name; old records remain available. This is a one-way index, not a replacement for a Film project backup. Global assets, external media, IndexedDB content and full revision history remain in Film.
 
 Choose **Library → New workspace** and select an empty local folder outside any application installation. Use **Open workspace** to reconnect a library or switch between workspaces. The last selection is stored in `%LOCALAPPDATA%\OpenSchooler\Veenara\workspace-v1.json`. Studio never creates a replacement database when a drive is missing. **Settings → Open Studio on** can open the library at startup.
 
