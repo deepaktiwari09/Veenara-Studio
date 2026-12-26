@@ -18,6 +18,7 @@ import {
   PackageOpen,
 } from "lucide-react";
 import "./library.css";
+import { Universal, type Timing } from "./Universal";
 
 type Asset = {
   id: string;
@@ -28,6 +29,7 @@ type Asset = {
   projects: string[];
 };
 type Data = {
+  timing: Timing;
   migration: {
     checked: string[];
     missing: number;
@@ -298,7 +300,9 @@ export function Library({
       {data && (
         <>
           <section>
-            <div className="row">
+            <h2>Universal projects</h2>
+            <p>Select or create a project to set timing across Film and Sound.</p>
+            <div className="row filters">
               <select
                 disabled={busy}
                 aria-label="Project filter"
@@ -316,6 +320,7 @@ export function Library({
                 ))}
               </select>
               <form
+                aria-label="Create a universal project"
                 onSubmit={(e) => {
                   e.preventDefault();
                   void run("project", { name });
@@ -365,6 +370,15 @@ export function Library({
                 : "Import copies into the library. Identical files share one stored copy."}
             </p>
           </section>
+          {selected && (
+            <Universal
+              key={`${selected.id}:${data.timing.history.find((h) => h.project === selected.id)?.revision ?? 0}`}
+              project={selected}
+              timing={data.timing}
+              busy={busy}
+              run={run}
+            />
+          )}
           {!matches.length && (
             <section>
               <h2>{query ? "No matching files" : "No assets yet"}</h2>

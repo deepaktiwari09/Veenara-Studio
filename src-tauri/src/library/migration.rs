@@ -78,7 +78,7 @@ impl Store {
         report: &Report,
     ) -> Result<()> {
         ensure!(plain(path), "Unexpected editor database link");
-        let before = stamp(path)?;
+        let before = format!("timing-v1:{}", stamp(path)?);
         let cached = self.db.query_row(
             "SELECT EXISTS(SELECT 1 FROM imports WHERE editor=? AND stamp=?)",
             params![editor, before],
@@ -99,7 +99,10 @@ impl Store {
             "Source integrity check failed"
         );
         let tx = self.db.unchecked_transaction()?;
+        tx.execute("DELETE FROM timeline_sources WHERE editor=?", [editor])?;
         if editor == "Film" {
+            let latest: Option<i64> =
+                db.query_row("SELECT max(id) FROM revisions", [], |r| r.get(0))?;
             let mut stmt = db.prepare("SELECT id,data,created,label FROM revisions ORDER BY id")?;
             let mut rows = stmt.query([])?;
             let mut keys = BTreeSet::new();
@@ -116,7 +119,7 @@ impl Store {
                 let label: Option<String> = row.get(3)?;
                 let title = format!("Revision {id} {}", label.as_deref().unwrap_or(""));
                 let doc = json!({"id":id,"created":row.get::<_,Option<i64>>(2)?,"label":label,"data":raw});
-                self.record(
+                let hash = self.record(
                     "Film",
                     "revision",
                     &id.to_string(),
@@ -124,6 +127,9 @@ impl Store {
                     &doc,
                     report,
                 )?;
+                if Some(id) == latest {
+                    self.index_film(&content, &hash)?;
+                }
             }
             for key in keys {
                 tx.execute("INSERT OR IGNORE INTO film_keys VALUES(?)", [key])?;
@@ -137,7 +143,7 @@ impl Store {
             let errors = self.sync_film(path)?;
             ensure!(errors.is_empty(), "{}", errors.join("; "));
         }
-        if stamp(path)? == before {
+        if format!("timing-v1:{}", stamp(path)?) == before {
             self.db.execute(
                 "INSERT OR REPLACE INTO imports VALUES(?,?,unixepoch())",
                 params![editor, before],
@@ -354,6 +360,9 @@ impl Store {
                     _ => None,
                 };
                 let hash = self.record("Sound", table, &key, &title, &doc, report)?;
+                if table == "timelines" {
+                    self.index_sound(&doc, &hash)?;
+                }
                 if matches!(
                     table,
                     "projects"

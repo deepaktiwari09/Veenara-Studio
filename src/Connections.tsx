@@ -4,6 +4,7 @@ import { Copy, RefreshCw } from "lucide-react";
 
 type State = {
   film: boolean;
+  projects: boolean;
   sound: boolean;
   background: boolean;
   filmStatus: string;
@@ -51,8 +52,11 @@ export function Connections({ busy }: { busy: boolean }) {
       </p>
       {data && (
         <>
-          {(["film", "sound", "background"] as const).map((key) => {
-            const status = key === "background" ? "" : data[`${key}Status`];
+          {(["film", "sound", "background", "projects"] as const).map((key) => {
+            const status =
+              key === "background" || key === "projects"
+                ? ""
+                : data[`${key}Status`];
             return (
               <label key={key}>
                 <input
@@ -70,13 +74,17 @@ export function Connections({ busy }: { busy: boolean }) {
                     ? "Film live tools"
                     : key === "sound"
                       ? "Sound local clients"
-                      : "Launch editors minimized when needed"}
+                      : key === "projects"
+                        ? "Approved project timing"
+                        : "Launch editors minimized when needed"}
                   <small>
                     {key === "film"
                       ? "Connected clients can read and edit Film projects through Studio."
                       : key === "sound"
                         ? "Uses Sound’s own access switch. Existing job and microphone approvals apply."
-                        : "Reuse open editors. Restore a minimized editor from Applications to review jobs."}
+                        : key === "projects"
+                          ? "Share approved timing maps and asset references with local MCP clients. Drafts stay private."
+                          : "Reuse open editors. Restore a minimized editor from Applications to review jobs."}
                   </small>
                 </span>
                 {status && <small>{status}</small>}

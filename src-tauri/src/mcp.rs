@@ -19,6 +19,8 @@ use windows_sys::Win32::{
 #[derive(Default, Serialize, Deserialize)]
 struct Policy {
     film: bool,
+    #[serde(default)]
+    projects: bool,
     background: bool,
 }
 fn config() -> Result<PathBuf> {
@@ -176,9 +178,11 @@ fn connection_state(
     if let Some(key) = setting {
         let on = enabled.context("Missing setting")?;
         match key.as_str() {
-            "film" | "background" => {
+            "film" | "background" | "projects" => {
                 if key == "film" {
                     p.film = on
+                } else if key == "projects" {
+                    p.projects = on
                 } else {
                     p.background = on
                 }
@@ -211,7 +215,7 @@ fn connection_state(
     let config =
         json!({"mcpServers":{"veenara":{"command":std::env::current_exe()?,"args":["--mcp"]}}});
     Ok(
-        json!({"film":p.film,"background":p.background,"sound":access.as_ref().copied().unwrap_or(false),"warning":access.err().map(|e|e.to_string()),"filmStatus":status(film),"soundStatus":status(sound),"config":serde_json::to_string_pretty(&config)?}),
+        json!({"film":p.film,"projects":p.projects,"background":p.background,"sound":access.as_ref().copied().unwrap_or(false),"warning":access.err().map(|e|e.to_string()),"filmStatus":status(film),"soundStatus":status(sound),"config":serde_json::to_string_pretty(&config)?}),
     )
 }
 
@@ -288,9 +292,28 @@ fn tools(method: &str, params: &Value) -> Result<Value> {
     let list = method == "tools/list";
     let name = params["name"].as_str().unwrap_or_default();
     let mut catalog = vec![];
+    if p.projects {
+        if list {
+            catalog.push(json!({"name":"studio.list_projects","description":"List Universal Projects with approved timing revisions.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}}));
+            catalog.push(json!({"name":"studio.project_timing","description":"Read a project's latest approved timing map, source spans, creative locks and asset references. Respect timing owners. End samples are exclusive.","inputSchema":{"type":"object","properties":{"project":{"type":"string"}},"required":["project"],"additionalProperties":false}}));
+        } else if matches!(name, "studio.list_projects" | "studio.project_timing") {
+            let project = if name == "studio.project_timing" {
+                Some(
+                    params["arguments"]["project"]
+                        .as_str()
+                        .context("Choose a project ID")?,
+                )
+            } else {
+                None
+            };
+            let result =
+                crate::library::approved(&local::home()?.join("Library/library.sqlite"), project)?;
+            return Ok(json!({"content":[{"type":"text","text":result.to_string()}]}));
+        }
+    }
     if p.film && (list || name.starts_with("film.")) {
         if let Some(exe) = installed(0) {
-            catalog = film_tools()?;
+            catalog.extend(film_tools()?);
             if !list && catalog.iter().any(|t| t["name"] == name) {
                 let args = params.get("arguments").cloned().unwrap_or(json!({}));
                 ensure!(args.is_object(), "Expected tool arguments");

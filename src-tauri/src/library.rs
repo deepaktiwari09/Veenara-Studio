@@ -18,6 +18,8 @@ use tauri::ipc::Channel;
 use tempfile::NamedTempFile;
 mod film;
 mod migration;
+mod universal;
+pub(crate) use universal::approved;
 
 const INDEX: &str = "library.sqlite";
 const SCHEMA:&str="
@@ -37,6 +39,21 @@ COMMIT;";
 #[serde(tag = "action", rename_all = "camelCase")]
 pub enum Action {
     List,
+    SaveTiming {
+        project: String,
+        expected: i64,
+        plan: universal::Plan,
+        approve: bool,
+    },
+    ForkTiming {
+        project: String,
+        expected: i64,
+        revision: i64,
+    },
+    ExportTiming {
+        project: String,
+        revision: i64,
+    },
     Migrate,
     FilmPack,
     ExportRecord {
@@ -167,6 +184,7 @@ impl Store {
     fn open(root: PathBuf, create: bool) -> Result<Self> {
         let store = Self::open_index(root, create)?;
         store.db.execute_batch(migration::TABLES)?;
+        store.db.execute_batch(universal::TABLES)?;
         Ok(store)
     }
     fn open_index(root: PathBuf, create: bool) -> Result<Self> {
@@ -365,7 +383,7 @@ impl Store {
             |r| Ok((r.get(0)?, r.get(1)?)),
         )?;
         Ok(
-            json!({"id":self.id,"root":self.root,"projects":projects,"assets":assets,"bytes":bytes,"count":count,"free":fs2::available_space(&self.root)?,"migration":self.migration_view()?}),
+            json!({"id":self.id,"root":self.root,"projects":projects,"assets":assets,"bytes":bytes,"count":count,"free":fs2::available_space(&self.root)?,"migration":self.migration_view()?,"timing":self.timing_view()?}),
         )
     }
 }
@@ -540,19 +558,51 @@ pub async fn storage(
             "Library changed. Refresh before continuing."
         );
         let mut result = json!({});
+        if let Action::SaveTiming { plan, .. } = &action {
+            for (editor, path) in editor_paths()? {
+                if plan.uses(editor) && path.is_file() {
+                    store.migrate(editor, &path, false, &report)?;
+                }
+            }
+        }
         match action {
+            Action::SaveTiming {
+                project,
+                expected,
+                plan,
+                approve,
+            } => {
+                let rev = store.save_timing(&project, expected, plan, approve)?;
+                result["message"] = json!(format!(
+                    "Timing revision {rev} {}.",
+                    if approve {
+                        "approved and locked"
+                    } else {
+                        "saved"
+                    }
+                ));
+            }
+            Action::ForkTiming {
+                project,
+                expected,
+                revision,
+            } => {
+                store.fork_timing(&project, expected, revision)?;
+                result["message"] = json!("Created a new draft. Earlier revisions are preserved.");
+            }
+            Action::ExportTiming { project, revision } => {
+                let Some(dir) = pick("Export universal project timing") else {
+                    return Ok(Value::Null);
+                };
+                result["message"] = json!(format!(
+                    "Saved {}",
+                    store.export_timing(&project, revision, &dir)?.display()
+                ));
+            }
             Action::List | Action::Migrate => {
-                let path = PathBuf::from(
-                    std::env::var_os("APPDATA").context("Film data folder unavailable")?,
-                )
-                .join("com.deepaktiwari09.videoagentstudio/studio.sqlite");
-                let sound = PathBuf::from(
-                    std::env::var_os("LOCALAPPDATA").context("Sound data folder unavailable")?,
-                )
-                .join("io.github.deepaktiwari09.audioagentstudio/studio.sqlite");
                 let force = matches!(action, Action::Migrate);
                 let mut errors = vec![];
-                for (editor, file) in [("Film", path), ("Sound", sound)] {
+                for (editor, file) in editor_paths()? {
                     if !file.is_file() {
                         continue;
                     }
@@ -626,4 +676,21 @@ pub async fn storage(
         Ok(result)
     })
     .await
+}
+
+fn editor_paths() -> Result<[(&'static str, PathBuf); 2]> {
+    Ok([
+        (
+            "Film",
+            PathBuf::from(std::env::var_os("APPDATA").context("Film data folder unavailable")?)
+                .join("com.deepaktiwari09.videoagentstudio/studio.sqlite"),
+        ),
+        (
+            "Sound",
+            PathBuf::from(
+                std::env::var_os("LOCALAPPDATA").context("Sound data folder unavailable")?,
+            )
+            .join("io.github.deepaktiwari09.audioagentstudio/studio.sqlite"),
+        ),
+    ])
 }

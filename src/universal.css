@@ -1,0 +1,71 @@
+.library .universal form,
+.library .universal fieldset {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+.universal legend,
+.universal summary {
+  font-weight: 600;
+}
+.universal summary {
+  cursor: pointer;
+}
+.universal p,
+.universal .segment {
+  margin: 0.65rem 0;
+}
+.universal .modes,
+.universal .sources,
+.universal .segment {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  align-items: end;
+}
+.universal .segment {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+.universal .modes > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.universal .modes label {
+  min-height: 2.7rem;
+  cursor: pointer;
+  flex: 1;
+}
+.universal input[type="radio"] {
+  accent-color: var(--accent);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.universal .sources > div,
+.universal .segment > div {
+  min-width: 0;
+}
+.universal .sources select,
+.universal .segment :is(select, input) {
+  width: 100%;
+  max-width: 100%;
+  border-color: #77758d;
+}
+.universal .clock {
+  background: #f3f2fc;
+  border-radius: 0.75rem;
+  padding: 0.9rem;
+  margin: 0.9rem 0;
+}
+.universal small {
+  display: block;
+  margin-top: 0.25rem;
+}
+.universal ol {
+  max-height: 14rem;
+  overflow: auto;
+  padding-inline-start: 2rem;
+}
+.universal li {
+  padding: 0.25rem;
+}

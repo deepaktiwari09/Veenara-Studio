@@ -2,6 +2,18 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
+## 0.8.0 · Universal projects
+
+Save your timelines in Film and Sound. In **Library → Universal projects**, select an existing project or create one, then choose the source timelines. Studio suggests an unambiguous name match. Refresh to pick up editor saves.
+
+- **Audio Master** keeps the exact mix length. Picture covers the last sample, rounding up to a full frame.
+- **Video Master** uses the cut length. Check the displayed difference before trimming or extending the mix in Sound.
+- **Hybrid** needs both timelines. Add sections, set each owner and enter increasing end frames. End frames are exclusive: a section ending at 30 covers frames 0–29 if it starts at 0. The last section must cover the longer timeline.
+
+Save a draft or approve to lock a revision. **Timing history** lets you export a JSON handoff or restore an earlier revision as a new draft. Saved maps pin source hashes, cue ranges, locks and project asset references. A new save uses the editor versions shown in the form. The map describes timing; it does not retime editor content or bundle media. Coordinates are zero-based, start-inclusive and end-exclusive, at 48,000 samples/second and 30 frames/second.
+
+Enable **Settings → Local MCP access → Approved project timing** to give local clients read-only `studio.list_projects` and `studio.project_timing` access. A newer draft does not replace the latest approval. This setting defaults to off.
+
 ## 0.7.0 · Engine queue
 
 Use **Studio 0.7.0**, **Film 0.96.1** and **Sound 0.16.1** together. Each editor joins the queue itself, including when opened directly or through MCP. Older editors do not participate. Studio can be closed while work runs.
