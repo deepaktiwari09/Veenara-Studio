@@ -2,6 +2,12 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
+## 1.1.0 · Offline Help and welcome tour
+
+Open **Help** near the bottom of the sidebar to browse all topics. The **?** button or **F1** starts with the current page. Search matches titles, instructions and alternate terms across all sections, entirely on this PC. Expand a result to read the steps. Close Help to return to the same page without losing unsaved fields.
+
+The six-step tour appears on first use in a local Studio profile. **Skip tour**, **Finish** or Escape dismisses it for that profile. Choose **Help → Welcome tour** to replay it at any time.
+
 ## 1.0.0 · Integrated offline kit
 
 Use **Studio 1.0.0**, **Film 0.96.1** and **Sound 0.16.1** together on Windows x64. See [the offline installation guide](OFFLINE.md). Importing verifies both editor installers and their publisher manifests before making them available in Applications. It never runs an installer. A later online discovery leaves a cached installation option available. Editor updates are separate, explicit actions.

@@ -17,6 +17,7 @@ import {
   ArrowUpCircle,
   HardDriveDownload,
   CloudDownload,
+  BookOpen,
   PackageOpen,
   ShieldCheck,
   Info,
@@ -27,8 +28,10 @@ import {
 import { version } from "../package.json";
 import { Models } from "./Models";
 import { Library } from "./Library";
+import { useStudioHelp } from "./Help";
 import { EngineQueue, required } from "./EngineQueue";
 import "./studio.css";
+import "./help.css";
 
 const products = {
   film: {
@@ -257,6 +260,7 @@ function Studio() {
     window.scrollTo(0, 0);
   }, [page]);
   const about = useRef<HTMLDialogElement>(null);
+  const help = useStudioHelp(page);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState("");
@@ -380,6 +384,7 @@ function Studio() {
               Veenara Studio<small>by OpenSchooler</small>
             </div>
           </div>
+          {help.icon(page)}
         </div>
       </header>
       <nav
@@ -421,6 +426,15 @@ function Studio() {
             {!collapsed && name}
           </button>
         ))}
+        <button
+          type="button"
+          aria-label="Help"
+          title={collapsed ? "Help" : undefined}
+          aria-haspopup="dialog"
+          onClick={help.open}
+        >
+          <BookOpen size={21} aria-hidden="true" /> {!collapsed && "Help"}
+        </button>
         <button
           onClick={() => about.current?.showModal()}
           aria-label="About"
@@ -472,10 +486,6 @@ function Studio() {
             <div className="row">
               <div>
                 <h2>Offline setup</h2>
-                <p>
-                  Import both editor installers with signed manifests, or check
-                  this PC.
-                </p>
               </div>
               <div className="row">
                 <button disabled={!!busy} onClick={() => checkLocal(true)}>
@@ -673,6 +683,7 @@ function Studio() {
       <dialog ref={about} aria-labelledby="about-title">
         <div className="row">
           <h1 id="about-title">Veenara Studio · {version}</h1>
+          {help.icon("About")}
           <button aria-label="Close" onClick={() => about.current?.close()}>
             <X size={20} />
           </button>
@@ -689,6 +700,7 @@ function Studio() {
           creative expression.
         </p>
       </dialog>
+      {help.dialogs}
     </>
   );
 }

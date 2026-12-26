@@ -171,7 +171,6 @@ export function Library({
       <div className="row">
         <div>
           <h1>Shared library</h1>
-          <p>Film and Sound projects update here when you return to Studio.</p>
         </div>
         <button disabled={busy} onClick={() => run("list")}>
           <RefreshCw size={16} />
@@ -282,12 +281,8 @@ export function Library({
       <section>
         <h2>Backup and recovery</h2>
         <p>
-          Save a verified copy of shared projects, media, editor history and
-          timing approvals. Refresh first to include recent editor saves.
-        </p>
-        <p>
-          Models, editor databases and media outside the library are excluded.
-          For embedded Film media, import a portable pack first.
+          Shared library only. Refresh before backing up. External media, models
+          and editor databases are excluded.
         </p>
         <div className="row">
           <button disabled={busy || !data} onClick={() => run("backup")}>
@@ -303,10 +298,6 @@ export function Library({
             Restore backup…
           </button>
         </div>
-        <small>
-          Restore checks the folder before asking you to replace the library.
-          Studio keeps the previous library for rollback.
-        </small>
       </section>
       {progress && (
         <section role="status">
@@ -336,9 +327,7 @@ export function Library({
         <>
           <section>
             <h2>Universal projects</h2>
-            <p>
-              Select or create a project to set timing across Film and Sound.
-            </p>
+            <p>Select a project to set timing.</p>
             <div className="row filters">
               <select
                 disabled={busy}

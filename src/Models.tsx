@@ -222,7 +222,6 @@ export function Models({
       <div className="row">
         <div>
           <h1>AI models</h1>
-          <p>One local library for Sound and Film’s audio integration.</p>
         </div>
         <button
           disabled={busy}
@@ -360,10 +359,6 @@ export function Models({
           {preset === "Minimal"
             ? "Minimal keeps the editors app-only. Select a profile or individual packages to add models."
             : `${batch.length} packages including dependencies. Files are downloaded and verified one at a time.`}
-        </p>
-        <p>
-          Enable Sound local clients in Studio Settings before connecting.
-          Review each job in Sound. Existing approval settings apply.
         </p>
         <fieldset disabled={busy} className="packages">
           <legend>Models and runtimes</legend>

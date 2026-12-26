@@ -90,7 +90,6 @@ export function EngineQueue({
       <div className="row">
         <div>
           <h1>Engine queue</h1>
-          <p>One heavy task at a time across Film, Sound and Studio.</p>
         </div>
         {toggle("*")}
       </div>
@@ -124,7 +123,7 @@ export function EngineQueue({
             ? "Active work can finish. Waiting jobs start after you resume."
             : active.length
               ? "Cancel active work in the editor that started it."
-              : "Start a generation or export in an updated editor. Studio can stay closed."}
+              : null}
         </p>
         {active.map((j) => (
           <div className="row task" key={j.id}>
