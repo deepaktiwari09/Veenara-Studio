@@ -26,8 +26,73 @@ type Asset = {
   added: number;
   projects: string[];
 };
+type Pin = {
+  world: string;
+  name: string;
+  revision: string;
+  place: string;
+  visit: string;
+  day: number;
+  at: number;
+  status: string;
+  project: string;
+  episode: string;
+};
+function SeriesIndex({ pins }: { pins: Pin[] }) {
+  const [filter, set] = useState("");
+  const matches = pins
+    .filter((p) =>
+      Object.values(p)
+        .join(" ")
+        .toLowerCase()
+        .includes(filter.trim().toLowerCase()),
+    )
+    .sort(
+      (a, b) =>
+        a.world.localeCompare(b.world) || a.revision.localeCompare(b.revision),
+    );
+  return (
+    <details style={{ padding: "12px 0" }}>
+      <summary>Worlds in Film · {pins.length} pinned visits</summary>
+      <p>
+        Search the last indexed Film library. Open the named timeline in Film at
+        the frame shown. Earlier pins stay fixed.
+      </p>
+      <input
+        type="search"
+        aria-label="Find a world, revision or episode"
+        placeholder="World, revision or episode"
+        value={filter}
+        onChange={(e) => set(e.target.value)}
+      />
+      <div
+        style={{
+          maxHeight: "36vh",
+          overflow: "auto",
+          overflowWrap: "anywhere",
+        }}
+      >
+        {!matches.length && <p>No matching visits.</p>}
+        {matches.map((p, i) => (
+          <div key={i}>
+            <h4>
+              {p.name} · {p.status}
+            </h4>
+            <button title="Filter by revision" onClick={() => set(p.revision)}>
+              {p.revision}
+            </button>
+            <p>
+              {p.project} → {p.episode} · Frame {p.at} · {p.visit} · {p.place},
+              day {p.day}
+            </p>
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
 type Data = {
-  timing: Timing;
+  timing: Timing & { series: Pin[] };
   migration: {
     checked: string[];
     missing: number;
@@ -533,6 +598,7 @@ export function Library({
             <>
               {!selected && view === "Projects" && (
                 <>
+                  <SeriesIndex pins={data.timing.series} />
                   <search className="row filters">
                     <label>
                       <Search size={18} />

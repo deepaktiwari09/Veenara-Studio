@@ -78,7 +78,7 @@ impl Store {
         report: &Report,
     ) -> Result<()> {
         ensure!(plain(path), "Unexpected editor database link");
-        let before = format!("timing-v1:{}", stamp(path)?);
+        let before = format!("timing-v2:{}", stamp(path)?);
         let cached = self.db.query_row(
             "SELECT EXISTS(SELECT 1 FROM imports WHERE editor=? AND stamp=?)",
             params![editor, before],
@@ -143,7 +143,7 @@ impl Store {
             let errors = self.sync_film(path)?;
             ensure!(errors.is_empty(), "{}", errors.join("; "));
         }
-        if format!("timing-v1:{}", stamp(path)?) == before {
+        if format!("timing-v2:{}", stamp(path)?) == before {
             self.db.execute(
                 "INSERT OR REPLACE INTO imports VALUES(?,?,unixepoch())",
                 params![editor, before],

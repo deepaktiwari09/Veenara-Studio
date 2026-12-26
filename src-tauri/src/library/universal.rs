@@ -170,7 +170,8 @@ impl Store {
                     continue;
                 };
                 let key = json!(["Film", name, title]).to_string();
-                let doc = json!({"editor":"Film","key":key,"project":name,"title":title,"samples":samples,"spans":spans,"locks":project["locks"],"hash":hash});
+                let visits:Vec<_>=t["worldVisits"].as_array().into_iter().flatten().filter(|v|v["version"]==1).map(|v|json!({"world":label(&v["id"]),"name":label(&v["name"]),"revision":label(&v["revision"]),"hash":label(&v["hash"]),"place":label(&v["place"]),"visit":label(&v["label"]),"day":v["day"],"at":v["at"]})).collect();
+                let doc = json!({"editor":"Film","key":key,"project":name,"title":title,"samples":samples,"spans":spans,"locks":project["locks"],"hash":hash,"visits":visits});
                 self.db.execute(
                     "INSERT INTO timeline_sources VALUES('Film',?,?,?)",
                     params![key, doc.to_string(), hash],
@@ -209,7 +210,24 @@ impl Store {
             let plan: Plan = serde_json::from_str(&r.get::<_, String>(4)?)?;
             history.push(json!({"project":r.get::<_,String>(0)?,"revision":r.get::<_,i64>(1)?,"approved":r.get::<_,bool>(2)?,"created":r.get::<_,i64>(3)?,"plan":plan,"frames":r.get::<_,u64>(5)?,"samples":r.get::<_,u64>(6)?,"film":r.get::<_,Option<String>>(7)?,"sound":r.get::<_,Option<String>>(8)?}));
         }
-        Ok(json!({"sources":sources,"history":history}))
+        let mut series = vec![];
+        let mut lookup=self.db.prepare("SELECT hash,hash=(SELECT hash FROM records WHERE editor='Worlds' AND source=?1 ORDER BY id DESC LIMIT 1) FROM records WHERE editor='Worlds' AND source=?1 AND hash=?2 LIMIT 1")?;
+        for source in &sources {
+            for visit in source["visits"].as_array().into_iter().flatten() {
+                let mut item = visit.clone();
+                let mut rows =
+                    lookup.query(params![label(&visit["world"]), label(&visit["hash"])])?;
+                item["status"] = json!(match rows.next()? {
+                    Some(row) if row.get::<_, bool>(1)? => "Current",
+                    Some(_) => "Earlier revision",
+                    None => "Pin not indexed",
+                });
+                item["project"] = source["project"].clone();
+                item["episode"] = source["title"].clone();
+                series.push(item);
+            }
+        }
+        Ok(json!({"sources":sources,"history":history,"series":series}))
     }
     fn head(&self, p: &str, expected: i64) -> Result<bool> {
         let (revision,locked):(i64,bool)=self.db.query_row("SELECT coalesce(max(revision),0),coalesce(approved,0) FROM timing_revisions WHERE project=?",[p],|r|Ok((r.get(0)?,r.get(1)?)))?;
