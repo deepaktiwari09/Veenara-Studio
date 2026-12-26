@@ -232,10 +232,6 @@ dialog {
   background: #fafafe;
   resize: vertical;
 }
-.sidebar .sidebar-toggle {
-  color: #585a70;
-  margin-bottom: 0.6rem;
-}
 .sidebar.collapsed {
   width: 4.5rem;
   padding-inline: 0.65rem;
@@ -513,20 +509,16 @@ hr {
 }
 .sidebar .brand {
   font-size: 1.04rem;
+  font-weight: 700;
+  gap: 0.55rem;
+  text-align: left;
+  margin-bottom: 0.85rem;
   padding: 0.45rem 0;
   justify-content: center;
 }
 .sidebar button {
   position: relative;
   min-height: 2.4rem;
-}
-.sidebar .sidebar-toggle {
-  align-self: flex-start;
-  padding: 0.55rem 0.7rem;
-  margin: 0;
-}
-.sidebar.collapsed .sidebar-toggle {
-  align-self: stretch;
 }
 .working {
   position: absolute;
@@ -607,32 +599,6 @@ hr {
   color: var(--accent);
   box-shadow: inset 0 -3px var(--accent);
 }
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: 0.8rem;
-  margin-top: 1.2rem;
-}
-.project-card {
-  text-align: left;
-  gap: 1rem;
-  padding: 1rem;
-  font-size: 1rem;
-  min-height: 6rem;
-}
-.project-card small {
-  margin-top: 0.25rem;
-}
-.cover {
-  display: grid;
-  place-items: center;
-  background: #eeebff;
-  color: var(--accent);
-  border-radius: 0.7rem;
-  width: 3.25rem;
-  height: 3.25rem;
-  flex: none;
-}
 .library search label {
   flex: 1 1 12rem;
 }
@@ -645,21 +611,134 @@ hr {
 .library .filters {
   justify-content: flex-start;
 }
-.preferences-list > details:first-child,
 .system-info {
   border: 0;
 }
-.preferences-list > details > summary {
-  padding: 0.95rem 0;
-  color: inherit;
-  font-weight: 600;
+.settings.wrap {
+  max-width: 46rem;
+}
+.settings section {
+  padding: 0;
+  border: 0;
+  border-radius: 1.1rem;
+  box-shadow: 0 1px 4px #26245209;
+}
+.settings .ios-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  min-height: 3.7rem;
+  width: 100%;
+  font:
+    500 1.02rem "Segoe UI",
+    sans-serif;
+  text-align: left;
+  position: relative;
+  cursor: pointer;
+}
+.ios-row:first-child {
+  border-radius: 1.1rem 1.1rem 0 0;
+}
+.ios-row:last-child {
+  border-radius: 0 0 1.1rem 1.1rem;
+}
+.ios-row:only-child {
+  border-radius: 1.1rem;
+}
+.ios-row:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 3.9rem;
+  right: 0;
+  border-top: 1px solid #e7e7ec;
+}
+.ios-row svg:first-child {
+  background: #087aff;
+  color: white;
+  padding: 0.35rem;
+  border-radius: 0.52rem;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+.ios-row .lucide-hard-drive:first-child {
+  background: #818692;
+}
+.ios-row .lucide-package-open:first-child {
+  background: #ed9129;
+}
+.ios-row .lucide-boxes:first-child {
+  background: #7656dc;
+}
+.ios-row .lucide-list-ordered:first-child {
+  background: #16a58c;
+}
+.ios-row .lucide-bot:first-child {
+  background: #5354ca;
+}
+.ios-row svg:last-child,
+.settings .ios-row select {
+  margin-left: auto;
+  color: #757585;
+  border: none;
+  background: transparent;
+  padding: 0;
+  max-width: 49%;
+}
+.ios-row svg:last-child {
+  width: 1.2rem;
+  color: #aaaab4;
+}
+.settings .ios-back {
+  margin: 0;
+  padding: 0.45rem 0;
+  color: #0765d2;
+  background: none;
+  border: 0;
   font-size: 1rem;
 }
-.settings .preferences-list {
-  padding-block: 0.25rem;
+.settings .connections,
+.ios-path {
+  padding: 1rem;
 }
-.preferences-list > details[open] {
-  padding-bottom: 1rem;
+.connections label {
+  align-items: center;
+  cursor: pointer;
+}
+.connections input[role="switch"] {
+  order: 2;
+  appearance: none;
+  background: #b5b5bf;
+  border-radius: 2rem;
+  width: 3.15rem;
+  height: 1.9rem;
+  margin: 0;
+  cursor: pointer;
+  padding: 0.16rem;
+}
+.connections input[role="switch"]:checked {
+  background: #24b957;
+}
+.connections input[role="switch"]:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.connections input[role="switch"]::before {
+  content: "";
+  display: block;
+  width: 1.58rem;
+  height: 1.58rem;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #0003;
+}
+.connections input[role="switch"]:checked::before {
+  transform: translateX(1.25rem);
 }
 .system-info summary {
   padding: 0 0 0.75rem;

@@ -61,6 +61,8 @@ export function Connections({ busy }: { busy: boolean }) {
               <label key={key}>
                 <input
                   type="checkbox"
+                  role="switch"
+                  {...{ switch: "" }}
                   checked={data[key]}
                   disabled={
                     busy ||

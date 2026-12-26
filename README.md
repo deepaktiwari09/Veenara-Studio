@@ -6,6 +6,8 @@ An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09
 
 - **Applications** opens installed editors directly. Expand **Manage** for repair, rollback and uninstall, or **Offline setup** for kit import and checks.
 - **Library** starts with searchable projects. Open a project for **Files**, **Timing** and revision **History**. Use **Assets** for all files, or the top-level **History** for editor records and Film pack import. Storage and backup controls are in the Library toolbar.
+- Click the **Veenara logo** to toggle sidebar labels. Settings groups related controls into rows, with switches under **Local assistant (MCP)**.
+- Projects and assets remember their own card/list choices. Select a row or card for the right-hand inspector. A project can be opened there or by double-clicking. The inspector becomes a drawer on narrow windows. Supported local images and video clips up to 24 MiB supply thumbnails; other files use type covers.
 - **AI models** shows packages first. Select a profile or individual models, review the download total and expand **System details** for hardware and paths.
 - Check **Queue** during a transfer. An amber dot marks the page with work in progress. Return there to see progress and controls.
 
@@ -76,7 +78,7 @@ Studio keeps one library per Windows user under `%LOCALAPPDATA%\OpenSchooler\Vee
 On first use Studio imports the last selected legacy workspace from `workspace-v1.json` if present, verifying the SQLite snapshot and each file before publishing the central library. Existing legacy folders are not deleted. Later opens always use the central library. **Settings → Open Studio on** can open the library at startup.
 
 1. Create a project or leave **All assets** selected. **Import files** copies files one at a time. Original files stay in place. Each successful import is committed separately.
-2. Expand **Projects and file details** to share an asset between projects. Removing a link keeps the asset in the library. Identical content under different names has separate entries but uses one stored copy. Changed content with the same filename creates another entry.
+2. Select a file and use **Use in projects** in the inspector to share an asset between projects. Removing a link keeps the asset in the library. Identical content under different names has separate entries but uses one stored copy. Changed content with the same filename creates another entry.
 3. **Verify library** checks SQLite integrity, references, byte lengths and SHA-256 hashes. **Export copy** verifies content before publishing a separate file outside the library. It never overwrites an existing file.
 
 The workspace contains Studio's `library.sqlite` (schema 1, stable workspace/project/asset IDs) and immutable `blobs/<first two hex digits>/<sha256>` files. Asset identity is scoped to a workspace. Studio writes and verifies new content before committing references, so an interrupted import may leave unreferenced files. There is no automatic purge. Keep the entire folder together; close Studio before copying it. AI model packages use the separate model registry.

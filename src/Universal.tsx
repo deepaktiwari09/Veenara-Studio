@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, LockKeyhole, Save } from "lucide-react";
+import { LockKeyhole, Save } from "lucide-react";
 import "./universal.css";
 
 type Source = {
@@ -43,6 +43,8 @@ function summary(samples: number) {
   return `${seconds(samples)} · ${frames(samples).toLocaleString()} frames · ${samples.toLocaleString()} samples`;
 }
 export function Universal({
+  revision,
+  inspectRevision,
   historyOnly,
   project,
   timing,
@@ -50,6 +52,8 @@ export function Universal({
   run,
 }: {
   historyOnly: boolean;
+  revision?: number;
+  inspectRevision: (revision: number) => void;
   project: { id: string; name: string };
   timing: Timing;
   busy: boolean;
@@ -396,8 +400,13 @@ export function Universal({
           <h2>Timing history · {history.length}</h2>
           {!current && <p>Save a timing draft to start a revision history.</p>}
           {history.map((r) => (
-            <div className="row record" key={r.revision}>
-              <div>
+            <button
+              className="record"
+              aria-pressed={revision === r.revision}
+              key={r.revision}
+              onClick={() => inspectRevision(r.revision)}
+            >
+              <span>
                 <strong>
                   Revision {r.revision} · {r.approved ? "Approved" : "Draft"}
                 </strong>
@@ -405,31 +414,8 @@ export function Universal({
                   {modes[r.plan.mode]} · {r.frames} frames ·{" "}
                   {new Date(r.created * 1000).toLocaleString()}
                 </small>
-              </div>
-              <div className="row">
-                <button
-                  disabled={busy}
-                  aria-label={`Export timing revision ${r.revision}`}
-                  onClick={() =>
-                    run("exportTiming", { ...shared, revision: r.revision })
-                  }
-                >
-                  <Download size={15} />
-                  Export JSON
-                </button>
-                {r !== current && (
-                  <button
-                    disabled={busy}
-                    aria-label={`Restore revision ${r.revision} as draft`}
-                    onClick={() =>
-                      run("forkTiming", { ...shared, revision: r.revision })
-                    }
-                  >
-                    Restore as draft
-                  </button>
-                )}
-              </div>
-            </div>
+              </span>
+            </button>
           ))}
         </div>
       )}

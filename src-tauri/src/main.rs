@@ -201,6 +201,7 @@ fn main() {
             mcp::connections,
             launch,
             library::storage,
+            library::preview_media,
             manage::check_updates,
             manage::manage_app,
             manage::windows_apps,

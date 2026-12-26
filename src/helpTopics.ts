@@ -56,14 +56,21 @@ export const topics: Record<Section, Guide[]> = {
       "Find saved projects and revisions",
       "history automatic discovery sync missing film sound database",
       "Save in Film or Sound, then return to Library and select Refresh. Studio reads saved editor records into one shared library.",
-      "Search Projects by name. Open History beside Assets to filter by editor, recheck sources or export a saved record.",
+      "Search Projects by name. Select a project and choose Open project. In Library → History, select a saved record to export it from the right panel.",
       "If an item is missing, check that it was saved in the current Windows account. Use Recheck sources to scan again.",
+    ),
+    guide(
+      "Switch between cards and lists",
+      "thumbnail preview layout inspector sidebar",
+      "Use the grid or list button beside the Library tabs. Studio remembers separate choices for Projects and Assets.",
+      "Project covers use a linked image or video when available. Supported photos and video clips up to 24 MiB preview locally. Other items use illustrated covers.",
+      "Select a card, row or history entry to see details on the right. Close with × or Escape.",
     ),
     guide(
       "Import, search and share files",
       "assets duplicates deduplicate unlink assign export copy hash sha256",
       "Choose Assets or open a project’s Files view, then Import files. Studio stores a copy and reuses identical content.",
-      "Search by filename. Expand Projects and file details to assign the file to more projects or inspect its SHA-256 hash.",
+      "Search by filename. Select a file to assign it to projects or inspect its SHA-256 hash in the right panel.",
       "Unchecking a project keeps the file in All assets. Export copy writes a verified copy outside the library.",
     ),
     guide(
@@ -173,7 +180,7 @@ export const topics: Record<Section, Guide[]> = {
       "Choose a startup page",
       "home sidebar navigation default collapse expand",
       "Use Open Studio on to select Applications, Library, AI models or Queue for the next launch.",
-      "The top sidebar button collapses or expands the labels. Hover over an icon to see its name.",
+      "Select the Veenara logo to collapse or expand the sidebar. Hover over an icon to see its name.",
     ),
     guide(
       "Connect a local assistant with MCP",

@@ -3,6 +3,13 @@ import { Channel, invoke } from "@tauri-apps/api/core";
 import { Connections } from "./Connections";
 import {
   AudioLines,
+  ChevronRight,
+  House,
+  ListOrdered,
+  Archive,
+  PackageOpen,
+  Bot,
+  ChevronLeft,
   BadgeCheck,
   Boxes,
   Cable,
@@ -108,6 +115,12 @@ export function Models({
   const [progress, setProgress] = useState<Progress | null>(null);
   const [paused, setPaused] = useState(false);
   const [preset, setPreset] = useState("Minimal");
+  const [preferences, setPreferences] = useState<
+    "Storage" | "Local assistant (MCP)" | null
+  >(null);
+  useEffect(() => {
+    if (!settings) setPreferences(null);
+  }, [settings]);
 
   async function refresh() {
     const inventory = await invoke<Inventory>("model_inventory");
@@ -215,48 +228,91 @@ export function Models({
       <main className="wrap settings">
         <div className="row page-head">
           <div className="row">
-            <h1>Settings</h1>
+            {preferences && (
+              <button className="ios-back" onClick={() => setPreferences(null)}>
+                <ChevronLeft size={20} />
+                Settings
+              </button>
+            )}
+            <h1>{preferences ?? "Settings"}</h1>
             {help}
           </div>
         </div>
-        <section className="row">
-          <label htmlFor="startPage">Open Studio on</label>
-          <select
-            id="startPage"
-            defaultValue={localStorage.getItem("startPage") ?? "Applications"}
-            onChange={(e) => localStorage.setItem("startPage", e.target.value)}
-          >
-            <option>Applications</option>
-            <option>Library</option>
-            <option>AI models</option>
-            <option value="Engine queue">Queue</option>
-          </select>
-        </section>
-        <section className="preferences-list">
-          <details>
-            <summary>Storage</summary>
-            <small>Model download folder</small>
-            <p>
-              <code>{data?.root}</code>
-            </p>
-            <button onClick={goBackup}>Backup and recovery</button>
-          </details>
-          <details>
-            <summary>Offline setup</summary>
-            <button onClick={goSetup}>Manage offline installers</button>
-          </details>
-          <details>
-            <summary>AI and engines</summary>
-            <div className="row tools">
-              <button onClick={goModels}>AI models</button>
-              <button onClick={goQueue}>Queue</button>
-            </div>
-          </details>
-          <details>
-            <summary>Local assistant (MCP)</summary>
+        {preferences === "Local assistant (MCP)" ? (
+          <section>
             <Connections busy={busy} />
-          </details>
-        </section>
+          </section>
+        ) : preferences === "Storage" ? (
+          <section>
+            <div className="ios-path">
+              <small>Model download folder</small>
+              <code>{data?.root}</code>
+            </div>
+            <button className="ios-row" onClick={goBackup}>
+              <Archive />
+              Backup and recovery
+              <ChevronRight />
+            </button>
+          </section>
+        ) : (
+          <>
+            <section>
+              <label className="ios-row" htmlFor="startPage">
+                <House />
+                Open Studio on
+                <select
+                  id="startPage"
+                  defaultValue={
+                    localStorage.getItem("startPage") ?? "Applications"
+                  }
+                  onChange={(e) =>
+                    localStorage.setItem("startPage", e.target.value)
+                  }
+                >
+                  <option>Applications</option>
+                  <option>Library</option>
+                  <option>AI models</option>
+                  <option value="Engine queue">Queue</option>
+                </select>
+              </label>
+            </section>
+            <section>
+              <button
+                className="ios-row"
+                onClick={() => setPreferences("Storage")}
+              >
+                <HardDrive />
+                Storage
+                <ChevronRight />
+              </button>
+              <button className="ios-row" onClick={goSetup}>
+                <PackageOpen />
+                Offline setup
+                <ChevronRight />
+              </button>
+            </section>
+            <section>
+              <button className="ios-row" onClick={goModels}>
+                <Boxes />
+                AI models
+                <ChevronRight />
+              </button>
+              <button className="ios-row" onClick={goQueue}>
+                <ListOrdered />
+                Queue
+                <ChevronRight />
+              </button>
+              <button
+                className="ios-row"
+                onClick={() => setPreferences("Local assistant (MCP)")}
+              >
+                <Bot />
+                Local assistant (MCP)
+                <ChevronRight />
+              </button>
+            </section>
+          </>
+        )}
         {error && <p role="alert">{error}</p>}
       </main>
     );

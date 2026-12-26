@@ -560,6 +560,44 @@ mod tests {
 }
 
 #[tauri::command]
+pub async fn preview_media(
+    workspace: String,
+    asset: String,
+) -> Result<tauri::ipc::Response, String> {
+    blocking(move || {
+        let store = Store::open_index(home()?.join("Library"), false)?;
+        ensure!(workspace == store.id, "Library changed");
+        let (name, hash, bytes): (String, String, u64) = store.db.query_row(
+            "SELECT name,hash,bytes FROM assets JOIN blobs USING(hash) WHERE id=?",
+            [asset],
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+        )?;
+        let ext = name
+            .rsplit('.')
+            .next()
+            .unwrap_or_default()
+            .to_ascii_lowercase();
+        ensure!(
+            matches!(
+                ext.as_str(),
+                "png" | "jpg" | "jpeg" | "webp" | "gif" | "bmp" | "avif" | "mp4" | "webm" | "mov"
+            ) && bytes <= 24 * 1024 * 1024,
+            "No inline preview"
+        );
+        let mut data = vec![0; bytes as usize];
+        check(
+            &store.blob(&hash)?,
+            &hash,
+            bytes,
+            &mut data.as_mut_slice(),
+            &|_, _, _| {},
+        )?;
+        Ok(tauri::ipc::Response::new(data))
+    })
+    .await
+}
+
+#[tauri::command]
 pub async fn storage(
     app: tauri::AppHandle,
     action: Action,

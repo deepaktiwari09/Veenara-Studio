@@ -7,8 +7,6 @@ import {
   ListOrdered,
   LayoutGrid,
   LibraryBig,
-  PanelLeftClose,
-  PanelLeftOpen,
   Settings,
   Download,
   Wrench,
@@ -240,7 +238,6 @@ function Studio() {
     const saved = localStorage.getItem("sidebarCollapsed");
     return saved === null ? window.innerWidth < 990 : saved === "true";
   });
-  const ToggleIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
   const toggleLabel = collapsed ? "Expand sidebar" : "Collapse sidebar";
   const [page, setPage] = useState<
     "Applications" | "AI models" | "Library" | "Settings" | "Queue"
@@ -383,16 +380,8 @@ function Studio() {
         className={collapsed ? "sidebar collapsed" : "sidebar"}
         aria-label="Studio"
       >
-        <div className="brand">
-          <img src="/studio.svg" alt="Veenara" width="36" height="36" />
-          {!collapsed && (
-            <div>
-              Veenara Studio<small>by OpenSchooler</small>
-            </div>
-          )}
-        </div>
         <button
-          className="sidebar-toggle"
+          className="brand"
           aria-label={toggleLabel}
           title={toggleLabel}
           aria-expanded={!collapsed}
@@ -401,7 +390,12 @@ function Studio() {
             localStorage.setItem("sidebarCollapsed", String(!collapsed));
           }}
         >
-          <ToggleIcon size={22} aria-hidden="true" />
+          <img src="/studio.svg" alt="" width="36" height="36" />
+          {!collapsed && (
+            <span>
+              Veenara Studio<small>by OpenSchooler</small>
+            </span>
+          )}
         </button>
         {(
           [
