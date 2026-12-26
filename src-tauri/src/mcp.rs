@@ -26,6 +26,41 @@ struct Policy {
 fn config() -> Result<PathBuf> {
     Ok(local::home()?.join("mcp-v1.json"))
 }
+fn worlds_exe() -> Option<PathBuf> {
+    crate::registered("Veenara Worlds")
+        .into_iter()
+        .find_map(|(dir, v)| {
+            let version = semver::Version::parse(&v?).ok()?;
+            let path = dir.join("veenara-worlds.exe");
+            (version >= semver::Version::new(0, 14, 0) && path.is_file() && local::plain(&path))
+                .then_some(path)
+        })
+}
+fn worlds_access(change: Option<&str>) -> Result<String> {
+    let root = local::home()?;
+    let path = root.join("worlds-mcp-v1.json");
+    if let Some(mode) = change {
+        ensure!(
+            matches!(mode, "off" | "read" | "edit"),
+            "Unknown Worlds access"
+        );
+        fs::create_dir_all(&root)?;
+        let mut tmp = tempfile::NamedTempFile::new_in(root)?;
+        serde_json::to_writer(&mut tmp, mode)?;
+        tmp.as_file().sync_all()?;
+        tmp.persist(&path)?;
+    }
+    if !path.try_exists()? {
+        return Ok("off".into());
+    }
+    ensure!(local::plain(&path), "Invalid Worlds access file");
+    let mode: String = serde_json::from_reader(File::open(path)?)?;
+    ensure!(
+        matches!(mode.as_str(), "off" | "read" | "edit"),
+        "Invalid Worlds access"
+    );
+    Ok(mode)
+}
 fn policy() -> Result<Policy> {
     let file = config()?;
     if !file.try_exists()? {
@@ -178,6 +213,9 @@ fn connection_state(
     if let Some(key) = setting {
         let on = enabled.context("Missing setting")?;
         match key.as_str() {
+            "worlds:off" | "worlds:read" | "worlds:edit" => {
+                worlds_access(Some(&key[7..]))?;
+            }
             "film" | "background" | "projects" => {
                 if key == "film" {
                     p.film = on
@@ -215,7 +253,7 @@ fn connection_state(
     let config =
         json!({"mcpServers":{"veenara":{"command":std::env::current_exe()?,"args":["--mcp"]}}});
     Ok(
-        json!({"film":p.film,"projects":p.projects,"background":p.background,"sound":access.as_ref().copied().unwrap_or(false),"warning":access.err().map(|e|e.to_string()),"filmStatus":status(film),"soundStatus":status(sound),"config":serde_json::to_string_pretty(&config)?}),
+        json!({"worlds":worlds_access(None).unwrap_or_else(|_|"off".into()),"worldsInstalled":worlds_exe().is_some(),"film":p.film,"projects":p.projects,"background":p.background,"sound":access.as_ref().copied().unwrap_or(false),"warning":access.err().map(|e|e.to_string()),"filmStatus":status(film),"soundStatus":status(sound),"config":serde_json::to_string_pretty(&config)?}),
     )
 }
 
@@ -292,6 +330,26 @@ fn tools(method: &str, params: &Value) -> Result<Value> {
     let list = method == "tools/list";
     let name = params["name"].as_str().unwrap_or_default();
     let mut catalog = vec![];
+    if (list || name.starts_with("worlds.")) && worlds_access(None).is_ok_and(|s| s != "off") {
+        if let Some(exe) = worlds_exe() {
+            let msg = json!({"jsonrpc":"2.0","id":2,"method":method,"params":params});
+            if !list {
+                drop(_guard);
+                return sound::editor_rpc(&exe, msg, true);
+            }
+            match sound::editor_rpc(&exe, msg, true) {
+                Ok(v) => catalog.extend(
+                    v["tools"]
+                        .as_array()
+                        .context("Invalid Worlds catalog")?
+                        .iter()
+                        .filter(|t| t["name"].as_str().is_some_and(|s| s.starts_with("worlds.")))
+                        .cloned(),
+                ),
+                Err(e) => eprintln!("Worlds unavailable: {e}"),
+            }
+        }
+    }
     if p.projects {
         if list {
             catalog.push(json!({"name":"studio.list_projects","description":"List Universal Projects with approved timing revisions.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}}));

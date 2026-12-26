@@ -18,9 +18,13 @@ fn request(exe: &Path, method: &str, args: Value) -> Result<Value> {
 }
 
 pub(crate) fn rpc(exe: &Path, request: Value) -> Result<Value> {
+    editor_rpc(exe, request, false)
+}
+pub(crate) fn editor_rpc(exe: &Path, request: Value, worlds: bool) -> Result<Value> {
+    let editor = if worlds { "Worlds" } else { "Sound" };
     ensure!(
-        serde_json::to_vec(&request)?.len() < 262144,
-        "Sound request exceeds 256 KiB"
+        serde_json::to_vec(&request)?.len() < if worlds { 16 * 1024 * 1024 } else { 262144 },
+        "{editor} request too large"
     );
     let mut child = Command::new(exe)
         .arg("--mcp")
@@ -49,32 +53,36 @@ pub(crate) fn rpc(exe: &Path, request: Value) -> Result<Value> {
         if start.elapsed() > Duration::from_secs(40) {
             let _ = child.kill();
             let _ = child.wait();
-            bail!("Sound timed out. Check Agent jobs before retrying.");
+            bail!("{editor} timed out. Inspect the library and queue before retrying.");
         }
         std::thread::sleep(Duration::from_millis(50));
     }
     let text = reader
         .join()
-        .map_err(|_| anyhow!("Sound connection failed"))??;
+        .map_err(|_| anyhow!("{editor} connection failed"))??;
     let replies = text
         .lines()
         .map(serde_json::from_str::<Value>)
         .collect::<serde_json::Result<Vec<_>>>()?;
     ensure!(
         replies.iter().any(|r| r["id"] == 1
-            && matches!(
-                r["result"]["serverInfo"]["name"].as_str(),
-                Some("audio-agent-studio" | "veenara-sound")
-            )),
-        "Sound did not complete the MCP handshake."
+            && if worlds {
+                r["result"]["serverInfo"]["name"] == "veenara-worlds"
+            } else {
+                matches!(
+                    r["result"]["serverInfo"]["name"].as_str(),
+                    Some("audio-agent-studio" | "veenara-sound")
+                )
+            }),
+        "{editor} did not complete the MCP handshake."
     );
     let result = &replies
         .iter()
         .find(|r| r["id"] == 2)
-        .context("Missing Sound response")?;
+        .with_context(|| format!("Missing {editor} response"))?;
     ensure!(
         result.get("result").is_some(),
-        "Sound: {}",
+        "{editor}: {}",
         result["error"]["message"]
     );
     Ok(result["result"].clone())

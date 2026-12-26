@@ -3,6 +3,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { Copy, RefreshCw } from "lucide-react";
 
 type State = {
+  worlds: string;
+  worldsInstalled: boolean;
   film: boolean;
   projects: boolean;
   sound: boolean;
@@ -47,7 +49,7 @@ export function Connections({ busy }: { busy: boolean }) {
         </button>
       </div>
       <p>
-        Connect one local assistant to both editors. Studio’s window can stay
+        Connect one local assistant to your editors. Studio’s window can stay
         closed.
       </p>
       {data && (
@@ -93,6 +95,26 @@ export function Connections({ busy }: { busy: boolean }) {
               </label>
             );
           })}
+          <label>
+            <span>
+              Worlds · standalone tools
+              <small>
+                {data.worldsInstalled
+                  ? "Works with the editor closed. Editing allows validated changes to saved worlds."
+                  : "Install Worlds 0.14 or later to connect."}
+              </small>
+            </span>
+            <select
+              aria-label="Worlds MCP access"
+              disabled={pending || busy}
+              value={data.worlds}
+              onChange={(e) => refresh("worlds:" + e.target.value, true)}
+            >
+              <option value="off">Off</option>
+              <option value="read">Inspect and preview</option>
+              <option value="edit">Inspect and edit</option>
+            </select>
+          </label>
           <details>
             <summary>Connect your assistant</summary>
             <p>
