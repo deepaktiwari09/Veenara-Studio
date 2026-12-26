@@ -27,6 +27,14 @@ fn repo(p: &Product) -> String {
     p.editions[0].0.replace(' ', "-")
 }
 
+fn source(p: &Product) -> String {
+    if p.id == "worlds" {
+        "Veenara-Studio".into()
+    } else {
+        repo(p)
+    }
+}
+
 pub fn stable(text: &str) -> Result<Version> {
     let v = Version::parse(text).map_err(|_| "Invalid version")?;
     if !v.pre.is_empty() || !v.build.is_empty() {
@@ -80,9 +88,14 @@ impl Package {
         if let Ok(handle) = self.verified(dir) {
             return Ok(handle);
         }
+        let route = match p.id {
+            "worlds" if version == Version::new(1, 0, 0) => "download/v1.4.0".into(),
+            "worlds" => "latest/download".into(),
+            _ => format!("download/v{version}"),
+        };
         let url = format!(
-            "https://github.com/{OWNER}/{}/releases/download/v{version}/{}",
-            repo(p),
+            "https://github.com/{OWNER}/{}/releases/{route}/{}",
+            source(p),
             self.file
         );
         report("Downloading", 0);
@@ -213,11 +226,12 @@ pub fn catalog(p: &Product, dir: &Path) -> Result<Catalog> {
     let seed = match p.id {
         "film" => include_str!("../releases/film.json"),
         "sound" => include_str!("../releases/sound.json"),
+        "worlds" => include_str!("../releases/worlds.json"),
         _ => return Err("Unknown application".into()),
     };
     let pkg: Package = serde_json::from_str(seed).map_err(|e| e.to_string())?;
     let floor = pkg.validate(p)?;
-    let mut releases = Catalog::from([(floor.clone(), pkg)]);
+    let mut releases = Catalog::from([(floor, pkg)]);
     if let Ok(files) = fs::read_dir(dir) {
         for file in files
             .flatten()
@@ -230,8 +244,8 @@ pub fn catalog(p: &Product, dir: &Path) -> Result<Catalog> {
                 continue;
             };
             if let Ok(v) = pkg.validate(p) {
-                if v > floor {
-                    releases.insert(v, pkg);
+                if v >= crate::offline::minimum(p) {
+                    releases.entry(v).or_insert(pkg);
                 }
             }
         }
@@ -241,7 +255,8 @@ pub fn catalog(p: &Product, dir: &Path) -> Result<Catalog> {
 
 pub fn check(p: &Product, dir: &Path) -> Result<String> {
     let client = client()?;
-    let repo = repo(p);
+    let product = repo(p);
+    let repo = source(p);
     let release: Release = json(
         &client,
         &format!("https://api.github.com/repos/{OWNER}/{repo}/releases/latest"),
@@ -249,7 +264,26 @@ pub fn check(p: &Product, dir: &Path) -> Result<String> {
     if release.prerelease || release.draft {
         return Err("Release is not stable".into());
     }
-    let version = stable(release.tag_name.strip_prefix('v').ok_or("Invalid tag")?)?;
+    let tag = stable(release.tag_name.strip_prefix('v').ok_or("Invalid tag")?)?;
+    // Studio mirrors the private Worlds repository's binaries. The editor
+    // version comes from the asset and is authenticated by its own manifest.
+    let version = if p.id == "worlds" {
+        release
+            .assets
+            .iter()
+            .filter_map(|a| {
+                stable(
+                    a.name
+                        .strip_prefix("Veenara-Worlds-")?
+                        .strip_suffix("-Windows-x64.exe")?,
+                )
+                .ok()
+            })
+            .max()
+            .ok_or("Worlds installer missing from Studio release")?
+    } else {
+        tag.clone()
+    };
     let catalog = catalog(p, dir)?;
     if catalog.keys().next_back().is_some_and(|v| v > &version) {
         return Ok(format!(
@@ -257,7 +291,7 @@ pub fn check(p: &Product, dir: &Path) -> Result<String> {
             p.editions[0].0
         ));
     }
-    let name = format!("{repo}-{version}-Windows-x64.exe");
+    let name = format!("{product}-{version}-Windows-x64.exe");
     let asset = release
         .assets
         .iter()
@@ -276,9 +310,7 @@ pub fn check(p: &Product, dir: &Path) -> Result<String> {
             }
             json(
                 &client,
-                &format!(
-                    "https://github.com/{OWNER}/{repo}/releases/download/v{version}/{sidecar}"
-                ),
+                &format!("https://github.com/{OWNER}/{repo}/releases/download/v{tag}/{sidecar}"),
             )?
         }
     };
@@ -308,9 +340,10 @@ mod tests {
             .pop_last()
             .unwrap();
         assert!(pkg.validate(&PRODUCTS[1]).is_err());
-        pkg.file = pkg.file.replace("0.96.0", "0.97.0");
+        let original = pkg.file.clone();
+        pkg.file = "Veenara-Film-9.9.9-Windows-x64.exe".into();
         assert!(pkg.validate(&PRODUCTS[0]).is_err());
-        pkg.file = pkg.file.replace("0.97.0", "0.96.0");
+        pkg.file = original;
         pkg.sha256 = "0".repeat(64);
         assert!(pkg.validate(&PRODUCTS[0]).is_err());
         assert!(stable("1.0.0-beta.1").is_err());

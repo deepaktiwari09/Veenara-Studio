@@ -16,17 +16,17 @@ function guide(title: string, keywords: string, ...steps: string[]): Guide {
 export const topics: Record<Section, Guide[]> = {
   Applications: [
     guide(
-      "Open Film or Sound",
+      "Open Film, Sound or Worlds",
       "launch start video audio editing",
-      "Choose Film for storyboards, animation and video. Choose Sound for voices, effects and mixing.",
+      "Choose Worlds for places, people and history. Choose Film for storyboards, animation and video. Choose Sound for voices, effects and mixing.",
       "Select Open on the editor card. If the editor is already running in the background, Studio brings it back.",
-      "You can also start either editor directly. Studio does not need to stay open.",
+      "You can also start any editor directly. Studio does not need to stay open.",
     ),
     guide(
       "Install the offline kit",
       "zip windows webview2 signature manifest internet setup",
-      "Extract the entire Windows x64 kit to a local drive. Keep both .exe.json manifests beside their installers. A disconnected PC needs the WebView2 Runtime already installed.",
-      "Open Offline setup → Import offline kit and select the extracted folder. Studio verifies publisher signatures and file hashes before caching both installers.",
+      "Extract the entire Windows x64 kit to a local drive. Keep all .exe.json manifests beside their installers. A disconnected PC needs the WebView2 Runtime already installed.",
+      "Open Offline setup → Import offline kit and select the extracted folder. Studio verifies publisher signatures and file hashes before caching the installers.",
       "Close the editors. Choose Install or Update marked Offline for each editor, one at a time. Model weights are separate.",
     ),
     guide(
@@ -157,7 +157,7 @@ export const topics: Record<Section, Guide[]> = {
     guide(
       "See what is running",
       "jobs activity status progress export render serial",
-      "Film 0.96.1 and Sound 0.16.1 or later share one slot for heavy work. The oldest eligible waiting job starts next, even with Studio closed.",
+      "Film 0.96.1, Sound 0.16.1 and Worlds 1.0.0 or later share one slot for heavy work. The oldest eligible waiting job starts next, even with Studio closed.",
       "A percentage appears only when the engine reports progress. Completed jobs appear under History. Failed or interrupted jobs appear separately.",
       "Older editors and separately launched external tools do not participate in this queue.",
     ),

@@ -20,6 +20,7 @@ const time = (s: number) => new Date(s * 1000).toLocaleString();
 export const required: Record<string, string> = {
   film: "0.96.1",
   sound: "0.16.1",
+  worlds: "1.0.0",
 };
 export function EngineQueue({
   editors,
@@ -103,7 +104,7 @@ export function EngineQueue({
           <span>
             Update{" "}
             {older
-              .map((e) => (e.id === "film" ? "Film" : "Sound"))
+              .map(({ id }) => id[0].toUpperCase() + id.slice(1))
               .join(" and ")}{" "}
             to share the queue.
           </span>

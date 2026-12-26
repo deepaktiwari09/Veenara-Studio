@@ -39,6 +39,10 @@ const products = {
     name: "Veenara Sound",
     icon: "/sound.png",
   },
+  worlds: {
+    name: "Veenara Worlds",
+    icon: "/worlds.png",
+  },
 };
 type ProductId = keyof typeof products;
 const operations = {
@@ -167,16 +171,16 @@ function Artwork({ id }: { id: ProductId }) {
   return (
     <div className="art" aria-hidden="true">
       <svg viewBox="0 0 460 145" preserveAspectRatio="xMidYMid slice">
-        {id === "film" ? (
+        {id !== "sound" ? (
           <>
             <defs>
-              <linearGradient id="sky" x2="0" y2="1">
+              <linearGradient id={`sky-${id}`} x2="0" y2="1">
                 <stop stopColor="#392867" />
                 <stop offset=".6" stopColor="#b176bd" />
                 <stop offset="1" stopColor="#ffba83" />
               </linearGradient>
             </defs>
-            <rect width="460" height="145" fill="url(#sky)" />
+            <rect width="460" height="145" fill={`url(#sky-${id})`} />
             <circle cx="322" cy="78" r="44" fill="#ffda98" />
             <path
               fill="#885ba3"
@@ -714,7 +718,7 @@ function Studio() {
           </button>
         </div>
         <p>
-          OpenSchooler’s launcher for Film and Sound. Refresh checks this PC.
+          OpenSchooler’s launcher for Film, Sound and Worlds. Refresh checks this PC.
           Check for updates contacts GitHub. Studio keeps verified installers
           locally for offline use.
         </p>

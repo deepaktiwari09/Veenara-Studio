@@ -1,6 +1,10 @@
 # Veenara Studio by OpenSchooler
 
-An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
+An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound) and [Veenara Worlds](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
+
+## 1.4.0 · Worlds in Applications
+
+Install Worlds from Applications, inspect pinned Film visits in Library and manage Worlds MCP permissions in Settings. Studio releases host the public Worlds installer and its signed `.exe.json` manifest. Include both assets in each subsequent stable Studio release for update discovery.
 
 ## 1.1.0 · Studio navigation, offline Help and welcome tour
 
@@ -17,11 +21,11 @@ The six-step tour appears on first use in a local Studio profile. **Skip tour**,
 
 ## 1.0.0 · Integrated offline kit
 
-Use **Studio 1.0.0**, **Film 0.96.1** and **Sound 0.16.1** together on Windows x64. See [the offline installation guide](OFFLINE.md). Importing verifies both editor installers and their publisher manifests before making them available in Applications. It never runs an installer. A later online discovery leaves a cached installation option available. Editor updates are separate, explicit actions.
+Use **Studio 1.4.0**, **Film 0.98.0**, **Sound 0.16.1** and **Worlds 1.0.0** together on Windows x64. See [the offline installation guide](OFFLINE.md). Importing verifies the editor installers and their publisher manifests before making them available in Applications. It never runs an installer. A later online discovery leaves a cached installation option available. Editor updates are separate, explicit actions.
 
 **Check offline setup** checks each editor's registered version, verifies the newest compatible cached installer for each editor, checks the shared index and references, counts local model package records and reports engine holds. Full media and model hashing remain separate commands. The check uses a shared engine slot and never contacts GitHub or model hosts.
 
-For managed provisioning, run `veenara-studio.exe --import-kit "D:\Veenara-1.0.0"` with an absolute local path. Exit 0 means both editor packages were verified and cached for the current user. Exit 1 indicates failure (including a held or occupied engine slot). Re-run to reuse verified content and repair damaged copies. No kit path is persisted.
+For managed provisioning, run `veenara-studio.exe --import-kit "D:\Veenara-1.4.0"` with an absolute local path. Exit 0 means the included editor packages were verified and cached for the current user. Legacy two-editor kits omit Worlds. Exit 1 indicates failure (including a held or occupied engine slot). Re-run to reuse verified content and repair damaged copies. No kit path is persisted.
 
 For release QA, run `node scripts/check-kit.mjs <path-to-veenara-studio.exe> <extracted-kit-folder>` on Windows. This uses a temporary profile, corrupts only its own copies and verifies rejection, staging, cache reuse and recovery. A clean-machine setup and uninstall exercise is separate.
 

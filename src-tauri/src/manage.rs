@@ -475,12 +475,12 @@ mod tests {
         let plans = options(&State::Missing, &catalog, dir.path()).plans;
         assert!(plans
             .iter()
-            .any(|p| p.action == Action::Install && p.cached && p.version == "0.96.0"));
+            .any(|p| p.action == Action::Install && p.cached && p.version == "0.98.0"));
         assert!(plans
             .iter()
             .any(|p| p.action == Action::Install && !p.cached && p.version == "0.99.0"));
         let current = State::Managed {
-            version: Version::new(0, 96, 0),
+            version: Version::new(0, 98, 0),
             folder: dir.path().into(),
             can_remove: true,
         };
@@ -570,10 +570,10 @@ mod tests {
             [Action::Update, Action::Uninstall, Action::Download]
         );
         assert_eq!(
-            actions(installed(96)),
+            actions(installed(98)),
             [Action::Repair, Action::Uninstall, Action::Download]
         );
-        assert!(!actions(installed(97)).contains(&Action::Update));
+        assert!(!actions(installed(99)).contains(&Action::Update));
         let guard = lock(dir.path()).unwrap();
         assert!(lock(dir.path()).is_err());
         drop(guard);

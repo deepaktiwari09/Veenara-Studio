@@ -1,13 +1,15 @@
-# Veenara 1.1.0 by OpenSchooler
+# Veenara 1.4.0 by OpenSchooler
 
 The instruments of imagination. Create freely. Work locally. Own your creations.
 
 ## Start here · Windows x64
 
-1. Extract the entire kit to a local drive. Leave both `.exe.json` manifests next to the Film and Sound installers. The Microsoft Edge WebView2 Runtime must already be available for a disconnected installation.
-2. Run `Veenara-Studio-1.1.0-Windows-x64.exe`. Take the welcome tour or skip it. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
-3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.96.1, then Sound 0.16.1. Wait for each to finish. If both are already installed, skip this step.
-4. Choose **Offline setup → Check offline setup**. Both installed versions should support shared scheduling. A verified installer alone does not mean the editor has been installed.
+1. Extract the entire kit to a local drive. Keep the three `.exe.json` manifests beside the editor installers. The Microsoft Edge WebView2 Runtime must already be available for a disconnected installation.
+2. Run `Veenara-Studio-1.4.0-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
+3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1 and Worlds 1.0.0, one at a time. Skip current installations.
+4. Choose **Offline setup → Check offline setup**. A verified installer alone does not mean the editor has been installed.
+
+Online, use **Applications → Veenara Worlds → Install** directly. Studio retrieves the public installer without a GitHub login. Open Worlds, create the example world and save it. In Film, pin a visit to a location. Studio indexes the saved visits in Library. Review proposed historical changes in Worlds. Worlds MCP is off by default; choose read or edit access in Settings.
 
 ## Work locally
 

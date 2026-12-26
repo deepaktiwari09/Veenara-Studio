@@ -23,23 +23,27 @@ use winreg::{
 struct Product {
     id: &'static str,
     // Windows display name and executable, newest identity first.
-    editions: [(&'static str, &'static str); 2],
+    editions: &'static [(&'static str, &'static str)],
 }
 
-const PRODUCTS: [Product; 2] = [
+const PRODUCTS: [Product; 3] = [
     Product {
         id: "film",
-        editions: [
+        editions: &[
             ("Veenara Film", "veenara-film.exe"),
             ("Video Agent Studio", "video-agent-studio.exe"),
         ],
     },
     Product {
         id: "sound",
-        editions: [
+        editions: &[
             ("Veenara Sound", "veenara-sound.exe"),
             ("Audio Agent Studio", "audio-agent-studio.exe"),
         ],
+    },
+    Product {
+        id: "worlds",
+        editions: &[("Veenara Worlds", "veenara-worlds.exe")],
     },
 ];
 
@@ -97,7 +101,7 @@ impl Product {
         roots: &[PathBuf],
         lookup: impl Fn(&str) -> Vec<(PathBuf, Option<String>)>,
     ) -> Option<Installation> {
-        for (name, exe) in self.editions {
+        for &(name, exe) in self.editions {
             let defaults = roots.iter().map(|root| (root.join(name), None));
             for (folder, version) in lookup(name).into_iter().chain(defaults) {
                 let path = folder.join(exe);

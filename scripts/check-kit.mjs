@@ -27,7 +27,7 @@ const run = (expected) => {
 };
 try {
   fs.mkdirSync(source);
-  const packages = ["Film", "Sound"].map((app) => {
+  const packages = ["Film", "Sound", "Worlds"].map((app) => {
     const manifests = fs
       .readdirSync(kit)
       .filter(

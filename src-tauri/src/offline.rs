@@ -10,10 +10,11 @@ use std::{
 use tauri::ipc::Channel;
 
 type Report<'a> = dyn Fn(&str, u64, u64) + 'a;
-fn minimum(p: &Product) -> Version {
+pub(crate) fn minimum(p: &Product) -> Version {
     match p.id {
         "film" => Version::new(0, 96, 1),
         "sound" => Version::new(0, 16, 1),
+        "worlds" => Version::new(1, 0, 0),
         _ => unreachable!(),
     }
 }
@@ -73,6 +74,19 @@ fn import(source: &Path, cache: &Path, report: &Report) -> Result<Vec<String>> {
     let mut pending = vec![];
     let mut messages = vec![];
     for product in &PRODUCTS {
+        // Kits through Studio 1.1 shipped only Film and Sound.
+        if product.id == "worlds"
+            && !fs::read_dir(source)?.any(|e| {
+                e.is_ok_and(|f| {
+                    f.file_name()
+                        .to_string_lossy()
+                        .starts_with("Veenara-Worlds-")
+                })
+            })
+        {
+            messages.push("Legacy kit: Worlds not included.".into());
+            continue;
+        }
         let (version, pkg) = package(source, product)?;
         let title = format!("{} v{version}", product.editions[0].0);
         let path = source.join(&pkg.file);
