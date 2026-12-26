@@ -2,6 +2,14 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
+## 0.9.0 · Backup and recovery
+
+1. Save in Film and Sound. In **Library**, refresh and check any import errors. For embedded Film media, import a verified `.vagent` pack under **Editor history**. Studio reports outstanding Film media references separately.
+2. Choose **Create backup** and select a local destination, preferably another drive. Keep the entire dated `Veenara-Backup-*` folder together. It contains a consistent SQLite snapshot, one copy per unique file, and `veenara-backup.json` with the index size and SHA-256 digest. The snapshot covers Studio projects, asset links, imported editor records, media and timing history, including approvals. It excludes live editor databases, external files, models, credentials and application settings.
+3. Use **Verify backup** on the copied folder before relying on it. Checks detect corruption, not authorship. Use trusted backups. Backup, verification and recovery require a free, unpaused engine slot.
+4. **Restore backup** works even if the active index cannot open. Allow space for a full staging copy. Studio verifies the index, database relationships and media, then asks before replacing the shared library. Cancel to discard staging. This is a whole-library replacement, not a merge. Film and Sound keep their own databases; refreshing can re-index newer editor saves.
+5. To roll back, choose **Restore backup** and select the retained `%LOCALAPPDATA%\OpenSchooler\Veenara\Previous-Library-*` folder shown after the switch. Retained libraries must also pass validation. A damaged prior library remains on disk for separate recovery. If interrupted between renames, Studio reinstates the prior library on the next Library open.
+
 ## 0.8.0 · Universal projects
 
 Save your timelines in Film and Sound. In **Library → Universal projects**, select an existing project or create one, then choose the source timelines. Studio suggests an unambiguous name match. Refresh to pick up editor saves.

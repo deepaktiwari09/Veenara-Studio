@@ -18,6 +18,7 @@ use tauri::ipc::Channel;
 use tempfile::NamedTempFile;
 mod film;
 mod migration;
+mod recovery;
 mod universal;
 pub(crate) use universal::approved;
 
@@ -39,6 +40,9 @@ COMMIT;";
 #[serde(tag = "action", rename_all = "camelCase")]
 pub enum Action {
     List,
+    Backup,
+    CheckBackup,
+    Restore,
     SaveTiming {
         project: String,
         expected: i64,
@@ -140,6 +144,7 @@ fn local_folder(dir: &Path) -> Result<()> {
 impl Store {
     fn central(base: &Path, report: &Report) -> Result<Self> {
         fs::create_dir_all(base)?;
+        recovery::resume(base)?;
         let root = base.join("Library");
         if root.try_exists()? {
             return Self::open(root, false);
@@ -552,6 +557,12 @@ pub async fn storage(
         let report = |name: &str, done: u64, total: u64| {
             let _ = progress.send(json!({"name":name,"done":done,"total":total}));
         };
+        if matches!(
+            action,
+            Action::Backup | Action::Restore | Action::CheckBackup
+        ) {
+            return recovery::run(&base, action, workspace, &report);
+        }
         let mut store = Store::central(&base, &report)?;
         ensure!(
             matches!(action, Action::List) || workspace.as_ref() == Some(&store.id),
@@ -566,6 +577,7 @@ pub async fn storage(
             }
         }
         match action {
+            Action::Backup | Action::Restore | Action::CheckBackup => unreachable!(),
             Action::SaveTiming {
                 project,
                 expected,

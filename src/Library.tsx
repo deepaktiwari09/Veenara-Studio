@@ -52,7 +52,7 @@ type Data = {
 };
 type Progress = { name: string; done: number; total: number };
 type Reply = {
-  data: Data | null;
+  data?: Data | null;
   project?: string;
   message?: string;
   errors?: string[];
@@ -102,6 +102,10 @@ export function Library({
         progress: channel,
       });
       if (!reply) return;
+      if (reply.data === undefined) {
+        setMessage(reply.message ?? "");
+        return;
+      }
       if (reply.data?.id !== data?.id) {
         setProject("");
         setQuery("");
@@ -275,13 +279,44 @@ export function Library({
           )}
         </section>
       )}
+      <section>
+        <h2>Backup and recovery</h2>
+        <p>
+          Save a verified copy of shared projects, media, editor history and
+          timing approvals. Refresh first to include recent editor saves.
+        </p>
+        <p>
+          Models, editor databases and media outside the library are excluded.
+          For embedded Film media, import a portable pack first.
+        </p>
+        <div className="row">
+          <button disabled={busy || !data} onClick={() => run("backup")}>
+            <Archive size={16} />
+            Create backup
+          </button>
+          <button disabled={busy} onClick={() => run("checkBackup")}>
+            <ShieldCheck size={16} />
+            Verify backup
+          </button>
+          <button disabled={busy} onClick={() => run("restore")}>
+            <History size={16} />
+            Restore backup…
+          </button>
+        </div>
+        <small>
+          Restore checks the folder before asking you to replace the library.
+          Studio keeps the previous library for rollback.
+        </small>
+      </section>
       {progress && (
         <section role="status">
-          {progress.name} · {size(progress.done)} / {size(progress.total)}
+          {progress.name}
+          {progress.total > 0 &&
+            ` · ${size(progress.done)} / ${size(progress.total)}`}
           <progress
-            aria-label="File progress"
+            aria-label={progress.name}
             max={progress.total || 1}
-            value={progress.done}
+            value={progress.total ? progress.done : undefined}
           />
         </section>
       )}
@@ -301,7 +336,9 @@ export function Library({
         <>
           <section>
             <h2>Universal projects</h2>
-            <p>Select or create a project to set timing across Film and Sound.</p>
+            <p>
+              Select or create a project to set timing across Film and Sound.
+            </p>
             <div className="row filters">
               <select
                 disabled={busy}

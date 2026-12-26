@@ -2,7 +2,7 @@ use super::*;
 use std::collections::BTreeSet;
 
 // Each Film revision includes all projects. Index only changed revisions.
-const TABLES:&str="
+pub(super) const TABLES:&str="
 CREATE TABLE IF NOT EXISTS film_links(name TEXT PRIMARY KEY,project TEXT UNIQUE NOT NULL REFERENCES projects(id),revision INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS film_items(project TEXT NOT NULL REFERENCES projects(id),source TEXT NOT NULL,asset TEXT UNIQUE NOT NULL REFERENCES assets(id),PRIMARY KEY(project,source));
 CREATE TABLE IF NOT EXISTS film_history(asset TEXT NOT NULL REFERENCES assets(id),revision INTEGER NOT NULL,hash TEXT NOT NULL REFERENCES blobs(hash),PRIMARY KEY(asset,revision));";

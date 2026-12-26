@@ -25,6 +25,7 @@ const ENGINES: &[&str] = &[
     "Audio export",
     "Local LLM",
     "Model setup",
+    "Library recovery",
 ];
 
 #[tauri::command]
