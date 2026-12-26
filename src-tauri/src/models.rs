@@ -244,7 +244,7 @@ fn hardware(root: &Path) -> Result<Value> {
     )
 }
 
-fn inventory(base: &Path) -> Result<Value> {
+pub(crate) fn inventory(base: &Path) -> Result<Value> {
     let lib = Library::load(base)?;
     let root = lib.root(base);
     Ok(json!({"root":root,"hardware":hardware(&root)?,

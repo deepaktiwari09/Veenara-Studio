@@ -252,7 +252,10 @@ pub fn check(p: &Product, dir: &Path) -> Result<String> {
     let version = stable(release.tag_name.strip_prefix('v').ok_or("Invalid tag")?)?;
     let catalog = catalog(p, dir)?;
     if catalog.keys().next_back().is_some_and(|v| v > &version) {
-        return Err("GitHub reported an older release than the local catalog".into());
+        return Ok(format!(
+            "{} · keeping newer local catalog (GitHub v{version})",
+            p.editions[0].0
+        ));
     }
     let name = format!("{repo}-{version}-Windows-x64.exe");
     let asset = release

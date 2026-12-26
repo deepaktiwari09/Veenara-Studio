@@ -26,6 +26,7 @@ const ENGINES: &[&str] = &[
     "Local LLM",
     "Model setup",
     "Library recovery",
+    "Offline setup",
 ];
 
 #[tauri::command]
@@ -44,7 +45,7 @@ pub async fn engine_queue(
     })
     .await
 }
-fn update(dir: &Path, action: &str, name: &str, id: Option<i64>) -> Result<Value> {
+pub(crate) fn update(dir: &Path, action: &str, name: &str, id: Option<i64>) -> Result<Value> {
     ensure!(name == "*" || ENGINES.contains(&name), "Unknown engine");
     let mut db = engine::open(dir).map_err(anyhow::Error::msg)?;
     let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;

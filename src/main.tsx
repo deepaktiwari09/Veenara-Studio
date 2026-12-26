@@ -17,6 +17,8 @@ import {
   ArrowUpCircle,
   HardDriveDownload,
   CloudDownload,
+  PackageOpen,
+  ShieldCheck,
   Info,
   Monitor,
   RefreshCw,
@@ -25,7 +27,7 @@ import {
 import { version } from "../package.json";
 import { Models } from "./Models";
 import { Library } from "./Library";
-import { EngineQueue } from "./EngineQueue";
+import { EngineQueue, required } from "./EngineQueue";
 import "./studio.css";
 
 const products = {
@@ -111,6 +113,15 @@ function Confirmation({
           settings and model files in their existing locations.
         </p>
       )}
+      {action !== "Uninstall" &&
+        version.localeCompare(required[id], undefined, { numeric: true }) <
+          0 && (
+          <p className="notice">
+            This version runs outside the shared queue. For one heavy task at a
+            time, import the offline kit and install {name} {required[id]} or
+            later.
+          </p>
+        )}
       {action === "Uninstall" && (
         <p>
           Only the application will be removed. You’ll need to reinstall it to
@@ -253,9 +264,11 @@ function Studio() {
   const [request, setRequest] = useState<Request | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [checks, setChecks] = useState<string[]>([]);
+  const [offline, setOffline] = useState<string[]>([]);
   const [last, setLast] = useState(() => localStorage.getItem("lastLaunch"));
 
   async function scan(online = false) {
+    setOffline([]);
     setBusy(online ? "check" : "scan");
     setError("");
     setMessage("");
@@ -278,7 +291,37 @@ function Studio() {
     void scan();
   }, []);
 
+  async function checkLocal(importKit: boolean) {
+    setBusy(importKit ? "kit" : "offline");
+    setError("");
+    setChecks([]);
+    setOffline([]);
+    const progress = new Channel<Progress>();
+    progress.onmessage = setProgress;
+    try {
+      const report = await invoke<string[]>("offline_setup", {
+        importKit,
+        progress,
+      });
+      if (!report.length) return;
+      setOffline(report);
+      setEntries(await invoke<Entry[]>("inventory"));
+      setMessage(
+        importKit
+          ? "Kit ready. Install or update each editor below."
+          : "Offline check complete · No downloads",
+      );
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      progress.onmessage = () => {};
+      setProgress(null);
+      setBusy(null);
+    }
+  }
+
   async function manage({ id, plan }: Request) {
+    setOffline([]);
     setRequest(null);
     setBusy("manage");
     setError("");
@@ -292,7 +335,6 @@ function Studio() {
       setMessage(
         await invoke<string>("manage_app", { id, plan, progress: channel }),
       );
-      if (plan.action === "Install") setPage("AI models");
     } catch (e) {
       setMessage("");
       setError(String(e));
@@ -426,6 +468,34 @@ function Studio() {
               </button>
             </div>
           </div>
+          <section className="offline-setup" aria-label="Offline setup">
+            <div className="row">
+              <div>
+                <h2>Offline setup</h2>
+                <p>
+                  Import both editor installers with signed manifests, or check
+                  this PC.
+                </p>
+              </div>
+              <div className="row">
+                <button disabled={!!busy} onClick={() => checkLocal(true)}>
+                  <PackageOpen size={16} />
+                  Import offline kit
+                </button>
+                <button disabled={!!busy} onClick={() => checkLocal(false)}>
+                  <ShieldCheck size={16} />
+                  Check offline setup
+                </button>
+              </div>
+            </div>
+            {offline.length > 0 && (
+              <div className="notice" role="status">
+                {offline.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+            )}
+          </section>
           {checks.length > 0 && (
             <p className="notice" role="status">
               GitHub · {checks.join(" · ")}
@@ -438,7 +508,10 @@ function Studio() {
               <progress
                 aria-label={progress.stage}
                 value={
-                  progress.stage === "Downloading" ? progress.bytes : undefined
+                  progress.stage === "Downloading" ||
+                  (busy === "kit" && progress.total > 0)
+                    ? progress.bytes
+                    : undefined
                 }
                 max={progress.total || 1}
               />
@@ -476,6 +549,9 @@ function Studio() {
                     <Icon size={16} aria-hidden="true" />
                     {label}
                     {showVersion && ` v${plan.version}`}
+                    {plan.cached &&
+                      (plan.action === "Install" || plan.action === "Update") &&
+                      " · Offline"}
                   </button>
                 );
               };

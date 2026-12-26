@@ -2,6 +2,16 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
+## 1.0.0 · Integrated offline kit
+
+Use **Studio 1.0.0**, **Film 0.96.1** and **Sound 0.16.1** together on Windows x64. See [the offline installation guide](OFFLINE.md). Importing verifies both editor installers and their publisher manifests before making them available in Applications. It never runs an installer. A later online discovery leaves a cached installation option available. Editor updates are separate, explicit actions.
+
+**Check offline setup** checks each editor's registered version, verifies the newest compatible cached installer for each editor, checks the shared index and references, counts local model package records and reports engine holds. Full media and model hashing remain separate commands. The check uses a shared engine slot and never contacts GitHub or model hosts.
+
+For managed provisioning, run `veenara-studio.exe --import-kit "D:\Veenara-1.0.0"` with an absolute local path. Exit 0 means both editor packages were verified and cached for the current user. Exit 1 indicates failure (including a held or occupied engine slot). Re-run to reuse verified content and repair damaged copies. No kit path is persisted.
+
+For release QA, run `node scripts/check-kit.mjs <path-to-veenara-studio.exe> <extracted-kit-folder>` on Windows. This uses a temporary profile, corrupts only its own copies and verifies rejection, staging, cache reuse and recovery. A clean-machine setup and uninstall exercise is separate.
+
 ## 0.9.0 · Backup and recovery
 
 1. Save in Film and Sound. In **Library**, refresh and check any import errors. For embedded Film media, import a verified `.vagent` pack under **Editor history**. Studio reports outstanding Film media references separately.
@@ -24,7 +34,7 @@ Enable **Settings → Local MCP access → Approved project timing** to give loc
 
 ## 0.7.0 · Engine queue
 
-Use **Studio 0.7.0**, **Film 0.96.1** and **Sound 0.16.1** together. Each editor joins the queue itself, including when opened directly or through MCP. Older editors do not participate. Studio can be closed while work runs.
+Shared scheduling requires **Studio 0.7.0 or later**, **Film 0.96.1 or later** and **Sound 0.16.1 or later**. Each editor joins the queue itself, including when opened directly or through MCP. Older editors do not participate. Studio can be closed while work runs.
 
 **Engine queue** displays active work, waiting tasks and the 40 most recent outcomes. Pause the whole queue or individual engines under **Manage engines**. Pausing holds new starts and lets active work finish. Held engines do not block other eligible jobs. Cancel a waiting task from Studio; use the originating editor's controls for active work. Resume held engines in Studio, even after a restart.
 

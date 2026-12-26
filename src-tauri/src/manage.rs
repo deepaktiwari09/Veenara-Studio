@@ -182,7 +182,17 @@ fn options(current: &State, releases: &Catalog, dir: &Path) -> Options {
         }
         State::External => {}
     }
+    // A later online release must not hide an imported offline installer.
     if !pkg.cached(dir) && !matches!(current, State::External) {
+        if let Some((version, local)) = releases.iter().rev().find(|(_, p)| p.cached(dir)) {
+            match current {
+                State::Missing => plans.push(plan(Action::Install, version, local)),
+                State::Managed {
+                    version: installed, ..
+                } if version > installed => plans.push(plan(Action::Update, version, local)),
+                _ => {}
+            }
+        }
         plans.push(plan(Action::Download, latest, pkg));
     }
     Options {
@@ -451,6 +461,34 @@ pub async fn manage_app(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn offline_version_available_after_online_discovery() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut catalog = releases::catalog(&PRODUCTS[0], dir.path()).unwrap();
+        let mut package = catalog.last_key_value().unwrap().1.clone();
+        File::create(dir.path().join(&package.file))
+            .unwrap()
+            .set_len(package.size)
+            .unwrap();
+        package.file = "later.fixture".into();
+        catalog.insert(Version::new(0, 99, 0), package);
+        let plans = options(&State::Missing, &catalog, dir.path()).plans;
+        assert!(plans
+            .iter()
+            .any(|p| p.action == Action::Install && p.cached && p.version == "0.96.0"));
+        assert!(plans
+            .iter()
+            .any(|p| p.action == Action::Install && !p.cached && p.version == "0.99.0"));
+        let current = State::Managed {
+            version: Version::new(0, 96, 0),
+            folder: dir.path().into(),
+            can_remove: true,
+        };
+        assert!(!options(&current, &catalog, dir.path())
+            .plans
+            .iter()
+            .any(|p| p.action == Action::Update && p.cached));
+    }
     #[test]
     fn move_installer_files_without_moving_the_lock() {
         let old = tempfile::tempdir().unwrap();

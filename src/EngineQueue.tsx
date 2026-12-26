@@ -17,7 +17,10 @@ type State = { engines: string[]; holds: string[]; jobs: Job[] };
 const appName = (j: Job) =>
   j.app.replace("veenara-", "").replace(/^./, (c) => c.toUpperCase());
 const time = (s: number) => new Date(s * 1000).toLocaleString();
-const required: Record<string, string> = { film: "0.96.1", sound: "0.16.1" };
+export const required: Record<string, string> = {
+  film: "0.96.1",
+  sound: "0.16.1",
+};
 export function EngineQueue({
   editors,
 }: {

@@ -6,6 +6,7 @@ mod local;
 mod manage;
 mod mcp;
 mod models;
+mod offline;
 mod queue;
 mod releases;
 
@@ -171,6 +172,13 @@ fn launch_product(id: String) -> Result<String, String> {
 }
 
 fn main() {
+    if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--import-kit")) {
+        if let Err(e) = offline::cli() {
+            eprintln!("{e:#}");
+            std::process::exit(1)
+        }
+        return;
+    }
     if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--mcp")) {
         if let Err(e) = mcp::serve() {
             eprintln!("{e:#}");
@@ -188,6 +196,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             inventory,
+            offline::offline_setup,
             queue::engine_queue,
             mcp::connections,
             launch,

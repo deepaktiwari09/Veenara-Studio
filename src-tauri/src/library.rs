@@ -397,6 +397,21 @@ fn pick(title: &str) -> Option<PathBuf> {
     rfd::FileDialog::new().set_title(title).pick_folder()
 }
 
+pub(crate) fn offline_summary(base: &Path) -> Result<String> {
+    let store = Store::central(base, &|_, _, _| {})?;
+    ensure!(
+        store
+            .db
+            .query_row("PRAGMA quick_check", [], |r| r.get::<_, String>(0))?
+            == "ok"
+            && !store.db.prepare("PRAGMA foreign_key_check")?.exists([])?,
+        "Index damaged. Open Library → Restore backup."
+    );
+    let data = store.view()?;
+    Ok(format!("Index readable · {} projects · {} unique files · {} Film media references still external. Use Verify library for a full file check.",
+        data["projects"].as_array().unwrap().len(),data["count"],data["migration"]["missing"]))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
