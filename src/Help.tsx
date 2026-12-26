@@ -20,7 +20,7 @@ const icons = {
   Applications: LayoutGrid,
   Library: LibraryBig,
   "AI models": Boxes,
-  "Engine queue": ListOrdered,
+  Queue: ListOrdered,
   Settings,
   About: Info,
 };
@@ -37,7 +37,7 @@ const tour = [
   ],
   [
     "Library",
-    "Save in either editor, then refresh Library. Select a project to coordinate timing, or create a backup to protect your work.",
+    "Find projects and assets here. Open a project for Files, Timing and History. Use Backup & recovery to protect shared work.",
     LibraryBig,
   ],
   [
@@ -46,7 +46,7 @@ const tour = [
     Boxes,
   ],
   [
-    "Engine queue",
+    "Queue",
     "Heavy jobs run one at a time. Check progress here, pause new work or cancel a waiting job.",
     ListOrdered,
   ],

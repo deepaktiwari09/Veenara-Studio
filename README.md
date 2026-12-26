@@ -2,7 +2,12 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film) and [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound).
 
-## 1.1.0 · Offline Help and welcome tour
+## 1.1.0 · Studio navigation, offline Help and welcome tour
+
+- **Applications** opens installed editors directly. Expand **Manage** for repair, rollback and uninstall, or **Offline setup** for kit import and checks.
+- **Library** starts with searchable projects. Open a project for **Files**, **Timing** and revision **History**. Use **Assets** for all files, or the top-level **History** for editor records and Film pack import. Storage and backup controls are in the Library toolbar.
+- **AI models** shows packages first. Select a profile or individual models, review the download total and expand **System details** for hardware and paths.
+- Check **Queue** during a transfer. An amber dot marks the page with work in progress. Return there to see progress and controls.
 
 Open **Help** near the bottom of the sidebar to browse all topics. The **?** button or **F1** starts with the current page. Search matches titles, instructions and alternate terms across all sections, entirely on this PC. Expand a result to read the steps. Close Help to return to the same page without losing unsaved fields.
 
@@ -36,7 +41,7 @@ Save your timelines in Film and Sound. In **Library → Universal projects**, se
 
 Save a draft or approve to lock a revision. **Timing history** lets you export a JSON handoff or restore an earlier revision as a new draft. Saved maps pin source hashes, cue ranges, locks and project asset references. A new save uses the editor versions shown in the form. The map describes timing; it does not retime editor content or bundle media. Coordinates are zero-based, start-inclusive and end-exclusive, at 48,000 samples/second and 30 frames/second.
 
-Enable **Settings → Local MCP access → Approved project timing** to give local clients read-only `studio.list_projects` and `studio.project_timing` access. A newer draft does not replace the latest approval. This setting defaults to off.
+Enable **Settings → Local assistant (MCP) → Approved project timing** to give local clients read-only `studio.list_projects` and `studio.project_timing` access. A newer draft does not replace the latest approval. This setting defaults to off.
 
 ## 0.7.0 · Engine queue
 
@@ -52,7 +57,7 @@ Developers: run `scripts/sync-engines.ps1` after changing `src-tauri/src/engine.
 
 ## One local MCP connection
 
-Open **Settings → Local MCP access**. Enable the editors you want, then copy **Connect your assistant** into your client's MCP server configuration. Use the installed Studio executable for a stable path. Reconnect the client to refresh its tool list. Access is checked again on every call.
+Open **Settings → Local assistant (MCP)**. Enable the editors you want, then copy **Connect your assistant** into your client's MCP server configuration. Use the installed Studio executable for a stable path. Reconnect the client to refresh its tool list. Access is checked again on every call.
 
 - `veenara-studio.exe --mcp` serves newline-delimited JSON-RPC over standard input/output without starting the launcher UI or opening a network port. Each connection handles one request at a time.
 - **Film live tools** exposes `film.*` through Film 0.96's live mailbox. Start with `film.list_projects`, then `film.open_project` before project-specific calls. Film validates calls in the receiving window. Standalone scene-file tools remain in Film's separate Node adapter. The bundled schema snapshot can be regenerated with `../Veenara-Film/node_modules/.bin/tsx.cmd scripts/film-tools.ts` from the Studio repo.
@@ -100,7 +105,7 @@ Studio checks Windows uninstall records and standard per-user and Program Files 
 ### Installers and offline use
 
 - **Install** adds a missing application. A legacy edition can still be opened; installing the new edition does not remove the old one.
-- **Update** appears for a newer trusted version. Before updating, use **Manage installation → Save installer** for your current version if you want to keep a rollback option.
+- **Update** appears for a newer trusted version. Before updating, use **Manage → Save installer** for your current version if you want to keep a rollback option.
 - **Save installer** downloads without running setup. A copied installer with the exact release filename also works in `%LOCALAPPDATA%\OpenSchooler\Veenara\installers` when its signed manifest is known. A cached label indicates a size match; Studio checks the full SHA-256 before execution.
 - **Repair** reinstalls the registered version when its manifest is available. This can restore a missing executable. **Uninstall** runs the registered per-user NSIS uninstaller without requesting app-data deletion. Neither operation deletes Studio's installer cache.
 - **Roll back** appears when the current and an older release are cached. Studio verifies both before removing the current application, installs the previous one and attempts to reinstall the original if setup fails. This restores application binaries, not databases. Back up projects first; newer project formats may not open in older versions.

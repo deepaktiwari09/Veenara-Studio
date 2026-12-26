@@ -32,11 +32,6 @@ footer span {
   justify-content: space-between;
   flex-wrap: wrap;
 }
-header {
-  background: white;
-  border-bottom: 1px solid #dedeea;
-  padding: 1rem 0;
-}
 .brand {
   font-size: 1.18rem;
   font-weight: 700;
@@ -140,22 +135,17 @@ dialog {
 #root {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
   min-height: 100dvh;
-  --header-height: 77px;
 }
 #root > main {
-  grid-area: 2/2;
+  grid-area: 1/2;
   margin-block: 0;
   min-width: 0;
-}
-header {
-  grid-area: 1/2;
-  min-height: var(--header-height);
+  container-type: inline-size;
 }
 .sidebar {
-  grid-area: 1/1/3/2;
-  width: 11.75rem;
+  grid-area: 1/1;
+  width: 13rem;
   position: sticky;
   top: 0;
   height: 100dvh;
@@ -520,4 +510,284 @@ hr {
   border: 0;
   border-top: 1px solid #dedeea;
   margin: 1.4rem 0;
+}
+.sidebar .brand {
+  font-size: 1.04rem;
+  padding: 0.45rem 0;
+  justify-content: center;
+}
+.sidebar button {
+  position: relative;
+  min-height: 2.4rem;
+}
+.sidebar .sidebar-toggle {
+  align-self: flex-start;
+  padding: 0.55rem 0.7rem;
+  margin: 0;
+}
+.sidebar.collapsed .sidebar-toggle {
+  align-self: stretch;
+}
+.working {
+  position: absolute;
+  right: 0.3rem;
+  top: 0.45rem;
+  background: #ed9237;
+  border-radius: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+.page-head {
+  margin-bottom: 1rem;
+}
+.page-head .tools,
+.settings .page-help {
+  margin-top: 0;
+}
+.page-help {
+  background: transparent;
+}
+.applications ul {
+  padding-top: 0.5rem;
+  gap: 1rem;
+}
+.launch-row {
+  margin-bottom: 0.7rem;
+  font-size: 0.88rem;
+  color: #63637a;
+}
+.launch-row h2 {
+  color: #25234a;
+}
+.updates button,
+.text-action {
+  padding: 0.5rem 0;
+  background: transparent;
+  color: var(--accent);
+  border: 0;
+}
+.updates button:hover,
+.text-action:hover {
+  text-decoration: underline;
+}
+.updates {
+  margin-bottom: 0.35rem;
+}
+.uninstall {
+  border-top: 1px solid #ececf4;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+.body summary,
+.system-info summary {
+  font-weight: 600;
+}
+.body code {
+  display: block;
+  margin: 0.6rem 0;
+  font-size: 0.85rem;
+}
+.switcher {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: 1px solid #dedeea;
+  margin-top: 0.65rem;
+}
+.switcher button {
+  border: 0;
+  background: transparent;
+  border-radius: 0.45rem 0.45rem 0 0;
+  color: #63637a;
+  padding: 0.7rem 0.95rem;
+}
+.switcher button:hover {
+  background: #eeebff;
+}
+.switcher button[aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: inset 0 -3px var(--accent);
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+.project-card {
+  text-align: left;
+  gap: 1rem;
+  padding: 1rem;
+  font-size: 1rem;
+  min-height: 6rem;
+}
+.project-card small {
+  margin-top: 0.25rem;
+}
+.cover {
+  display: grid;
+  place-items: center;
+  background: #eeebff;
+  color: var(--accent);
+  border-radius: 0.7rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: none;
+}
+.library search label {
+  flex: 1 1 12rem;
+}
+.library search input {
+  width: 100%;
+}
+.library search select {
+  max-width: 15rem;
+}
+.library .filters {
+  justify-content: flex-start;
+}
+.preferences-list > details:first-child,
+.system-info {
+  border: 0;
+}
+.preferences-list > details > summary {
+  padding: 0.95rem 0;
+  color: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.settings .preferences-list {
+  padding-block: 0.25rem;
+}
+.preferences-list > details[open] {
+  padding-bottom: 1rem;
+}
+.system-info summary {
+  padding: 0 0 0.75rem;
+}
+.modelbar {
+  padding: 0.8rem 1rem;
+}
+.modelbar select {
+  font: inherit;
+  margin-left: 0.65rem;
+  padding: 0.4rem;
+  color: inherit;
+  border: 1px solid #d6d6e4;
+  background: white;
+  border-radius: 0.45rem;
+}
+.modelbar .row {
+  justify-content: flex-start;
+}
+.package {
+  padding: 0.8rem 1rem;
+  grid-template-columns: auto minmax(0, 1fr) 8rem 7.5rem;
+  row-gap: 0.15rem;
+  overflow-wrap: anywhere;
+}
+.package details {
+  grid-column: 2/-1;
+  padding-left: 2.2rem;
+}
+.package details summary {
+  color: var(--accent);
+  font-weight: 600;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@container (max-width: 45rem) {
+  .applications ul {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+  .applications li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 0.85rem;
+    gap: 0.85rem;
+  }
+  .art > svg {
+    display: none;
+  }
+  .art span {
+    position: static;
+    border: 0;
+  }
+  .art img {
+    width: 46px;
+    height: 46px;
+  }
+  .body {
+    padding: 0;
+  }
+  .launch-row {
+    margin: 0;
+  }
+  .body details {
+    border: 0;
+  }
+  .body summary {
+    padding: 0.4rem 0;
+  }
+  .updates {
+    margin: 0;
+  }
+  .package {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.35rem 0.75rem;
+  }
+  .package > div {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .package > button {
+    grid-column: 2/-1;
+    justify-self: start;
+  }
+  .library search select {
+    max-width: 100%;
+  }
+}
+@container (max-width: 30rem) {
+  .page-head h1 {
+    font-size: 1.6rem;
+  }
+  .launch-row h2 {
+    font-size: 1.12rem;
+  }
+  .launch-row button {
+    padding-inline: 0.8rem;
+  }
+  .package {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .package > div {
+    grid-column: 2;
+    grid-row: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .package details {
+    padding-left: 0;
+  }
+}
+@media (max-height: 600px) {
+  main {
+    padding-block: 1rem;
+  }
+  .page-head {
+    margin-bottom: 0.55rem;
+  }
+  .sidebar .brand {
+    padding: 0;
+  }
+  .sidebar button {
+    padding-block: 0.45rem;
+  }
 }

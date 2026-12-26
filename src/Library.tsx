@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import {
   Archive,
+  ArrowLeft,
+  FolderOpen,
   FileAudio,
   FileImage,
   FileVideo,
@@ -18,7 +20,7 @@ import {
   PackageOpen,
 } from "lucide-react";
 import "./library.css";
-import { Universal, type Timing } from "./Universal";
+import { Universal, modes, type Timing } from "./Universal";
 
 type Asset = {
   id: string;
@@ -72,9 +74,19 @@ function kind(name: string) {
   return FileText;
 }
 export function Library({
+  waiting,
+  active,
+  help,
+  backup,
+  setBackup,
   busy,
   setBusy,
 }: {
+  active: boolean;
+  waiting: boolean;
+  help: React.ReactNode;
+  backup: boolean;
+  setBackup: (value: boolean) => void;
   busy: boolean;
   setBusy: (v: string | null) => void;
 }) {
@@ -89,6 +101,33 @@ export function Library({
   const [limit, setLimit] = useState(50);
   const [editor, setEditor] = useState("");
   const [historyLimit, setHistoryLimit] = useState(15);
+  const [view, show] = useState<"Projects" | "Assets" | "History">("Projects");
+  const [part, choose] = useState<"Files" | "Timing" | "History">("Files");
+  const [creating, create] = useState(false);
+  const [storage, inspect] = useState(false);
+  const [filter, filterBy] = useState("");
+  const [searchProjects, findProject] = useState("");
+  const [recent, remember] = useState(
+    () => localStorage.getItem("recentProjects")?.split(",") ?? [],
+  );
+  const requested = useRef(false);
+  function openProject(id: string) {
+    setProject(id);
+    show("Projects");
+    choose("Files");
+    setQuery("");
+    setLimit(50);
+    create(false);
+    if (id) {
+      const ids = [id, ...recent.filter((p) => p !== id)].slice(0, 40);
+      remember(ids);
+      try {
+        localStorage.setItem("recentProjects", ids.join(","));
+      } catch {
+        /* Optional history. */
+      }
+    }
+  }
   async function run(action: string, params: Record<string, unknown> = {}) {
     setBusy("library");
     setMessage("");
@@ -107,6 +146,10 @@ export function Library({
         return;
       }
       if (reply.data?.id !== data?.id) {
+        show("Projects");
+        filterBy("");
+        findProject("");
+        create(false);
         setProject("");
         setQuery("");
         setName("");
@@ -115,13 +158,18 @@ export function Library({
       }
       setData(reply.data);
       if (reply.project) {
-        setProject(reply.project);
+        openProject(reply.project);
         setName("");
         setQuery("");
       }
+      if (action === "forkTiming") choose("Timing");
+      if (action === "restore") setBackup(false);
       if (reply.bad) {
         setBad(reply.bad);
         if (reply.bad.length) {
+          show("Assets");
+          filterBy("");
+          inspect(false);
           setQuery("");
           setProject("");
           setLimit(50);
@@ -142,22 +190,49 @@ export function Library({
     }
   }
   useEffect(() => {
+    if (!active) {
+      requested.current = false;
+      return;
+    }
+    if (busy || requested.current) return;
+    requested.current = true;
     void run("list");
-  }, []);
+  }, [active, busy]);
   useEffect(() => {
-    if (busy) return;
+    if (!active || busy) return;
     const refresh = () => void run("list");
     window.addEventListener("focus", refresh);
     return () => window.removeEventListener("focus", refresh);
-  }, [busy, data]);
+  }, [active, busy, data]);
   const selected = data?.projects.find((p) => p.id === project);
+  const filesFor = selected?.id ?? filter;
+  const filesVisible = selected ? part === "Files" : view === "Assets";
+  const counts = new Map<string, number>();
+  for (const a of data?.assets ?? [])
+    for (const id of a.projects) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const projects =
+    data?.projects
+      .filter((p) =>
+        p.name.toLowerCase().includes(searchProjects.trim().toLowerCase()),
+      )
+      .sort(
+        (a, b) =>
+          (recent.indexOf(a.id) === -1 ? Infinity : recent.indexOf(a.id)) -
+          (recent.indexOf(b.id) === -1 ? Infinity : recent.indexOf(b.id)),
+      ) ?? [];
+  function timingLabel(id: string) {
+    const rev = data?.timing.history.find((h) => h.project === id);
+    return rev
+      ? `${modes[rev.plan.mode]} · ${rev.approved ? "Approved" : "Draft"} · r${rev.revision}`
+      : "";
+  }
   const history =
     data?.migration.records.filter((r) => !editor || editor === r.editor) ?? [];
   const damagedHashes = new Set(bad);
   const matches =
     data?.assets.filter(
       (a) =>
-        (!selected || a.projects.includes(selected.id)) &&
+        (!filesFor || a.projects.includes(filesFor)) &&
         a.name.toLowerCase().includes(query.trim().toLowerCase()),
     ) ?? [];
   if (damagedHashes.size) {
@@ -167,17 +242,57 @@ export function Library({
     );
   }
   return (
-    <main className="wrap library">
-      <div className="row">
-        <div>
-          <h1>Shared library</h1>
+    <main className="wrap library" hidden={!active}>
+      <div className="row page-head">
+        <div className="row">
+          <h1>Library</h1>
+          {help}
         </div>
-        <button disabled={busy} onClick={() => run("list")}>
-          <RefreshCw size={16} />
-          Refresh
-        </button>
+        <div className="row tools">
+          <button
+            disabled={busy}
+            aria-label="Refresh library"
+            title="Refresh library"
+            onClick={() => run("list")}
+          >
+            <RefreshCw size={16} />
+          </button>
+          {data && (
+            <button
+              aria-expanded={storage}
+              aria-label="Storage details"
+              title="Storage details"
+              onClick={() => {
+                inspect(!storage);
+                setBackup(false);
+              }}
+            >
+              <HardDrive size={17} />
+            </button>
+          )}
+          <button
+            aria-expanded={backup}
+            onClick={() => {
+              setBackup(!backup);
+              inspect(false);
+            }}
+          >
+            <Archive size={16} />
+            Backup & recovery
+          </button>
+        </div>
       </div>
-      {data && (
+      {!data && !errors.length && busy && (
+        <p role="status">
+          {waiting
+            ? "Library will refresh when the current task finishes."
+            : "Opening library…"}
+        </p>
+      )}
+      {data && data.free < 1024 ** 3 && (
+        <p className="notice">Low disk space · {size(data.free)} free</p>
+      )}
+      {data && storage && !backup && (
         <section>
           <div className="row">
             <div>
@@ -203,102 +318,134 @@ export function Library({
               Verify library
             </button>
           </div>
-          <details className="history">
-            <summary>
-              <History size={17} /> Editor history ·{" "}
-              {count(data.migration.records.length, "record")}
-            </summary>
-            <p>
-              {data.migration.checked.length
-                ? `Imported from ${data.migration.checked.join(" and ")}. Originals stay in the editors.`
-                : "No editor database imported yet. Save a project and refresh."}
-            </p>
-            <div className="row filters">
-              <select
-                aria-label="Filter editor history"
-                value={editor}
-                onChange={(e) => {
-                  setEditor(e.target.value);
-                  setHistoryLimit(15);
-                }}
-              >
-                <option value="">All editors</option>
-                <option>Film</option>
-                <option>Sound</option>
-              </select>
-              <button disabled={busy} onClick={() => run("migrate")}>
-                <RefreshCw size={16} />
-                Recheck sources
+        </section>
+      )}
+      {(backup || (!data && errors.length > 0)) && (
+        <section>
+          <h2>Backup and recovery</h2>
+          <p>
+            Shared library only. Refresh first. External media, models and
+            editor databases are excluded.
+          </p>
+          <div className="row tools">
+            <button disabled={busy || !data} onClick={() => run("backup")}>
+              <Archive size={16} />
+              Create backup
+            </button>
+            <button disabled={busy} onClick={() => run("checkBackup")}>
+              <ShieldCheck size={16} />
+              Verify backup
+            </button>
+            <button disabled={busy} onClick={() => run("restore")}>
+              <History size={16} />
+              Restore backup…
+            </button>
+          </div>
+        </section>
+      )}
+      {data && (
+        <>
+          {selected ? (
+            <div className="project-heading">
+              <button className="text-action" onClick={() => openProject("")}>
+                <ArrowLeft size={16} />
+                Projects
               </button>
-              <button disabled={busy} onClick={() => run("filmPack")}>
-                <PackageOpen size={16} />
-                Import Film pack
-              </button>
-            </div>
-            <p>
-              Film revisions include the saved library. For embedded media, use
-              Film’s “Collect and verify portable pack” and import the .vagent
-              file. Sound records reference their audio by SHA-256.
-            </p>
-            {history.slice(0, historyLimit).map((r) => (
-              <div className="row record" key={r.id}>
-                <div>
-                  <strong>{r.title}</strong>
-                  <small>
-                    {r.editor} · {r.kind} · Imported{" "}
-                    {new Date(r.added * 1000).toLocaleString()}
-                  </small>
-                </div>
-                {damagedHashes.has(r.hash) ? (
-                  <span role="alert">Damaged record</span>
-                ) : (
+              <h2>{selected.name}</h2>
+              <small>{timingLabel(selected.id)}</small>
+              <div className="switcher" role="group" aria-label="Project views">
+                {(["Files", "Timing", "History"] as const).map((v) => (
                   <button
-                    disabled={busy}
-                    aria-label={`Export ${r.title}`}
-                    onClick={() => run("exportRecord", { id: r.id })}
+                    key={v}
+                    aria-pressed={part === v}
+                    onClick={() => choose(v)}
                   >
-                    <Download size={16} />
-                    {r.kind === "pack" ? "Export pack" : "Export JSON"}
+                    {v}
                   </button>
-                )}
+                ))}
               </div>
-            ))}
-            {history.length > historyLimit && (
-              <button onClick={() => setHistoryLimit(historyLimit + 15)}>
-                Show older records
-              </button>
-            )}
-          </details>
+            </div>
+          ) : (
+            <div className="switcher" role="group" aria-label="Library views">
+              {(["Projects", "Assets", "History"] as const).map((v) => (
+                <button
+                  key={v}
+                  aria-pressed={v === view}
+                  onClick={() => show(v)}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+          )}
           {data.migration.missing > 0 && (
             <p className="notice">
-              {count(data.migration.missing, "Film media reference")} still in
-              Film. Import a verified pack under Editor history to include the
-              media.
+              {count(data.migration.missing, "external Film reference")} ·
+              Import a Film pack in Library → History.
             </p>
+          )}
+        </>
+      )}
+      {data && !selected && view === "History" && (
+        <section className="history">
+          <h2>Editor history · {data.migration.records.length}</h2>
+          <p>
+            {data.migration.checked.length
+              ? `Imported from ${data.migration.checked.join(" and ")}. Originals stay in the editors.`
+              : "No editor database imported yet. Save a project and refresh."}
+          </p>
+          <div className="row filters">
+            <select
+              aria-label="Filter editor history"
+              value={editor}
+              onChange={(e) => {
+                setEditor(e.target.value);
+                setHistoryLimit(15);
+              }}
+            >
+              <option value="">All editors</option>
+              <option>Film</option>
+              <option>Sound</option>
+            </select>
+            <button disabled={busy} onClick={() => run("migrate")}>
+              <RefreshCw size={16} />
+              Recheck sources
+            </button>
+            <button disabled={busy} onClick={() => run("filmPack")}>
+              <PackageOpen size={16} />
+              Import Film pack
+            </button>
+          </div>
+          {history.slice(0, historyLimit).map((r) => (
+            <div className="row record" key={r.id}>
+              <div>
+                <strong>{r.title}</strong>
+                <small>
+                  {r.editor} · {r.kind} · Imported{" "}
+                  {new Date(r.added * 1000).toLocaleString()}
+                </small>
+              </div>
+              {damagedHashes.has(r.hash) ? (
+                <span role="alert">Damaged record</span>
+              ) : (
+                <button
+                  disabled={busy}
+                  aria-label={`Export ${r.title}`}
+                  onClick={() => run("exportRecord", { id: r.id })}
+                >
+                  <Download size={16} />
+                  {r.kind === "pack" ? "Export pack" : "Export JSON"}
+                </button>
+              )}
+            </div>
+          ))}
+          {history.length > historyLimit && (
+            <button onClick={() => setHistoryLimit(historyLimit + 15)}>
+              Show older records
+            </button>
           )}
         </section>
       )}
-      <section>
-        <h2>Backup and recovery</h2>
-        <p>
-          Shared library only. Refresh before backing up. External media, models
-          and editor databases are excluded.
-        </p>
-        <div className="row">
-          <button disabled={busy || !data} onClick={() => run("backup")}>
-            <Archive size={16} />
-            Create backup
-          </button>
-          <button disabled={busy} onClick={() => run("checkBackup")}>
-            <ShieldCheck size={16} />
-            Verify backup
-          </button>
-          <button disabled={busy} onClick={() => run("restore")}>
-            <History size={16} />
-            Restore backup…
-          </button>
-        </div>
-      </section>
       {progress && (
         <section role="status">
           {progress.name}
@@ -325,53 +472,93 @@ export function Library({
       )}
       {data && (
         <>
-          <section>
-            <h2>Universal projects</h2>
-            <p>Select a project to set timing.</p>
-            <div className="row filters">
-              <select
-                disabled={busy}
-                aria-label="Project filter"
-                value={selected?.id ?? ""}
-                onChange={(e) => {
-                  setProject(e.target.value);
-                  setLimit(50);
-                }}
-              >
-                <option value="">All assets</option>
-                {data.projects.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-              <form
-                aria-label="Create a universal project"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void run("project", { name });
-                }}
-              >
-                <input
-                  aria-label="New project name"
-                  required
-                  maxLength={120}
-                  placeholder="New project name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+          {!selected && view === "Projects" && (
+            <>
+              <search className="row filters">
+                <label>
+                  <Search size={18} />
+                  <input
+                    type="search"
+                    name="projects"
+                    aria-label="Search projects"
+                    placeholder="Search projects"
+                    value={searchProjects}
+                    onChange={(e) => findProject(e.target.value)}
+                  />
+                </label>
+                <button
+                  className="primary"
                   disabled={busy}
-                />
-                <button disabled={busy || !name.trim()}>
+                  aria-expanded={creating}
+                  onClick={() => create(!creating)}
+                >
                   <Plus size={16} />
-                  Create project
+                  New project
                 </button>
-              </form>
-            </div>
-            <div className="row filters">
+              </search>
+              {creating && (
+                <form
+                  className="filters"
+                  aria-label="Create a universal project"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void run("project", { name });
+                  }}
+                >
+                  <input
+                    autoFocus
+                    name="project"
+                    aria-label="New project name"
+                    required
+                    maxLength={120}
+                    placeholder="New project name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    disabled={busy}
+                  />
+                  <button disabled={busy || !name.trim()}>
+                    <Plus size={16} />
+                    Create project
+                  </button>
+                  <button type="button" onClick={() => create(false)}>
+                    Cancel
+                  </button>
+                </form>
+              )}
+              <div className="project-grid">
+                {projects.map((p) => (
+                  <button
+                    className="project-card"
+                    key={p.id}
+                    onClick={() => openProject(p.id)}
+                  >
+                    <span className="cover" aria-hidden="true">
+                      <FolderOpen size={30} />
+                    </span>
+                    <span>
+                      {p.name}
+                      <small>{count(counts.get(p.id) ?? 0, "file")}</small>
+                      <small>{timingLabel(p.id)}</small>
+                    </span>
+                  </button>
+                ))}
+              </div>
+              {!projects.length && (
+                <p>
+                  {searchProjects
+                    ? "No matching projects."
+                    : "Create a project or refresh after saving in Film."}
+                </p>
+              )}
+            </>
+          )}
+          {filesVisible && (
+            <search className="row filters">
               <label>
                 <Search size={18} />
                 <input
                   type="search"
+                  name="assets"
                   aria-label="Search assets"
                   placeholder="Search by filename"
                   value={query}
@@ -381,31 +568,46 @@ export function Library({
                   }}
                 />
               </label>
+              {!selected && (
+                <select
+                  aria-label="Project filter"
+                  value={filter}
+                  onChange={(e) => {
+                    filterBy(e.target.value);
+                    setLimit(50);
+                  }}
+                >
+                  <option value="">All assets</option>
+                  {data.projects.map((p) => (
+                    <option value={p.id} key={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              )}
               <button
                 className="primary"
                 disabled={busy}
-                onClick={() => run("import", { project: selected?.id ?? null })}
+                onClick={() => run("import", { project: filesFor || null })}
               >
                 <Import size={17} />
                 Import files
               </button>
-            </div>
-            <p>
-              {selected
-                ? `Importing into ${selected.name}. Unchecking a project keeps the file in All assets.`
-                : "Import copies into the library. Identical files share one stored copy."}
-            </p>
-          </section>
-          {selected && (
-            <Universal
-              key={`${selected.id}:${data.timing.history.find((h) => h.project === selected.id)?.revision ?? 0}`}
-              project={selected}
-              timing={data.timing}
-              busy={busy}
-              run={run}
-            />
+            </search>
           )}
-          {!matches.length && (
+          {selected && (
+            <div hidden={part === "Files"}>
+              <Universal
+                historyOnly={part === "History"}
+                key={`${selected.id}:${data.timing.history.find((h) => h.project === selected.id)?.revision ?? 0}`}
+                project={selected}
+                timing={data.timing}
+                busy={busy}
+                run={run}
+              />
+            </div>
+          )}
+          {filesVisible && !matches.length && (
             <section>
               <h2>{query ? "No matching files" : "No assets yet"}</h2>
               <p>
@@ -417,68 +619,69 @@ export function Library({
               </p>
             </section>
           )}
-          {matches.slice(0, limit).map((a) => {
-            const Icon = kind(a.name);
-            const damaged = damagedHashes.has(a.hash);
-            return (
-              <article key={a.id}>
-                <div className="row">
-                  <div className="asset-name">
-                    <Icon />
-                    <div>
-                      <strong>{a.name}</strong>
-                      <small>
-                        {size(a.size)} ·{" "}
-                        {new Date(a.added * 1000).toLocaleString()} ·{" "}
-                        {count(a.projects.length, "project")}
-                      </small>
+          {filesVisible &&
+            matches.slice(0, limit).map((a) => {
+              const Icon = kind(a.name);
+              const damaged = damagedHashes.has(a.hash);
+              return (
+                <article key={a.id}>
+                  <div className="row">
+                    <div className="asset-name">
+                      <Icon />
+                      <div>
+                        <strong>{a.name}</strong>
+                        <small>
+                          {size(a.size)} ·{" "}
+                          {new Date(a.added * 1000).toLocaleString()} ·{" "}
+                          {count(a.projects.length, "project")}
+                        </small>
+                      </div>
                     </div>
+                    <button
+                      disabled={busy || damaged}
+                      aria-label={`Export copy of ${a.name}`}
+                      onClick={() => run("export", { asset: a.id })}
+                    >
+                      <Download size={16} />
+                      Export copy
+                    </button>
                   </div>
-                  <button
-                    disabled={busy || damaged}
-                    aria-label={`Export copy of ${a.name}`}
-                    onClick={() => run("export", { asset: a.id })}
-                  >
-                    <Download size={16} />
-                    Export copy
-                  </button>
-                </div>
-                {damaged && (
-                  <p role="alert">
-                    Missing or damaged content. Restore the original bytes and
-                    verify again.
-                  </p>
-                )}
-                <details>
-                  <summary>Projects and file details</summary>
-                  <small>SHA-256</small>
-                  <code>{a.hash}</code>
-                  {data.projects.length > 0 && (
-                    <fieldset disabled={busy}>
-                      <legend>Use in projects</legend>
-                      {data.projects.map((p) => (
-                        <label key={p.id}>
-                          <input
-                            type="checkbox"
-                            checked={a.projects.includes(p.id)}
-                            onChange={(e) =>
-                              run("assign", {
-                                project: p.id,
-                                asset: a.id,
-                                linked: e.target.checked,
-                              })
-                            }
-                          />
-                          {p.name}
-                        </label>
-                      ))}
-                    </fieldset>
+                  {damaged && (
+                    <p role="alert">
+                      Missing or damaged content. Restore the original bytes and
+                      verify again.
+                    </p>
                   )}
-                </details>
-              </article>
-            );
-          })}
-          {matches.length > limit && (
+                  <details>
+                    <summary>Projects and file details</summary>
+                    <small>SHA-256</small>
+                    <code>{a.hash}</code>
+                    {data.projects.length > 0 && (
+                      <fieldset disabled={busy}>
+                        <legend>Use in projects</legend>
+                        {data.projects.map((p) => (
+                          <label key={p.id}>
+                            <input
+                              type="checkbox"
+                              checked={a.projects.includes(p.id)}
+                              onChange={(e) =>
+                                run("assign", {
+                                  project: p.id,
+                                  asset: a.id,
+                                  linked: e.target.checked,
+                                })
+                              }
+                            />
+                            {p.name}
+                          </label>
+                        ))}
+                      </fieldset>
+                    )}
+                  </details>
+                </article>
+              );
+            })}
+          {filesVisible && matches.length > limit && (
             <button onClick={() => setLimit(limit + 50)}>
               Show more · {matches.length - limit} remaining
             </button>

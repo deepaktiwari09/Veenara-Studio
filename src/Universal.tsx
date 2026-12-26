@@ -32,7 +32,7 @@ type Revision = {
   sound: string | null;
 };
 export type Timing = { sources: Source[]; history: Revision[] };
-const modes = {
+export const modes = {
   audio: "Audio Master",
   video: "Video Master",
   hybrid: "Hybrid",
@@ -43,11 +43,13 @@ function summary(samples: number) {
   return `${seconds(samples)} · ${frames(samples).toLocaleString()} frames · ${samples.toLocaleString()} samples`;
 }
 export function Universal({
+  historyOnly,
   project,
   timing,
   busy,
   run,
 }: {
+  historyOnly: boolean;
   project: { id: string; name: string };
   timing: Timing;
   busy: boolean;
@@ -171,223 +173,228 @@ export function Universal({
   }
   return (
     <section className="universal">
-      <div className="row">
-        <h2 id="universal-title">Universal project · {project.name}</h2>
-        <strong>
-          {current
-            ? `Revision ${expected} · ${locked ? "Approved" : "Draft"}`
-            : "New timing plan"}
-        </strong>
-      </div>
-      {current && (
-        <p>
-          Saved: {modes[current.plan.mode]} · {summary(current.samples)}
-          <br />
-          {[current.film, current.sound].filter(Boolean).join(" + ")}
-        </p>
-      )}
-      {drift && (
-        <p className="notice">
-          An editor revision changed or is unavailable. Saved timing stays
-          pinned.{" "}
-          {locked
-            ? "Start a new draft to review changes."
-            : "Review the latest sources below before saving."}
-        </p>
-      )}
-      {locked ? (
-        <>
-          <p>Timing is locked. A new draft keeps this approval in history.</p>
-          {current.plan.mode === "hybrid" && (
-            <ol>
-              {current.plan.sections.map((s, i) => (
-                <li key={i}>
-                  {s.label || `Section ${i + 1}`} · {s.owner} through frame{" "}
-                  {s.end - 1}
-                </li>
-              ))}
-            </ol>
-          )}
-          <button
-            disabled={busy}
-            onClick={() => run("forkTiming", { ...shared, revision: expected })}
+      <div hidden={historyOnly}>
+        <div className="row">
+          <h2 id="universal-title">Timing</h2>
+          <strong>
+            {current
+              ? `Revision ${expected} · ${locked ? "Approved" : "Draft"}`
+              : "New timing plan"}
+          </strong>
+        </div>
+        {current && (
+          <p>
+            Saved: {modes[current.plan.mode]} · {summary(current.samples)}
+            <br />
+            {[current.film, current.sound].filter(Boolean).join(" + ")}
+          </p>
+        )}
+        {drift && (
+          <p className="notice">
+            An editor revision changed or is unavailable. Saved timing stays
+            pinned.{" "}
+            {locked
+              ? "Start a new draft to review changes."
+              : "Review the latest sources below before saving."}
+          </p>
+        )}
+        {locked ? (
+          <>
+            <p>Timing is locked. A new draft keeps this approval in history.</p>
+            {current.plan.mode === "hybrid" && (
+              <ol>
+                {current.plan.sections.map((s, i) => (
+                  <li key={i}>
+                    {s.label || `Section ${i + 1}`} · {s.owner} through frame{" "}
+                    {s.end - 1}
+                  </li>
+                ))}
+              </ol>
+            )}
+            <button
+              disabled={busy}
+              onClick={() =>
+                run("forkTiming", { ...shared, revision: expected })
+              }
+            >
+              Start new draft
+            </button>
+          </>
+        ) : (
+          <form
+            aria-labelledby="universal-title"
+            onChange={() => fail("")}
+            onSubmit={(e) => {
+              e.preventDefault();
+              void save(
+                (e.nativeEvent as SubmitEvent).submitter?.getAttribute(
+                  "value",
+                ) === "approve",
+              );
+            }}
           >
-            Start new draft
-          </button>
-        </>
-      ) : (
-        <form
-          aria-labelledby="universal-title"
-          onChange={() => fail("")}
-          onSubmit={(e) => {
-            e.preventDefault();
-            void save(
-              (e.nativeEvent as SubmitEvent).submitter?.getAttribute(
-                "value",
-              ) === "approve",
-            );
-          }}
-        >
-          <fieldset disabled={busy}>
-            <legend>Who sets the timing?</legend>
-            <div className="modes">
-              {(Object.keys(modes) as Plan["mode"][]).map((m) => (
-                <div key={m}>
-                  <input
-                    id={`mode-${m}`}
-                    type="radio"
-                    name="mode"
-                    value={m}
-                    checked={m === mode}
-                    onChange={() => choose(m)}
-                  />
-                  <label htmlFor={`mode-${m}`}>{modes[m]}</label>
-                </div>
-              ))}
-            </div>
-            <p>
-              {mode === "audio"
-                ? "Keep the mix intact. Picture covers the final audio sample."
-                : mode === "video"
-                  ? "Keep the cut intact. Sound follows the exact frame count."
-                  : "Assign each section to picture or sound. Cover both timelines without trimming either."}
-            </p>
-            <div className="sources">
-              {source("Film", film, video, mode !== "audio")}
-              {source("Sound", sound, audio, mode !== "video")}
-            </div>
-            <div className="clock">
-              <strong>
-                {samples ? summary(samples) : "Choose a master timeline"}
-              </strong>
-              <small>30 fps · 48 kHz · 1,600 samples per frame</small>
-              {mode === "audio" && samples % 1600 !== 0 && (
-                <p>
-                  Final frame extends {frames(samples) * 1600 - samples} samples
-                  beyond the mix.
-                </p>
-              )}
-              {vs > 0 && as > 0 && (
-                <p>
-                  {vs === as
-                    ? "Durations match."
-                    : `Audio is ${Math.abs(as - vs).toLocaleString()} samples ${as > vs ? "longer" : "shorter"} than picture. ${mode === "video" ? (as > vs ? "Review the audio overrun before export." : "Allow silence or extend the mix.") : mode === "audio" ? `Picture target: ${frames(as)} frames.` : "Review section boundaries below."}`}
-                </p>
-              )}
-            </div>
-            {mode === "hybrid" && (
-              <fieldset>
-                <legend>Sections · frames 0 to {last} (end excluded)</legend>
-                {sections.map((s, i) => (
-                  <div className="segment" key={i}>
-                    <div>
-                      <label htmlFor={`label-${i}`}>Section {i + 1}</label>
-                      <input
-                        id={`label-${i}`}
-                        name={`label-${i}`}
-                        value={s.label}
-                        maxLength={100}
-                        onChange={(e) => update(i, { label: e.target.value })}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor={`owner-${i}`}>Owner</label>
-                      <select
-                        id={`owner-${i}`}
-                        name={`owner-${i}`}
-                        value={s.owner}
-                        onChange={(e) =>
-                          update(i, {
-                            owner: e.target.value as Section["owner"],
-                          })
-                        }
-                      >
-                        <option value="video">Video</option>
-                        <option value="audio">Audio</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor={`end-${i}`}>End frame</label>
-                      <input
-                        name={`end-${i}`}
-                        id={`end-${i}`}
-                        type="number"
-                        min={(sections[i - 1]?.end ?? 0) + 1}
-                        max={last}
-                        required
-                        value={s.end || ""}
-                        onChange={(e) =>
-                          update(i, { end: Number(e.target.value) })
-                        }
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      aria-label={`Remove section ${i + 1}`}
-                      onClick={() => edit(sections.filter((_, n) => n !== i))}
-                    >
-                      Remove
-                    </button>
+            <fieldset disabled={busy}>
+              <legend>Who sets the timing?</legend>
+              <div className="modes">
+                {(Object.keys(modes) as Plan["mode"][]).map((m) => (
+                  <div key={m}>
+                    <input
+                      id={`mode-${m}`}
+                      type="radio"
+                      name="mode"
+                      value={m}
+                      checked={m === mode}
+                      onChange={() => choose(m)}
+                    />
+                    <label htmlFor={`mode-${m}`}>{modes[m]}</label>
                   </div>
                 ))}
-                <button
-                  type="button"
-                  disabled={
-                    !as ||
-                    !vs ||
-                    (sections.at(-1)?.end ?? 0) >= last ||
-                    sections.length >= 500
-                  }
-                  onClick={add}
-                >
-                  Add section
+              </div>
+              <p>
+                {mode === "audio"
+                  ? "Keep the mix intact. Picture covers the final audio sample."
+                  : mode === "video"
+                    ? "Keep the cut intact. Sound follows the exact frame count."
+                    : "Assign each section to picture or sound. Cover both timelines without trimming either."}
+              </p>
+              <div className="sources">
+                {source("Film", film, video, mode !== "audio")}
+                {source("Sound", sound, audio, mode !== "video")}
+              </div>
+              <div className="clock">
+                <strong>
+                  {samples ? summary(samples) : "Choose a master timeline"}
+                </strong>
+                <small>30 fps · 48 kHz · 1,600 samples per frame</small>
+                {mode === "audio" && samples % 1600 !== 0 && (
+                  <p>
+                    Final frame extends {frames(samples) * 1600 - samples}{" "}
+                    samples beyond the mix.
+                  </p>
+                )}
+                {vs > 0 && as > 0 && (
+                  <p>
+                    {vs === as
+                      ? "Durations match."
+                      : `Audio is ${Math.abs(as - vs).toLocaleString()} samples ${as > vs ? "longer" : "shorter"} than picture. ${mode === "video" ? (as > vs ? "Review the audio overrun before export." : "Allow silence or extend the mix.") : mode === "audio" ? `Picture target: ${frames(as)} frames.` : "Review section boundaries below."}`}
+                  </p>
+                )}
+              </div>
+              {mode === "hybrid" && (
+                <fieldset>
+                  <legend>Sections · frames 0 to {last} (end excluded)</legend>
+                  {sections.map((s, i) => (
+                    <div className="segment" key={i}>
+                      <div>
+                        <label htmlFor={`label-${i}`}>Section {i + 1}</label>
+                        <input
+                          id={`label-${i}`}
+                          name={`label-${i}`}
+                          value={s.label}
+                          maxLength={100}
+                          onChange={(e) => update(i, { label: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor={`owner-${i}`}>Owner</label>
+                        <select
+                          id={`owner-${i}`}
+                          name={`owner-${i}`}
+                          value={s.owner}
+                          onChange={(e) =>
+                            update(i, {
+                              owner: e.target.value as Section["owner"],
+                            })
+                          }
+                        >
+                          <option value="video">Video</option>
+                          <option value="audio">Audio</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor={`end-${i}`}>End frame</label>
+                        <input
+                          name={`end-${i}`}
+                          id={`end-${i}`}
+                          type="number"
+                          min={(sections[i - 1]?.end ?? 0) + 1}
+                          max={last}
+                          required
+                          value={s.end || ""}
+                          onChange={(e) =>
+                            update(i, { end: Number(e.target.value) })
+                          }
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        aria-label={`Remove section ${i + 1}`}
+                        onClick={() => edit(sections.filter((_, n) => n !== i))}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    disabled={
+                      !as ||
+                      !vs ||
+                      (sections.at(-1)?.end ?? 0) >= last ||
+                      sections.length >= 500
+                    }
+                    onClick={add}
+                  >
+                    Add section
+                  </button>
+                </fieldset>
+              )}
+              {[v, a].map(
+                (s) =>
+                  s && (
+                    <details key={s.key}>
+                      <summary>
+                        {s.editor} · {s.spans.length} timing cues
+                      </summary>
+                      <ol>
+                        {s.spans.map((c, i) => (
+                          <li key={i}>
+                            {c.name || `Cue ${i + 1}`} ·{" "}
+                            {s.editor === "Film"
+                              ? `frames ${c.start / 1600}–${c.end / 1600}`
+                              : `samples ${c.start}–${c.end}`}{" "}
+                            {c.locks?.length
+                              ? `· Locked: ${c.locks.join(", ")}`
+                              : ""}
+                          </li>
+                        ))}
+                      </ol>
+                    </details>
+                  ),
+              )}
+              <p>
+                Saving records timing and source references only. Editor media
+                and cuts stay intact.
+              </p>
+              {error && <p role="alert">{error}</p>}
+              <div className="row">
+                <button type="submit" value="draft">
+                  <Save size={16} />
+                  Save draft
                 </button>
-              </fieldset>
-            )}
-            {[v, a].map(
-              (s) =>
-                s && (
-                  <details key={s.key}>
-                    <summary>
-                      {s.editor} · {s.spans.length} timing cues
-                    </summary>
-                    <ol>
-                      {s.spans.map((c, i) => (
-                        <li key={i}>
-                          {c.name || `Cue ${i + 1}`} ·{" "}
-                          {s.editor === "Film"
-                            ? `frames ${c.start / 1600}–${c.end / 1600}`
-                            : `samples ${c.start}–${c.end}`}{" "}
-                          {c.locks?.length
-                            ? `· Locked: ${c.locks.join(", ")}`
-                            : ""}
-                        </li>
-                      ))}
-                    </ol>
-                  </details>
-                ),
-            )}
-            <p>
-              Saving records timing and source references only. Editor media and
-              cuts stay intact.
-            </p>
-            {error && <p role="alert">{error}</p>}
-            <div className="row">
-              <button type="submit" value="draft">
-                <Save size={16} />
-                Save draft
-              </button>
-              <button type="submit" value="approve" className="primary">
-                <LockKeyhole size={16} />
-                Approve timing
-              </button>
-            </div>
-          </fieldset>
-        </form>
-      )}
-      {current && (
-        <details className="history">
-          <summary>Timing history · {history.length}</summary>
+                <button type="submit" value="approve" className="primary">
+                  <LockKeyhole size={16} />
+                  Approve timing
+                </button>
+              </div>
+            </fieldset>
+          </form>
+        )}
+      </div>
+      {historyOnly && (
+        <div className="history">
+          <h2>Timing history · {history.length}</h2>
+          {!current && <p>Save a timing draft to start a revision history.</p>}
           {history.map((r) => (
             <div className="row record" key={r.revision}>
               <div>
@@ -424,7 +431,7 @@ export function Universal({
               </div>
             </div>
           ))}
-        </details>
+        </div>
       )}
     </section>
   );

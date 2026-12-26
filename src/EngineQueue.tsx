@@ -23,7 +23,11 @@ export const required: Record<string, string> = {
 };
 export function EngineQueue({
   editors,
+  help,
+  updates,
 }: {
+  help: React.ReactNode;
+  updates: () => void;
   editors: { id: string; version?: string | null }[];
 }) {
   const [data, set] = useState<State>();
@@ -87,23 +91,24 @@ export function EngineQueue({
   }
   return (
     <main className="wrap engines">
-      <div className="row">
-        <div>
-          <h1>Engine queue</h1>
+      <div className="row page-head">
+        <div className="row">
+          <h1>Queue</h1>
+          {help}
         </div>
         {toggle("*")}
       </div>
       {older.length > 0 && (
-        <p className="notice">
-          For shared scheduling, install{" "}
-          {older
-            .map(
-              (e) =>
-                `${e.id === "film" ? "Film" : "Sound"} ${required[e.id]} or later`,
-            )
-            .join(" and ")}
-          . Older versions run independently.
-        </p>
+        <div className="notice row">
+          <span>
+            Update{" "}
+            {older
+              .map((e) => (e.id === "film" ? "Film" : "Sound"))
+              .join(" and ")}{" "}
+            to share the queue.
+          </span>
+          <button onClick={updates}>Applications</button>
+        </div>
       )}
       {error && <p role="alert">{error}</p>}
       <section>
@@ -116,15 +121,17 @@ export function EngineQueue({
                 ? `${running.engine} running`
                 : active.length
                   ? "Waiting for engines"
-                  : "Queue idle"}
+                  : "No jobs running"}
         </h2>
-        <p>
-          {paused
-            ? "Active work can finish. Waiting jobs start after you resume."
-            : active.length
-              ? "Cancel active work in the editor that started it."
-              : null}
-        </p>
+        {(paused || active.length > 0) && (
+          <p>
+            {paused
+              ? "Active work can finish. Waiting jobs start after you resume."
+              : active.length
+                ? "Cancel active work in the editor that started it."
+                : null}
+          </p>
+        )}
         {active.map((j) => (
           <div className="row task" key={j.id}>
             <div>
@@ -166,8 +173,9 @@ export function EngineQueue({
       </section>
       <details>
         <summary>
-          Manage engines · {data?.holds.filter((h) => h !== "*").length ?? 0}{" "}
-          paused
+          Manage engines{" "}
+          {data?.holds.some((h) => h !== "*") &&
+            ` · ${data.holds.filter((h) => h !== "*").length} paused`}
         </summary>
         <p>
           Pausing an engine holds its next tasks. Other engines can continue.
@@ -181,26 +189,36 @@ export function EngineQueue({
           ))}
         </div>
       </details>
-      <section>
-        <h2>Recent activity</h2>
-        {!history.length && <p>Finished jobs will appear here.</p>}
-        {history.map((j) => (
-          <div className="row task" key={j.id}>
-            <div>
-              <strong>
-                #{j.id} · {j.engine}
-              </strong>
-              <small>
-                {appName(j)} · {time(j.ended!)}
-                {j.started !== null
-                  ? ` · ${Math.max(0, j.ended! - j.started)}s`
-                  : ""}
-              </small>
-            </div>
-            <span className={j.state}>{j.state}</span>
-          </div>
-        ))}
-      </section>
+      {["attention", "history"].map((group) => {
+        const attention = group === "attention";
+        const items = history.filter(
+          (j) => ["failed", "interrupted"].includes(j.state) === attention,
+        );
+        if (!items.length) return null;
+        return (
+          <details key={group} open={attention}>
+            <summary>
+              {attention ? "Failed or interrupted" : "History"} · {items.length}
+            </summary>
+            {items.map((j) => (
+              <div className="row task" key={j.id}>
+                <div>
+                  <strong>
+                    #{j.id} · {j.engine}
+                  </strong>
+                  <small>
+                    {appName(j)} · {time(j.ended!)}
+                    {j.started !== null
+                      ? ` · ${Math.max(0, j.ended! - j.started)}s`
+                      : ""}
+                  </small>
+                </div>
+                <span className={j.state}>{j.state}</span>
+              </div>
+            ))}
+          </details>
+        );
+      })}
     </main>
   );
 }

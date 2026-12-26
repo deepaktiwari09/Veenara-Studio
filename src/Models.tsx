@@ -79,11 +79,23 @@ const format = (n: number) =>
       : `${(n / 2 ** 20).toFixed(1)} MiB`;
 
 export function Models({
+  active,
+  help,
+  goSetup,
+  goBackup,
+  goModels,
+  goQueue,
   settings,
   busy,
   setBusy,
   sound,
 }: {
+  active: boolean;
+  help: React.ReactNode;
+  goSetup: () => void;
+  goBackup: () => void;
+  goModels: () => void;
+  goQueue: () => void;
   busy: boolean;
   setBusy: (s: string | null) => void;
   settings: boolean;
@@ -121,8 +133,19 @@ export function Models({
     }
   }
   useEffect(() => {
-    void run(async () => "");
-  }, []);
+    if (!active || data) return;
+    let cancelled = false;
+    invoke<Inventory>("model_inventory")
+      .then((inventory) => {
+        if (!cancelled) setData(inventory);
+      })
+      .catch((e) => {
+        if (!cancelled) setError(String(e));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [active, data]);
   const h = data?.hardware;
   const packages = data?.packages ?? [];
   const chosen = packages.filter((p) => selected.includes(p.id));
@@ -190,7 +213,12 @@ export function Models({
   if (settings)
     return (
       <main className="wrap settings">
-        <h1>Settings</h1>
+        <div className="row page-head">
+          <div className="row">
+            <h1>Settings</h1>
+            {help}
+          </div>
+        </div>
         <section className="row">
           <label htmlFor="startPage">Open Studio on</label>
           <select
@@ -201,77 +229,99 @@ export function Models({
             <option>Applications</option>
             <option>Library</option>
             <option>AI models</option>
-            <option>Engine queue</option>
+            <option value="Engine queue">Queue</option>
           </select>
         </section>
-        <section>
-          <Connections busy={busy} />
-        </section>
-        <section>
-          <h2>Model download folder</h2>
-          <p>
-            <code>{data?.root}</code>
-          </p>
-          <p>Studio reuses verified existing models without copying them.</p>
+        <section className="preferences-list">
+          <details>
+            <summary>Storage</summary>
+            <small>Model download folder</small>
+            <p>
+              <code>{data?.root}</code>
+            </p>
+            <button onClick={goBackup}>Backup and recovery</button>
+          </details>
+          <details>
+            <summary>Offline setup</summary>
+            <button onClick={goSetup}>Manage offline installers</button>
+          </details>
+          <details>
+            <summary>AI and engines</summary>
+            <div className="row tools">
+              <button onClick={goModels}>AI models</button>
+              <button onClick={goQueue}>Queue</button>
+            </div>
+          </details>
+          <details>
+            <summary>Local assistant (MCP)</summary>
+            <Connections busy={busy} />
+          </details>
         </section>
         {error && <p role="alert">{error}</p>}
       </main>
     );
   return (
-    <main className="wrap models">
-      <div className="row">
-        <div>
-          <h1>AI models</h1>
-        </div>
-        <button
-          disabled={busy}
-          onClick={() => run(async () => "Local inventory refreshed.")}
-        >
-          <RefreshCw size={16} /> Refresh
-        </button>
-      </div>
-      {h && (
-        <div className="hardware">
-          <div>
-            <Cpu />
-            <b>{h.threads} threads</b>
-            <small>{h.cpu}</small>
-          </div>
-          <div>
-            <MemoryStick />
-            <b>{format(h.memory)} RAM</b>
-            <small>{format(h.available)} available</small>
-          </div>
-          <div>
-            <Monitor />
-            <b>{h.gpus.map((g) => g.name).join(", ") || "GPU unknown"}</b>
-            <small>
-              {h.gpus
-                .map((g) => (g.memory ? format(g.memory) : "VRAM unknown"))
-                .join(", ")}{" "}
-              · Vulkan loader {h.vulkan ? "found" : "missing"}
-            </small>
-          </div>
-          <div>
-            <HardDrive />
-            <b>{format(h.free)} free</b>
-            <small>
-              FFmpeg & FFprobe {h.media ? "found" : "missing from PATH"}
-            </small>
-          </div>
-        </div>
-      )}
-      <div className="row storage">
-        <div>
-          <small>New downloads</small>
-          <code>{data?.root}</code>
-        </div>
+    <main className="wrap models" hidden={!active}>
+      <div className="row page-head">
         <div className="row">
-          <button disabled={busy} onClick={choose}>
-            <FolderSearch size={16} /> Find existing
+          <h1>AI models</h1>
+          {help}
+        </div>
+        <div className="row tools">
+          <button disabled={busy || (!data && !error)} onClick={choose}>
+            <FolderSearch size={16} />
+            Find existing
+          </button>
+          <button
+            disabled={busy}
+            aria-label="Refresh models"
+            title="Refresh models"
+            onClick={() => run(async () => "Local inventory refreshed.")}
+          >
+            <RefreshCw size={16} />
           </button>
         </div>
       </div>
+      <details className="system-info">
+        <summary>System details</summary>
+        {h && (
+          <div className="hardware">
+            <div>
+              <Cpu />
+              <b>{h.threads} threads</b>
+              <small>{h.cpu}</small>
+            </div>
+            <div>
+              <MemoryStick />
+              <b>{format(h.memory)} RAM</b>
+              <small>{format(h.available)} available</small>
+            </div>
+            <div>
+              <Monitor />
+              <b>{h.gpus.map((g) => g.name).join(", ") || "GPU unknown"}</b>
+              <small>
+                {h.gpus
+                  .map((g) => (g.memory ? format(g.memory) : "VRAM unknown"))
+                  .join(", ")}{" "}
+                · Vulkan loader {h.vulkan ? "found" : "missing"}
+              </small>
+            </div>
+            <div>
+              <HardDrive />
+              <b>{format(h.free)} free</b>
+              <small>
+                FFmpeg & FFprobe {h.media ? "found" : "missing from PATH"}
+              </small>
+            </div>
+          </div>
+        )}
+        <div className="row storage">
+          <div>
+            <small>New downloads</small>
+            <code>{data?.root}</code>
+          </div>
+        </div>
+      </details>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -279,37 +329,44 @@ export function Models({
         }}
       >
         <div className="modelbar">
-          <fieldset disabled={busy} className="presets">
-            <legend>Setup profile</legend>
-            {["Minimal", "Recommended", "Complete", "Custom"].map((name) => (
-              <span key={name}>
-                <input
-                  id={name}
-                  type="radio"
-                  name="profile"
-                  checked={preset === name}
-                  onChange={() => select(name)}
-                />
-                <label htmlFor={name}>{name}</label>
-              </span>
-            ))}
-          </fieldset>
+          <label>
+            Profile
+            <select
+              name="profile"
+              value={preset}
+              disabled={busy || !data}
+              onChange={(e) => select(e.target.value)}
+            >
+              {["Minimal", "Recommended", "Complete", "Custom"].map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+          </label>
           <div className="row">
-            <b>{format(total)} to download</b>
-            <button
-              disabled={busy || !batch.length}
-              type="button"
-              onClick={() => prepare(false)}
-            >
-              <ShieldCheck size={16} /> Verify offline
-            </button>
-            <button
-              className="primary"
-              type="submit"
-              disabled={busy || !batch.length || lowSpace}
-            >
-              <Download size={16} /> Set up
-            </button>
+            <small>
+              {!data && !error
+                ? "Checking local models…"
+                : `${batch.length} selected`}
+              {batch.length > 0 && ` · ${format(total)} to download`}
+            </small>
+            {batch.length > 0 && !split && batch.every((p) => p.found) && (
+              <button
+                disabled={busy || !batch.length}
+                type="button"
+                onClick={() => prepare(false)}
+              >
+                <ShieldCheck size={16} /> Verify offline
+              </button>
+            )}
+            {batch.length > 0 && (!batch.every((p) => p.found) || split) && (
+              <button
+                className="primary"
+                type="submit"
+                disabled={busy || !batch.length || lowSpace}
+              >
+                <Download size={16} /> Set up
+              </button>
+            )}
           </div>
           {lowSpace && (
             <p role="alert">
@@ -330,7 +387,7 @@ export function Models({
                   {progress.stage}
                   {progress.total > 0
                     ? ` · ${progress.file} · ${format(progress.bytes)} / ${format(progress.total)}`
-                    : ". Pause to return to queue controls."}
+                    : ". Check Queue for waiting jobs."}
                 </p>
                 <button
                   type="button"
@@ -355,13 +412,8 @@ export function Models({
           {error && <p role="alert">{error}</p>}
           {status && <p role="status">{status}</p>}
         </div>
-        <p>
-          {preset === "Minimal"
-            ? "Minimal keeps the editors app-only. Select a profile or individual packages to add models."
-            : `${batch.length} packages including dependencies. Files are downloaded and verified one at a time.`}
-        </p>
         <fieldset disabled={busy} className="packages">
-          <legend>Models and runtimes</legend>
+          <legend className="sr-only">Models and runtimes</legend>
           {packages.map((p) => {
             const Icon = icons[p.id];
             const checked = dependent(p.id) || selected.includes(p.id);
@@ -410,34 +462,44 @@ export function Models({
                       "Available"
                     )}
                   </b>
-                  <small>{format(p.needed)} download</small>
+                  <small>{format(p.size)}</small>
                 </div>
                 {p.id !== "runtime" && ready && (
-                  <button
-                    type="button"
-                    aria-label={`Connect ${p.title} to Sound`}
-                    disabled={!sound}
-                    onClick={() =>
-                      run(() => invoke<string>("connect_sound", { id: p.id }))
-                    }
-                  >
-                    <Cable size={16} /> Connect
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      aria-label={`Connect ${p.title} to Sound`}
+                      disabled={!sound}
+                      onClick={() =>
+                        run(() => invoke<string>("connect_sound", { id: p.id }))
+                      }
+                    >
+                      <Cable size={16} /> Connect
+                    </button>
+                    {(checked || !sound) && (
+                      <small className="requirements">
+                        {sound
+                          ? "Enable Sound local clients in Settings → Local assistant (MCP). Sound’s approval settings apply."
+                          : "Install Sound to connect this model."}
+                      </small>
+                    )}
+                  </>
                 )}
                 <details>
-                  <summary>
-                    {p.license} · {format(p.size)} package
-                  </summary>
+                  <summary>Details</summary>
+                  <small>
+                    {p.license} · {format(p.needed)} download
+                  </small>
                   <code>{p.folder}</code>
                   {p.sources.map((url) => (
                     <small key={url}>{url}</small>
                   ))}
+                  <small className="requirements">
+                    {p.ram > 0 ? `${p.ram} GiB RAM suggested · ` : ""}
+                    {needsGpu(p) ? "Vulkan GPU" : "CPU"}
+                    {p.vulkan ? " · Requires audio.cpp" : ""}
+                  </small>
                 </details>
-                <small className="requirements">
-                  {p.ram > 0 ? `${p.ram} GiB RAM suggested · ` : ""}
-                  {needsGpu(p) ? "Vulkan GPU" : "CPU"}
-                  {p.vulkan ? " · Requires audio.cpp" : ""}
-                </small>
                 {checked &&
                   (!capable(p) || (h && p.ram * gib > h.available)) && (
                     <small className="caution">
