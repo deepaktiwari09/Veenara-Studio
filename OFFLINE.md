@@ -1,15 +1,21 @@
-# Veenara 1.4.0 by OpenSchooler
+# Veenara 1.5.0 · Windows x64
 
 The instruments of imagination. Create freely. Work locally. Own your creations.
 
 ## Start here · Windows x64
 
-1. Extract the entire kit to a local drive. Keep the three `.exe.json` manifests beside the editor installers. The Microsoft Edge WebView2 Runtime must already be available for a disconnected installation.
-2. Run `Veenara-Studio-1.4.0-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
-3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1 and Worlds 1.0.0, one at a time. Skip current installations.
+1. Extract the entire kit to a local drive. Keep the four `.exe.json` manifests beside the editor installers. The Microsoft Edge WebView2 Runtime must already be available for a disconnected installation.
+2. Run `Veenara-Studio-1.5.0-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
+3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1, Worlds 1.0.0 and Forge 0.1.0, one at a time. Skip current installations.
 4. Choose **Offline setup → Check offline setup**. A verified installer alone does not mean the editor has been installed.
 
 Online, use **Applications → Veenara Worlds → Install** directly. Studio retrieves the public installer without a GitHub login. Open Worlds, create the example world and save it. In Film, pin a visit to a location. Studio indexes the saved visits in Library. Review proposed historical changes in Worlds. Worlds MCP is off by default; choose read or edit access in Settings.
+
+## Forge 0.1.0
+
+Online, choose **Applications → Forge → Install**. Review `Runtime-Setup.txt` and `docs/runtime.md` in the Forge installation folder. The installer is the desktop app, not the AI runtime. Before disconnecting, provision Python 3.12, compatible AMD drivers, ROCm dependencies and, where licensed, the pinned Tencent source and separate model files. The tested GPU is the Radeon RX 7900 XT.
+
+Use **AI models → Custom** to select Hunyuan3D Shape, Paint PBR and DINOv2 Giant. Existing files can be verified in place. Hunyuan3D 2.1 excludes the EU, UK and South Korea, including outputs. Read the licence before use. Prompt input additionally needs the local Qwen Image 2.1 profile described in `docs/reference.md` (evaluation only unless separately licensed). An image bypasses Qwen. Forge MCP is off by default.
 
 ## Work locally
 

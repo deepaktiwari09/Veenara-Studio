@@ -15,7 +15,7 @@ pub(crate) fn minimum(p: &Product) -> Option<Version> {
         "film" => Some(Version::new(0, 96, 1)),
         "sound" => Some(Version::new(0, 16, 1)),
         "worlds" => Some(Version::new(1, 0, 0)),
-        "forge" => None, // Accept any signed stable Forge package.
+        "forge" => Some(Version::new(0, 1, 0)),
         _ => unreachable!(),
     }
 }

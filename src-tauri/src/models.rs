@@ -133,7 +133,8 @@ impl Package {
 
     fn confirm_download(&self, bytes: u64) -> Result<()> {
         let terms = if self.restricted {
-            "The EU, UK and South Korea are excluded for both models and outputs. \
+            "Provider: Deepak Kumar Tiwari, DT Workspace. Tencent is not affiliated with, associated with, sponsoring or endorsing Forge or Studio.\n\n\
+             The EU, UK and South Korea are excluded for both models and outputs. \
              The acceptable use policy and redistribution conditions apply. Do not improve \
              unrelated AI models with these works or outputs. Over 1 million monthly active \
              users across products in the month before release requires separate authorization. \

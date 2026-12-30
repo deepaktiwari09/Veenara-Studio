@@ -552,14 +552,16 @@ mod tests {
     }
 
     #[test]
-    fn forge_needs_a_signed_catalog_before_offering_setup() {
+    fn forge_offers_only_the_signed_seed_without_a_cached_release() {
         let dir = tempfile::tempdir().unwrap();
         let forge = &PRODUCTS[3];
         std::fs::write(dir.path().join("film.json"), include_bytes!("../releases/film.json")).unwrap();
         let catalog = releases::catalog(forge, dir.path()).unwrap();
         let available = options(&State::Missing, &catalog, dir.path());
-        assert!(available.latest.is_none());
-        assert!(available.plans.is_empty());
+        assert_eq!(available.latest.as_deref(), Some("0.1.0"));
+        assert_eq!(available.plans.iter().map(|plan| plan.action).collect::<Vec<_>>(),
+                   [Action::Install, Action::Download]);
+        assert!(available.plans.iter().all(|plan| plan.version == "0.1.0" && !plan.cached));
     }
 
     #[test]

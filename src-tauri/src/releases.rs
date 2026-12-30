@@ -90,6 +90,7 @@ impl Package {
         }
         let route = match p.id {
             "worlds" if version == Version::new(1, 0, 0) => "download/v1.4.0".into(),
+            "forge" if version == Version::new(0, 1, 0) => "download/v1.5.0".into(),
             "worlds" | "forge" => "latest/download".into(),
             _ => format!("download/v{version}"),
         };
@@ -227,7 +228,7 @@ pub fn catalog(p: &Product, dir: &Path) -> Result<Catalog> {
         "film" => Some(include_str!("../releases/film.json")),
         "sound" => Some(include_str!("../releases/sound.json")),
         "worlds" => Some(include_str!("../releases/worlds.json")),
-        "forge" => None,
+        "forge" => Some(include_str!("../releases/forge.json")),
         _ => return Err("Unknown application".into()),
     };
     let mut releases = Catalog::new();
@@ -367,15 +368,14 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "downloads both published installers into temporary storage, never runs them"]
+    #[ignore = "downloads published installers into temporary storage, never runs them"]
     fn live_packages() {
         for p in &PRODUCTS {
             let dir = tempfile::tempdir().unwrap();
-            println!("{}", check(p, dir.path()).unwrap());
-            let Some((_, pkg)) = catalog(p, dir.path()).unwrap().pop_last() else {
-                assert_eq!(p.id, "forge");
-                continue;
-            };
+            let message = check(p, dir.path()).unwrap();
+            assert!(!message.contains("no installer"), "{message}");
+            println!("{message}");
+            let (_, pkg) = catalog(p, dir.path()).unwrap().pop_last().unwrap();
             pkg.prepare(p, dir.path(), |_, _| {}).unwrap();
             pkg.prepare(p, dir.path(), |stage, _| assert_ne!(stage, "Downloading"))
                 .unwrap();

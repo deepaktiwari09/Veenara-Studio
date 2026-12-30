@@ -2,9 +2,9 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest) and Veenara Forge.
 
-## Forge integration
+## 1.5.0 · Forge integration
 
-Applications detects `Veenara Forge\veenara-forge.exe` locally. Forge has no bundled release. Setup becomes available after Studio verifies a signed `Veenara-Forge-<version>-Windows-x64.exe.json` from an offline kit or the latest stable Studio release. Mirror the matching EXE and manifest together. Older kits can omit both.
+Applications detects `Veenara Forge\veenara-forge.exe` locally. Studio includes the signed Forge 0.1.0 manifest. Mirror the matching EXE and manifest together in each stable Studio release alongside Worlds. Older kits can omit both. See [the setup guide](OFFLINE.md) for runtime prerequisites.
 
 **Settings → Local assistant (MCP)** stores Forge access separately in `%LOCALAPPDATA%\OpenSchooler\Veenara\forge-mcp-v1.json` as `"off"` (default), `"read"` or `"edit"`. Studio delegates `forge.*` requests to the registered `veenara-forge.exe --mcp`. Read permits capabilities and job inspection; edit also permits starting and cancelling jobs.
 
