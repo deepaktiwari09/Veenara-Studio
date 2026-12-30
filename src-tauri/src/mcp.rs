@@ -26,23 +26,25 @@ struct Policy {
 fn config() -> Result<PathBuf> {
     Ok(local::home()?.join("mcp-v1.json"))
 }
-fn worlds_exe() -> Option<PathBuf> {
-    crate::registered("Veenara Worlds")
+fn standalone_exe(product: &crate::Product) -> Option<PathBuf> {
+    let (name, exe) = product.editions[0];
+    crate::registered(name)
         .into_iter()
         .find_map(|(dir, v)| {
             let version = semver::Version::parse(&v?).ok()?;
-            let path = dir.join("veenara-worlds.exe");
-            (version >= semver::Version::new(0, 14, 0) && path.is_file() && local::plain(&path))
+            let path = dir.join(exe);
+            ((product.id != "worlds" || version >= semver::Version::new(0, 14, 0))
+                && path.is_file() && local::plain(&path))
                 .then_some(path)
         })
 }
-fn worlds_access(change: Option<&str>) -> Result<String> {
-    let root = local::home()?;
-    let path = root.join("worlds-mcp-v1.json");
+fn standalone_access(root: &Path, id: &str, change: Option<&str>) -> Result<String> {
+    ensure!(matches!(id, "worlds" | "forge"), "Unknown editor");
+    let path = root.join(format!("{id}-mcp-v1.json"));
     if let Some(mode) = change {
         ensure!(
             matches!(mode, "off" | "read" | "edit"),
-            "Unknown Worlds access"
+            "Unknown {id} access"
         );
         fs::create_dir_all(&root)?;
         let mut tmp = tempfile::NamedTempFile::new_in(root)?;
@@ -53,11 +55,11 @@ fn worlds_access(change: Option<&str>) -> Result<String> {
     if !path.try_exists()? {
         return Ok("off".into());
     }
-    ensure!(local::plain(&path), "Invalid Worlds access file");
+    ensure!(local::plain(&path), "Invalid {id} access file");
     let mode: String = serde_json::from_reader(File::open(path)?)?;
     ensure!(
         matches!(mode.as_str(), "off" | "read" | "edit"),
-        "Invalid Worlds access"
+        "Invalid {id} access"
     );
     Ok(mode)
 }
@@ -206,6 +208,7 @@ fn connection_state(
         .map(|_| manage::launch_guard(&app))
         .transpose()
         .map_err(anyhow::Error::msg)?;
+    let root = local::home()?;
     let mut p = policy()?;
     let film = installed(0);
     let sound = installed(1);
@@ -213,8 +216,9 @@ fn connection_state(
     if let Some(key) = setting {
         let on = enabled.context("Missing setting")?;
         match key.as_str() {
-            "worlds:off" | "worlds:read" | "worlds:edit" => {
-                worlds_access(Some(&key[7..]))?;
+            key if key.contains(':') => {
+                let (id, mode) = key.split_once(':').unwrap();
+                standalone_access(&root, id, Some(mode))?;
             }
             "film" | "background" | "projects" => {
                 if key == "film" {
@@ -253,7 +257,15 @@ fn connection_state(
     let config =
         json!({"mcpServers":{"veenara":{"command":std::env::current_exe()?,"args":["--mcp"]}}});
     Ok(
-        json!({"worlds":worlds_access(None).unwrap_or_else(|_|"off".into()),"worldsInstalled":worlds_exe().is_some(),"film":p.film,"projects":p.projects,"background":p.background,"sound":access.as_ref().copied().unwrap_or(false),"warning":access.err().map(|e|e.to_string()),"filmStatus":status(film),"soundStatus":status(sound),"config":serde_json::to_string_pretty(&config)?}),
+        json!({
+            "worlds": standalone_access(&root, "worlds", None).unwrap_or_else(|_| "off".into()),
+            "worldsInstalled": standalone_exe(&PRODUCTS[2]).is_some(),
+            "forge": standalone_access(&root, "forge", None).unwrap_or_else(|_| "off".into()),
+            "forgeInstalled": standalone_exe(&PRODUCTS[3]).is_some(),
+            "film":p.film,"projects":p.projects,"background":p.background,
+            "sound":access.as_ref().copied().unwrap_or(false),"warning":access.err().map(|e|e.to_string()),
+            "filmStatus":status(film),"soundStatus":status(sound),"config":serde_json::to_string_pretty(&config)?
+        }),
     )
 }
 
@@ -330,23 +342,29 @@ fn tools(method: &str, params: &Value) -> Result<Value> {
     let list = method == "tools/list";
     let name = params["name"].as_str().unwrap_or_default();
     let mut catalog = vec![];
-    if (list || name.starts_with("worlds.")) && worlds_access(None).is_ok_and(|s| s != "off") {
-        if let Some(exe) = worlds_exe() {
+    for product in [&PRODUCTS[2], &PRODUCTS[3]] {
+        let prefix = format!("{}.", product.id);
+        if !(list || name.starts_with(&prefix))
+            || !standalone_access(&local::home()?, product.id, None).is_ok_and(|s| s != "off")
+        {
+            continue;
+        }
+        if let Some(exe) = standalone_exe(product) {
             let msg = json!({"jsonrpc":"2.0","id":2,"method":method,"params":params});
             if !list {
                 drop(_guard);
-                return sound::editor_rpc(&exe, msg, true);
+                return sound::editor_rpc(&exe, msg, product);
             }
-            match sound::editor_rpc(&exe, msg, true) {
+            match sound::editor_rpc(&exe, msg, product) {
                 Ok(v) => catalog.extend(
                     v["tools"]
                         .as_array()
-                        .context("Invalid Worlds catalog")?
+                        .with_context(|| format!("Invalid {} catalog", product.id))?
                         .iter()
-                        .filter(|t| t["name"].as_str().is_some_and(|s| s.starts_with("worlds.")))
+                        .filter(|t| t["name"].as_str().is_some_and(|s| s.starts_with(&prefix)))
                         .cloned(),
                 ),
-                Err(e) => eprintln!("Worlds unavailable: {e}"),
+                Err(e) => eprintln!("{} unavailable: {e}", product.editions[0].0),
             }
         }
     }
@@ -537,6 +555,23 @@ mod tests {
             sleep(Duration::from_millis(20));
         }
         bail!("Missing request")
+    }
+    #[test]
+    fn standalone_permissions_are_independent_and_fail_closed() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let access = |mode| standalone_access(dir.path(), "forge", mode);
+        assert_eq!(access(None)?, "off");
+        standalone_access(dir.path(), "worlds", Some("edit"))?;
+        assert_eq!(access(None)?, "off");
+        for mode in ["read", "edit", "off"] {
+            access(Some(mode))?;
+            assert_eq!(access(None)?, mode);
+        }
+        assert!(access(Some("admin")).is_err());
+        fs::write(dir.path().join("forge-mcp-v1.json"), b"true")?;
+        assert!(access(None).is_err());
+        assert_eq!(standalone_access(dir.path(), "worlds", None)?, "edit");
+        Ok(())
     }
     #[test]
     fn no_control_methods_or_notification_side_effects() {

@@ -34,6 +34,14 @@ struct Package {
     title: String,
     detail: String,
     license: String,
+    #[serde(default, rename = "licenseUrl")]
+    license_url: String,
+    #[serde(default)]
+    restricted: bool,
+    #[serde(default)]
+    optional: bool,
+    #[serde(default)]
+    vram: u64,
     ram: u64,
     vulkan: bool,
     files: Vec<Asset>,
@@ -86,6 +94,71 @@ fn length(path: &Path) -> u64 {
 }
 
 impl Package {
+    // The transfer layer creates only the package root. Check each intermediate
+    // directory before descending so a junction cannot redirect nested writes.
+    fn check_layout(&self, folder: &Path, install: bool) -> Result<()> {
+        if install {
+            let root = folder.parent().context("Missing model root")?;
+            fs::create_dir_all(root)?;
+            ensure!(plain(root), "Linked model root");
+            fs::create_dir_all(folder)?;
+        }
+        ensure!(
+            plain(folder) && folder.is_dir(),
+            "Missing or linked model folder"
+        );
+        for file in &self.files {
+            let mut dir = folder.to_owned();
+            let mut parts = Path::new(&file.name).components().peekable();
+            while let Some(part) = parts.next() {
+                let std::path::Component::Normal(name) = part else {
+                    bail!("Invalid model path: {}", file.name);
+                };
+                if parts.peek().is_none() {
+                    break;
+                }
+                dir.push(name);
+                if install && !dir.try_exists()? {
+                    fs::create_dir(&dir)?;
+                }
+                ensure!(
+                    plain(&dir) && dir.is_dir(),
+                    "Missing or linked folder: {}",
+                    dir.display()
+                );
+            }
+        }
+        Ok(())
+    }
+
+    fn confirm_download(&self, bytes: u64) -> Result<()> {
+        let terms = if self.restricted {
+            "The EU, UK and South Korea are excluded for both models and outputs. \
+             The acceptable use policy and redistribution conditions apply. Do not improve \
+             unrelated AI models with these works or outputs. Over 1 million monthly active \
+             users across products in the month before release requires separate authorization. \
+             Packages may contain Python code and serialized checkpoints.\n\n\
+             By choosing Yes you confirm eligibility and accept the license and use policy."
+        } else {
+            "Choose Yes to download this optional package."
+        };
+        let answer = rfd::MessageDialog::new()
+            .set_title("Download optional Forge model?")
+            .set_description(format!(
+                "{} · {bytes} bytes from Hugging Face\n{}\n\n{}\n{}\n\n{terms}",
+                self.title, self.detail, self.license, self.license_url
+            ))
+            .set_buttons(rfd::MessageButtons::YesNo)
+            .set_level(rfd::MessageLevel::Warning)
+            .show();
+        ensure!(
+            answer == rfd::MessageDialogResult::Yes,
+            "Download declined: {}",
+            self.title
+        );
+        Ok(())
+    }
+
     fn subdir(&self) -> &str {
         match self.id.as_str() {
             "alignment" | "whisper" => "transcription",
@@ -138,12 +211,22 @@ impl Package {
     }
     fn stamps(&self, folder: &Path) -> Option<Vec<(String, u64, u64)>> {
         use std::os::windows::fs::MetadataExt;
+        if self.optional {
+            // Forge indexes registered paths by their final directory name.
+            if folder.file_name()? != self.subdir() {
+                return None;
+            }
+            self.check_layout(folder, false).ok()?;
+        }
         if !self.binaries.is_empty() && !self.extracted(folder) {
             return None;
         }
         self.assets(folder)
             .iter()
             .map(|(a, path)| {
+                if self.optional && !plain(path) {
+                    return None;
+                }
                 let meta = fs::metadata(path).ok()?;
                 (meta.is_file() && meta.len() == a.size)
                     .then(|| (a.hash.clone(), meta.last_write_time(), meta.len()))
@@ -174,6 +257,9 @@ impl Package {
                 _ => {}
             }
         }
+        if self.optional {
+            candidates.push(Path::new(r"C:\Projects\Games\models").join(self.subdir()));
+        }
         candidates
             .into_iter()
             .find(|dir| self.stamps(dir).is_some())
@@ -195,6 +281,7 @@ impl Package {
             }
         }
         json!({"id":self.id,"title":self.title,"detail":self.detail,"license":self.license,
+            "optional":self.optional,"restricted":self.restricted,"licenseUrl":self.license_url,"vram":self.vram,
             "ram":self.ram,"vulkan":self.vulkan,"folder":folder,"verified":self.valid_record(lib).is_some(),
             "found":self.stamps(&folder).is_some(),"partial":partial,"needed":needed,
             "size":self.files.iter().map(|f|f.size).sum::<u64>(),
@@ -340,12 +427,22 @@ pub async fn prepare_models(
                     json!({"stage":stage,"title":p.title,"file":name,"bytes":bytes,"total":total}),
                 );
             };
+            let mut install = download && managed;
+            if p.optional || p.restricted {
+                // A complete local selection is strictly verify-only, even if a file
+                // vanishes later or the batch has spare download budget.
+                install = install && p.stamps(&folder).is_none();
+                if install {
+                    p.confirm_download(p.view(&base, &lib)["needed"].as_u64().unwrap())?;
+                }
+                p.check_layout(&folder, install)?;
+            }
             if lib.verified.remove(&p.id).is_some() {lib.save(&base)?;}
             if split && p.subdir()=="transcription" && folder!=transcription {
                 transfer::assemble(&p,&folder,&transcription,&report)?;
                 folder=transcription.clone();
             }
-            transfer::prepare(&p, &folder, download && managed, &mut budget, &report)
+            transfer::prepare(&p, &folder, install, &mut budget, &report)
                 .with_context(|| format!("{} · {}", p.title, folder.display()))?;
             let stamps = p
                 .stamps(&folder)

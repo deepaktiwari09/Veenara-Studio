@@ -24,6 +24,7 @@ const ENGINES: &[&str] = &[
     "Audio mix",
     "Audio export",
     "Local LLM",
+    "forge",
     "Model setup",
     "Library recovery",
     "Offline setup",

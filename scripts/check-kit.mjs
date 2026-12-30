@@ -27,7 +27,11 @@ const run = (expected) => {
 };
 try {
   fs.mkdirSync(source);
-  const packages = ["Film", "Sound", "Worlds"].map((app) => {
+  const files = fs.readdirSync(kit);
+  const optional = ["Worlds", "Forge"].filter((app) =>
+    files.some((f) => f.startsWith(`Veenara-${app}-`)),
+  );
+  const packages = ["Film", "Sound", ...optional].map((app) => {
     const manifests = fs
       .readdirSync(kit)
       .filter(

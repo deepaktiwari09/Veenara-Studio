@@ -43,6 +43,10 @@ const products = {
     name: "Veenara Worlds",
     icon: "/worlds.png",
   },
+  forge: {
+    name: "Veenara Forge",
+    icon: "/forge.svg",
+  },
 };
 type ProductId = keyof typeof products;
 const operations = {
@@ -72,7 +76,7 @@ type Entry = {
   id: ProductId;
   installation: { name: string; path: string; version: string | null } | null;
   management:
-    | { Ok: { latest: string; external: boolean; plans: Plan[] }; Err?: never }
+    | { Ok: { latest: string | null; external: boolean; plans: Plan[] }; Err?: never }
     | { Err: string; Ok?: never };
 };
 type Request = { id: ProductId; plan: Plan };
@@ -171,7 +175,24 @@ function Artwork({ id }: { id: ProductId }) {
   return (
     <div className="art" aria-hidden="true">
       <svg viewBox="0 0 460 145" preserveAspectRatio="xMidYMid slice">
-        {id !== "sound" ? (
+        {id === "forge" ? (
+          <>
+            <defs>
+              <linearGradient id="forge-glow" x2="1" y2="1">
+                <stop stopColor="#261b38" />
+                <stop offset="1" stopColor="#b34826" />
+              </linearGradient>
+              <pattern id="forge-grid" width="72" height="40" patternUnits="userSpaceOnUse">
+                <path d="M0 0L72 40M0 40L72 0" stroke="#ffc17c" opacity=".25" />
+              </pattern>
+            </defs>
+            <rect width="460" height="145" fill="url(#forge-glow)" />
+            <rect width="460" height="145" fill="url(#forge-grid)" />
+            <path d="M270 50l54-30 54 30-54 30z" fill="#ffdc8a" />
+            <path d="M270 50l54 30v50l-54-30z" fill="#ff9151" />
+            <path d="M378 50l-54 30v50l54-30z" fill="#d45134" />
+          </>
+        ) : id !== "sound" ? (
           <>
             <defs>
               <linearGradient id={`sky-${id}`} x2="0" y2="1">
@@ -637,7 +658,10 @@ function Studio() {
                     <div className="updates">{button(preferred)}</div>
                   )}
                   {management.Err && <p>{management.Err}</p>}
-                  <details>
+                  {management.Ok?.latest === null && (
+                    <p>No signed installer found. Check for updates or import an offline kit that includes Forge.</p>
+                  )}
+                  {(app || plans.length > 0) && <details>
                     <summary>Manage</summary>
                     {app && (
                       <>
@@ -695,7 +719,7 @@ function Studio() {
                         )}
                       </div>
                     )}
-                  </details>
+                  </details>}
                 </div>
               </li>
             );
@@ -718,7 +742,7 @@ function Studio() {
           </button>
         </div>
         <p>
-          OpenSchooler’s launcher for Film, Sound and Worlds. Refresh checks this PC.
+          OpenSchooler’s launcher for Film, Sound, Worlds and Forge. Refresh checks this PC.
           Check for updates contacts GitHub. Studio keeps verified installers
           locally for offline use.
         </p>

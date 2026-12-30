@@ -18,12 +18,13 @@ fn request(exe: &Path, method: &str, args: Value) -> Result<Value> {
 }
 
 pub(crate) fn rpc(exe: &Path, request: Value) -> Result<Value> {
-    editor_rpc(exe, request, false)
+    editor_rpc(exe, request, &PRODUCTS[1])
 }
-pub(crate) fn editor_rpc(exe: &Path, request: Value, worlds: bool) -> Result<Value> {
-    let editor = if worlds { "Worlds" } else { "Sound" };
+pub(crate) fn editor_rpc(exe: &Path, request: Value, product: &crate::Product) -> Result<Value> {
+    let editor = product.editions[0].0;
+    let expected = format!("veenara-{}", product.id);
     ensure!(
-        serde_json::to_vec(&request)?.len() < if worlds { 16 * 1024 * 1024 } else { 262144 },
+        serde_json::to_vec(&request)?.len() < if product.id == "sound" { 262144 } else { 16 * 1024 * 1024 },
         "{editor} request too large"
     );
     let mut child = Command::new(exe)
@@ -65,15 +66,10 @@ pub(crate) fn editor_rpc(exe: &Path, request: Value, worlds: bool) -> Result<Val
         .map(serde_json::from_str::<Value>)
         .collect::<serde_json::Result<Vec<_>>>()?;
     ensure!(
-        replies.iter().any(|r| r["id"] == 1
-            && if worlds {
-                r["result"]["serverInfo"]["name"] == "veenara-worlds"
-            } else {
-                matches!(
-                    r["result"]["serverInfo"]["name"].as_str(),
-                    Some("audio-agent-studio" | "veenara-sound")
-                )
-            }),
+        replies.iter().any(|r| {
+            let name = &r["result"]["serverInfo"]["name"];
+            r["id"] == 1 && (name == &expected || (product.id == "sound" && name == "audio-agent-studio"))
+        }),
         "{editor} did not complete the MCP handshake."
     );
     let result = &replies

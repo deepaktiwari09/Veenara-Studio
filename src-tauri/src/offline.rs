@@ -10,11 +10,12 @@ use std::{
 use tauri::ipc::Channel;
 
 type Report<'a> = dyn Fn(&str, u64, u64) + 'a;
-pub(crate) fn minimum(p: &Product) -> Version {
+pub(crate) fn minimum(p: &Product) -> Option<Version> {
     match p.id {
-        "film" => Version::new(0, 96, 1),
-        "sound" => Version::new(0, 16, 1),
-        "worlds" => Version::new(1, 0, 0),
+        "film" => Some(Version::new(0, 96, 1)),
+        "sound" => Some(Version::new(0, 16, 1)),
+        "worlds" => Some(Version::new(1, 0, 0)),
+        "forge" => None, // Accept any signed stable Forge package.
         _ => unreachable!(),
     }
 }
@@ -51,7 +52,7 @@ fn package(source: &Path, p: &Product) -> Result<(Version, releases::Package)> {
             continue;
         };
         let Ok(v) = pkg.validate(p) else { continue };
-        if v >= minimum(p)
+        if minimum(p).is_none_or(|min| v >= min)
             && path == source.join(format!("{}.json", pkg.file))
             && found.as_ref().is_none_or(|(prior, _)| v > *prior)
         {
@@ -60,9 +61,9 @@ fn package(source: &Path, p: &Product) -> Result<(Version, releases::Package)> {
     }
     found.with_context(|| {
         format!(
-            "Missing valid signed manifest for {} {} or later. Select the extracted kit folder.",
+            "Missing valid signed manifest for {}{}. Select the extracted kit folder.",
             p.editions[0].0,
-            minimum(p)
+            minimum(p).map_or_else(String::new, |min| format!(" {min} or later"))
         )
     })
 }
@@ -74,17 +75,18 @@ fn import(source: &Path, cache: &Path, report: &Report) -> Result<Vec<String>> {
     let mut pending = vec![];
     let mut messages = vec![];
     for product in &PRODUCTS {
-        // Kits through Studio 1.1 shipped only Film and Sound.
-        if product.id == "worlds"
+        // Older kits omit one or both mirrored editors. Partial pairs still fail.
+        let prefix = format!("{}-", product.editions[0].0.replace(' ', "-"));
+        if matches!(product.id, "worlds" | "forge")
             && !fs::read_dir(source)?.any(|e| {
                 e.is_ok_and(|f| {
                     f.file_name()
                         .to_string_lossy()
-                        .starts_with("Veenara-Worlds-")
+                        .starts_with(&prefix)
                 })
             })
         {
-            messages.push("Legacy kit: Worlds not included.".into());
+            messages.push(format!("Legacy kit: {} not included.", product.editions[0].0));
             continue;
         }
         let (version, pkg) = package(source, product)?;
@@ -131,7 +133,7 @@ fn import(source: &Path, cache: &Path, report: &Report) -> Result<Vec<String>> {
         ));
         pending.push((pkg, manifest, reused));
     }
-    // Validate the entire pair before publishing anything. A retry after an
+    // Validate the entire kit before publishing anything. A retry after an
     // interrupted publish reuses each already verified installer.
     for (pkg, manifest, reused) in pending {
         if !reused {
@@ -144,14 +146,15 @@ fn import(source: &Path, cache: &Path, report: &Report) -> Result<Vec<String>> {
 
 fn check_editor(p: &Product, cache: &Path, report: &Report) -> Result<String> {
     let min = minimum(p);
-    let installed = match p.installed() {
-        None => "not installed".into(),
-        Some(app) => match app
+    let installed = match (p.installed(), &min) {
+        (None, _) => "not installed".into(),
+        (Some(app), None) => app.version.map_or_else(|| "installed".into(), |v| format!("v{v} installed")),
+        (Some(app), Some(min)) => match app
             .version
             .as_deref()
             .and_then(|v| releases::stable(v).ok())
         {
-            Some(v) if v >= min && app.name == p.editions[0].0 => {
+            Some(v) if &v >= min && app.name == p.editions[0].0 => {
                 format!("v{v} supports shared scheduling")
             }
             _ => format!("install v{min} or later for shared scheduling"),
@@ -159,9 +162,9 @@ fn check_editor(p: &Product, cache: &Path, report: &Report) -> Result<String> {
     };
     let catalog = releases::catalog(p, cache).map_err(anyhow::Error::msg)?;
     let package = catalog
-        .range(min..)
+        .iter()
         .rev()
-        .find(|(_, pkg)| pkg.cached(cache));
+        .find(|(v, pkg)| min.as_ref().is_none_or(|floor| *v >= floor) && pkg.cached(cache));
     let setup = if let Some((version, pkg)) = package {
         report(&format!("Checking {}", pkg.file), 0, 0);
         if local::plain(&cache.join(&pkg.file)) && pkg.verified(cache).is_ok() {
@@ -169,6 +172,8 @@ fn check_editor(p: &Product, cache: &Path, report: &Report) -> Result<String> {
         } else {
             "installer damaged; import the kit again".into()
         }
+    } else if p.id == "forge" && catalog.is_empty() {
+        "no signed installer discovered".into()
     } else {
         "no compatible offline installer; import the kit".into()
     };

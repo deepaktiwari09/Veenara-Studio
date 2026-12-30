@@ -28,7 +28,7 @@ fn repo(p: &Product) -> String {
 }
 
 fn source(p: &Product) -> String {
-    if p.id == "worlds" {
+    if matches!(p.id, "worlds" | "forge") {
         "Veenara-Studio".into()
     } else {
         repo(p)
@@ -90,7 +90,7 @@ impl Package {
         }
         let route = match p.id {
             "worlds" if version == Version::new(1, 0, 0) => "download/v1.4.0".into(),
-            "worlds" => "latest/download".into(),
+            "worlds" | "forge" => "latest/download".into(),
             _ => format!("download/v{version}"),
         };
         let url = format!(
@@ -224,14 +224,17 @@ pub type Catalog = std::collections::BTreeMap<Version, Package>;
 
 pub fn catalog(p: &Product, dir: &Path) -> Result<Catalog> {
     let seed = match p.id {
-        "film" => include_str!("../releases/film.json"),
-        "sound" => include_str!("../releases/sound.json"),
-        "worlds" => include_str!("../releases/worlds.json"),
+        "film" => Some(include_str!("../releases/film.json")),
+        "sound" => Some(include_str!("../releases/sound.json")),
+        "worlds" => Some(include_str!("../releases/worlds.json")),
+        "forge" => None,
         _ => return Err("Unknown application".into()),
     };
-    let pkg: Package = serde_json::from_str(seed).map_err(|e| e.to_string())?;
-    let floor = pkg.validate(p)?;
-    let mut releases = Catalog::from([(floor, pkg)]);
+    let mut releases = Catalog::new();
+    if let Some(seed) = seed {
+        let pkg: Package = serde_json::from_str(seed).map_err(|e| e.to_string())?;
+        releases.insert(pkg.validate(p)?, pkg);
+    }
     if let Ok(files) = fs::read_dir(dir) {
         for file in files
             .flatten()
@@ -244,7 +247,7 @@ pub fn catalog(p: &Product, dir: &Path) -> Result<Catalog> {
                 continue;
             };
             if let Ok(v) = pkg.validate(p) {
-                if v >= crate::offline::minimum(p) {
+                if crate::offline::minimum(p).is_none_or(|min| v >= min) {
                     releases.entry(v).or_insert(pkg);
                 }
             }
@@ -265,22 +268,27 @@ pub fn check(p: &Product, dir: &Path) -> Result<String> {
         return Err("Release is not stable".into());
     }
     let tag = stable(release.tag_name.strip_prefix('v').ok_or("Invalid tag")?)?;
-    // Studio mirrors the private Worlds repository's binaries. The editor
+    // Studio mirrors private editor binaries. The editor
     // version comes from the asset and is authenticated by its own manifest.
-    let version = if p.id == "worlds" {
-        release
+    let version = if matches!(p.id, "worlds" | "forge") {
+        let prefix = format!("{product}-");
+        let mirrored = release
             .assets
             .iter()
             .filter_map(|a| {
                 stable(
                     a.name
-                        .strip_prefix("Veenara-Worlds-")?
+                        .strip_prefix(&prefix)?
                         .strip_suffix("-Windows-x64.exe")?,
                 )
                 .ok()
             })
-            .max()
-            .ok_or("Worlds installer missing from Studio release")?
+            .max();
+        match mirrored {
+            Some(version) => version,
+            None if p.id == "forge" => return Ok("Veenara Forge: no installer in the latest Studio release".into()),
+            None => return Err("Worlds installer missing from Studio release".into()),
+        }
     } else {
         tag.clone()
     };
@@ -364,7 +372,10 @@ mod tests {
         for p in &PRODUCTS {
             let dir = tempfile::tempdir().unwrap();
             println!("{}", check(p, dir.path()).unwrap());
-            let (_, pkg) = catalog(p, dir.path()).unwrap().pop_last().unwrap();
+            let Some((_, pkg)) = catalog(p, dir.path()).unwrap().pop_last() else {
+                assert_eq!(p.id, "forge");
+                continue;
+            };
             pkg.prepare(p, dir.path(), |_, _| {}).unwrap();
             pkg.prepare(p, dir.path(), |stage, _| assert_ne!(stage, "Downloading"))
                 .unwrap();

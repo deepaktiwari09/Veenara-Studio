@@ -36,6 +36,10 @@ type Package = {
   title: string;
   detail: string;
   license: string;
+  licenseUrl: string;
+  optional: boolean;
+  restricted: boolean;
+  vram: number;
   sources: string[];
   folder: string;
   ram: number;
@@ -163,7 +167,7 @@ export function Models({
   const packages = data?.packages ?? [];
   const chosen = packages.filter((p) => selected.includes(p.id));
   const dependent = (id: string) =>
-    (id === "runtime" && chosen.some((p) => p.vulkan)) ||
+    (id === "runtime" && chosen.some((p) => !p.optional && p.vulkan)) ||
     (id === "whisper" && selected.includes("alignment"));
   const batch = packages.filter(
     (p) => selected.includes(p.id) || dependent(p.id),
@@ -187,7 +191,7 @@ export function Models({
       packages
         .filter(
           (p) =>
-            p.id !== "runtime" &&
+            !p.optional && p.id !== "runtime" &&
             (name === "Complete" ||
               (name === "Recommended" &&
                 capable(p) &&
@@ -214,7 +218,9 @@ export function Models({
       } finally {
         channel.onmessage = () => {};
       }
-      return "Verification complete. Connect a package to Sound to use it in Film and Sound.";
+      return batch.some((p) => p.optional)
+        ? "Verification complete. Forge can locate registered models. Its runtime is installed separately."
+        : "Verification complete. Compatible Sound packages can now be connected.";
     });
   }
   async function choose() {
@@ -471,7 +477,8 @@ export function Models({
         <fieldset disabled={busy} className="packages">
           <legend className="sr-only">Models and runtimes</legend>
           {packages.map((p) => {
-            const Icon = icons[p.id];
+            const Icon = icons[p.id] ?? Boxes;
+            const supportsSound = !p.optional && p.id !== "runtime";
             const checked = dependent(p.id) || selected.includes(p.id);
             const ready =
               p.verified &&
@@ -486,6 +493,7 @@ export function Models({
                   name="packages"
                   value={p.id}
                   id={p.id}
+                  aria-describedby={p.optional ? `${p.id}-terms` : undefined}
                   checked={checked}
                   disabled={dependent(p.id)}
                   onChange={(e) => {
@@ -500,7 +508,7 @@ export function Models({
                 <label htmlFor={p.id}>
                   <Icon aria-hidden="true" />
                   <span>
-                    <b>{p.title}</b>
+                    <b>{p.title}{p.optional && " · Optional"}</b>
                     <small>{p.detail}</small>
                   </span>
                 </label>
@@ -520,7 +528,7 @@ export function Models({
                   </b>
                   <small>{format(p.size)}</small>
                 </div>
-                {p.id !== "runtime" && ready && (
+                {supportsSound && ready && (
                   <>
                     <button
                       type="button"
@@ -541,18 +549,34 @@ export function Models({
                     )}
                   </>
                 )}
+                {p.optional && (
+                  <small className="requirements" id={`${p.id}-terms`}>
+                    {p.license}.{" "}
+                    {p.restricted && (
+                      <>Review the license and acceptable use policy before use.
+                        Separate authorization is required above 1 million monthly
+                        active users across products in the month before release.
+                        Choosing Yes at download or resume confirms eligibility
+                        and acceptance of the terms.{" "}</>
+                    )}
+                    See Details for the license URL.
+                  </small>
+                )}
                 <details>
                   <summary>Details</summary>
                   <small>
                     {p.license} · {format(p.needed)} download
                   </small>
                   <code>{p.folder}</code>
+                  {p.licenseUrl && <code>{p.licenseUrl}</code>}
                   {p.sources.map((url) => (
                     <small key={url}>{url}</small>
                   ))}
                   <small className="requirements">
                     {p.ram > 0 ? `${p.ram} GiB RAM suggested · ` : ""}
-                    {needsGpu(p) ? "Vulkan GPU" : "CPU"}
+                    {p.optional
+                      ? `${p.vram ? `${p.vram} GB VRAM estimated · ` : ""}Forge requires a separate PyTorch environment. Vulkan detection does not confirm ROCm support.`
+                      : needsGpu(p) ? "Vulkan GPU" : "CPU"}
                     {p.vulkan ? " · Requires audio.cpp" : ""}
                   </small>
                 </details>

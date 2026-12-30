@@ -5,6 +5,8 @@ import { Copy, RefreshCw } from "lucide-react";
 type State = {
   worlds: string;
   worldsInstalled: boolean;
+  forge: string;
+  forgeInstalled: boolean;
   film: boolean;
   projects: boolean;
   sound: boolean;
@@ -113,6 +115,28 @@ export function Connections({ busy }: { busy: boolean }) {
               <option value="off">Off</option>
               <option value="read">Inspect and preview</option>
               <option value="edit">Inspect and edit</option>
+            </select>
+          </label>
+          <label htmlFor="forge-access">
+            <span>
+              <span id="forge-access-name">Forge · standalone tools</span>
+              <small id="forge-access-hint">
+                {data.forgeInstalled
+                  ? "Read access shows capabilities, jobs and output paths. Edit access also allows starting and cancelling jobs with Forge closed."
+                  : "Install Forge to connect."}
+              </small>
+            </span>
+            <select
+              id="forge-access"
+              aria-labelledby="forge-access-name"
+              aria-describedby="forge-access-hint"
+              disabled={pending || busy}
+              value={data.forge}
+              onChange={(e) => refresh("forge:" + e.target.value, true)}
+            >
+              <option value="off">Off</option>
+              <option value="read">Read only</option>
+              <option value="edit">Read and edit</option>
             </select>
           </label>
           <details>

@@ -70,7 +70,7 @@ export function EngineQueue({
   const running = active.find((j) => j.state === "running");
   const older = editors.filter(
     (e) =>
-      e.version !== undefined &&
+      required[e.id] !== undefined && e.version !== undefined &&
       (!e.version ||
         e.version.localeCompare(required[e.id], undefined, { numeric: true }) <
           0),

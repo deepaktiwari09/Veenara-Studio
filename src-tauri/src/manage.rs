@@ -130,16 +130,20 @@ pub struct Plan {
 
 #[derive(Serialize, Debug)]
 pub struct Options {
-    latest: String,
+    latest: Option<String>,
     external: bool,
     plans: Vec<Plan>,
 }
 
 fn options(current: &State, releases: &Catalog, dir: &Path) -> Options {
-    let (latest, pkg) = releases
-        .last_key_value()
-        .expect("catalog includes signed baseline");
     let mut plans = vec![];
+    let Some((latest, pkg)) = releases.last_key_value() else {
+        return Options {
+            latest: None,
+            external: *current != State::Missing,
+            plans,
+        };
+    };
     let plan = |action, version: &Version, package: &releases::Package| Plan {
         action,
         version: version.to_string(),
@@ -196,7 +200,7 @@ fn options(current: &State, releases: &Catalog, dir: &Path) -> Options {
         plans.push(plan(Action::Download, latest, pkg));
     }
     Options {
-        latest: latest.to_string(),
+        latest: Some(latest.to_string()),
         external: *current == State::External,
         plans,
     }
@@ -545,6 +549,17 @@ mod tests {
         assert_eq!(rollback().unwrap().version, "0.15.0");
         fs::remove_file(older_path).unwrap();
         assert!(rollback().is_none());
+    }
+
+    #[test]
+    fn forge_needs_a_signed_catalog_before_offering_setup() {
+        let dir = tempfile::tempdir().unwrap();
+        let forge = &PRODUCTS[3];
+        std::fs::write(dir.path().join("film.json"), include_bytes!("../releases/film.json")).unwrap();
+        let catalog = releases::catalog(forge, dir.path()).unwrap();
+        let available = options(&State::Missing, &catalog, dir.path());
+        assert!(available.latest.is_none());
+        assert!(available.plans.is_empty());
     }
 
     #[test]

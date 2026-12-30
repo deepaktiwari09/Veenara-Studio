@@ -26,7 +26,7 @@ struct Product {
     editions: &'static [(&'static str, &'static str)],
 }
 
-const PRODUCTS: [Product; 3] = [
+const PRODUCTS: [Product; 4] = [
     Product {
         id: "film",
         editions: &[
@@ -44,6 +44,10 @@ const PRODUCTS: [Product; 3] = [
     Product {
         id: "worlds",
         editions: &[("Veenara Worlds", "veenara-worlds.exe")],
+    },
+    Product {
+        id: "forge",
+        editions: &[("Veenara Forge", "veenara-forge.exe")],
     },
 ];
 

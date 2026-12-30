@@ -16,9 +16,10 @@ function guide(title: string, keywords: string, ...steps: string[]): Guide {
 export const topics: Record<Section, Guide[]> = {
   Applications: [
     guide(
-      "Open Film, Sound or Worlds",
+      "Open Film, Sound, Worlds or Forge",
       "launch start video audio editing",
       "Choose Worlds for places, people and history. Choose Film for storyboards, animation and video. Choose Sound for voices, effects and mixing.",
+      "If Forge has no signed installer yet, check for updates or import a kit that includes Forge. You can open an existing installation.",
       "Select Open on the editor card. If the editor is already running in the background, Studio brings it back.",
       "You can also start any editor directly. Studio does not need to stay open.",
     ),
@@ -120,7 +121,7 @@ export const topics: Record<Section, Guide[]> = {
     guide(
       "Choose a setup profile",
       "minimal recommended complete custom hardware GPU RAM Vulkan disk",
-      "Minimal selects no models. Recommended chooses supported core packages based on this PC. Complete selects all packages. Custom lets you choose individual tools.",
+      "Minimal selects no models. Recommended chooses supported core packages based on this PC. Complete selects all standard packages. Choose optional Forge models individually under Custom.",
       "Check the download total, available memory and free space. Required runtimes are selected automatically.",
       "Open System details for hardware and storage. Open a package’s Details for license, requirements and sources.",
     ),
@@ -130,6 +131,13 @@ export const topics: Record<Section, Guide[]> = {
       "Use Drama 3 for speech, MOSS for sound effects, and Whisper for transcription. Alignment matches speech to text and also needs Whisper.",
       "Use HY-MT for translation, Audio cleanup for noisy recordings and Seed-VC for voice conversion.",
       "Some packages need the audio.cpp runtime. Check each package’s CPU or Vulkan requirements.",
+    ),
+    guide(
+      "Set up optional Forge models",
+      "Hunyuan3D Shape Paint PBR DINOv2 Giant ROCm VRAM Tencent license",
+      "Choose Shape for meshes or Paint PBR for textures. Select DINOv2 Giant separately for Paint. Keep their folders together under one parent.",
+      "Allow about 10 GB VRAM for Shape, 21 GB for Paint or 29 GB combined. On AMD, check PyTorch ROCm support in Forge’s separate runtime.",
+      "Review Tencent’s terms in Details before use. The EU, UK and South Korea are excluded, including use and display of outputs. Studio asks before each optional download or resume. Verify offline checks existing files without downloading.",
     ),
     guide(
       "Reuse or verify existing models",
@@ -186,6 +194,7 @@ export const topics: Record<Section, Guide[]> = {
       "Connect a local assistant with MCP",
       "agent integration configuration json stdio permissions revoke",
       "MCP lets a local assistant call tools in Studio and the editors. Under Local assistant (MCP), enable only the tools you want to share.",
+      "Worlds and Forge have independent access levels. Choose Off, read access or edit access for each editor.",
       "Expand Connect your assistant. Copy the configuration into your client’s MCP settings and reconnect to refresh the tool list.",
       "Studio’s window can stay closed. Turn a switch off to revoke that access. Use Check status to refresh editor availability.",
     ),

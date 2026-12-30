@@ -1,6 +1,14 @@
 # Veenara Studio by OpenSchooler
 
-An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound) and [Veenara Worlds](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
+An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest) and Veenara Forge.
+
+## Forge integration
+
+Applications detects `Veenara Forge\veenara-forge.exe` locally. Forge has no bundled release. Setup becomes available after Studio verifies a signed `Veenara-Forge-<version>-Windows-x64.exe.json` from an offline kit or the latest stable Studio release. Mirror the matching EXE and manifest together. Older kits can omit both.
+
+**Settings → Local assistant (MCP)** stores Forge access separately in `%LOCALAPPDATA%\OpenSchooler\Veenara\forge-mcp-v1.json` as `"off"` (default), `"read"` or `"edit"`. Studio delegates `forge.*` requests to the registered `veenara-forge.exe --mcp`. Read permits capabilities and job inspection; edit also permits starting and cancelling jobs.
+
+Select [optional Forge models](FORGE-MODELS.md) individually in **AI models**. They are excluded from presets and Sound connections.
 
 ## 1.4.0 · Worlds in Applications
 
@@ -106,7 +114,7 @@ Open Studio to check installations. Expand **Installation details** to see the e
 
 Studio checks Windows uninstall records and standard per-user and Program Files folders. It prefers current editions, falls back to Video Agent Studio and Audio Agent Studio, and excludes preview editions. Versions come from matching Windows registrations. Unregistered installations in default locations can appear without a version.
 
-**Refresh** is local. **Check for updates** contacts the two official GitHub repositories, one at a time, for their latest stable Windows x64 releases. The bundled catalog starts with Film 0.96.0 and Sound 0.16.0. Studio never downloads a new installer just because it found an update.
+**Refresh** is local. **Check for updates** checks the latest stable Windows x64 releases on GitHub, using Studio mirrors for Worlds and Forge. Studio never downloads a new installer just because it found an update.
 
 ### Installers and offline use
 
