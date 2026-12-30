@@ -574,6 +574,23 @@ mod tests {
         Ok(())
     }
     #[test]
+    #[ignore = "requires VEENARA_FORGE_TEST_EXE and an isolated read-enabled profile"]
+    fn forge_editor_bridge() -> Result<()> {
+        let path = PathBuf::from(std::env::var_os("VEENARA_FORGE_TEST_EXE").expect("Forge path"));
+        let product = &PRODUCTS[3];
+        assert_eq!(product.id, "forge");
+        let result = sound::editor_rpc(&path,
+            json!({"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}), product)?;
+        let tools = result["tools"].as_array().unwrap();
+        assert_eq!(tools.len(), 3);
+        assert!(tools.iter().all(|tool| tool["name"].as_str().unwrap().starts_with("forge.")));
+        let caps = sound::editor_rpc(&path,
+            json!({"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"forge.get_capabilities","arguments":{}}}), product)?;
+        let data: Value = serde_json::from_str(caps["content"][0]["text"].as_str().unwrap())?;
+        assert!(data["runtime"].is_string());
+        Ok(())
+    }
+    #[test]
     fn no_control_methods_or_notification_side_effects() {
         assert!(dispatch(
             json!({"jsonrpc":"2.0","method":"tools/call","params":{"name":"audio.snapshot"}})
