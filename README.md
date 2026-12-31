@@ -2,9 +2,9 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge and Canvas](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-## 1.7.2 · Canvas image viewer and Trash
+## 1.7.3 · Canvas FineView v2, sampling controls and large seeds
 
-Install Studio 1.7.2, then choose **Applications → Canvas → Install** or **Update** for Canvas 1.3.0. Scroll to zoom, drag to pan and press **I** for viewer shortcuts. Left-click a History item to reveal **Delete**. Restore it from **History → Trash**. Follow the [setup guide](OFFLINE.md#canvas-130) for prerequisites, manual LoRAs and offline use.
+Install Studio 1.7.3, then choose **Applications → Canvas → Install** or **Update** for Canvas 1.4.0. Select the local FineView v2 checkpoint under MiniMax H3, add optional negative prompts, tune per-model `Steps` and `CFG scale` with defaults, and use exact integer seeds up to `9,007,199,254,740,991`. Scroll to zoom, drag to pan and press **I** for viewer shortcuts. Left-click a History item to reveal **Delete** and restore it from **History → Trash**. Follow the [setup guide](OFFLINE.md#canvas-140) for prerequisites, manual LoRAs and offline use.
 
 **Settings → Local assistant** and Canvas → Connections share `Canvas\mcp-access.json` under the Veenara data folder. `canvas.*` is off by default. Read exposes job prompts, asset locations and installed adapters. Edit also permits online searches, downloads, adapter changes, generation, reference editing and cancellation. Keep the Canvas installer and its signed `.exe.json` together in subsequent Studio releases, alongside Worlds and Forge.
 

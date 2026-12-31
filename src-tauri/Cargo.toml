@@ -1,6 +1,6 @@
 [package]
 name = "veenara-studio"
-version = "1.7.2"
+version = "1.7.3"
 edition = "2021"
 description = "Local application launcher for the Veenara creative suite"
 authors = ["OpenSchooler"]
