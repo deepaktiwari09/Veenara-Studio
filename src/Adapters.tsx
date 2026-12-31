@@ -15,7 +15,12 @@ const targets = {
 type Model = keyof typeof targets;
 type Result = { id: string; title: string; base: string; url: string };
 type FileInfo = { id: string; name: string; size: number; sha256?: string };
-type Installed = { id: string; title: string; size: number; model: Model };
+type Installed = { id: string; title: string; size: number; model: Model; provider?: string };
+type Library = {
+  items: Installed[];
+  folders?: Record<Model, string>;
+  skipped?: Partial<Record<Model, number>>;
+};
 type Selection = {
   model: Model;
   adapters: { id: string; strength: number }[];
@@ -48,6 +53,45 @@ function size(bytes: number) {
 
 function active(status?: Status) {
   return !status || status.state === "queued" || status.state === "running";
+}
+
+function ManualFolder({ path, model }: { path?: string; model: Model }) {
+  const [feedback, setFeedback] = useState("");
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = window.setTimeout(() => setFeedback(""), 4000);
+    return () => window.clearTimeout(timer);
+  }, [feedback]);
+
+  async function copyPath() {
+    if (!path) return;
+    setFeedback("");
+    try {
+      await navigator.clipboard.writeText(path);
+      setFeedback("Path copied.");
+    } catch {
+      setFeedback("Copy failed. Select the path and copy it manually.");
+    }
+  }
+
+  return (
+    <>
+      <h3>Manual downloads for {targets[model]}</h3>
+      {!path ? <p>Update to Canvas 1.2.1 or later to detect manually downloaded LoRAs.</p> : (
+        <>
+          <div className="adapter-line">
+            <code className="adapter-source adapter-grow" tabIndex={0}>{path}</code>
+            <button type="button" onClick={copyPath}>Copy folder path</button>
+          </div>
+          <div role="status">{feedback}</div>
+          <p>Save the matching .safetensors file directly in this folder. Return to Studio to
+            refresh the library, then choose Attach and Apply changes.</p>
+        </>
+      )}
+      <p>HTTP 403 or no files listed? Open the provider’s site in your browser using the
+        source URL or search by name. Sign in if required and download the LoRA there.</p>
+    </>
+  );
 }
 
 function DownloadRow({
@@ -279,7 +323,7 @@ export function Adapters() {
   const uid = useId();
   const [open, setOpen] = useState<boolean>();
   const [model, setModel] = useState<Model>("h3");
-  const [installed, setInstalled] = useState<Installed[]>([]);
+  const [library, setLibrary] = useState<Library>();
   const [selection, setSelection] = useState<Selection>();
   const [draft, setDraft] = useState<Selection["adapters"]>();
   const [saving, setSaving] = useState(false);
@@ -295,12 +339,19 @@ export function Adapters() {
     if (!enabled) return;
     let stale = false;
     setInventoryError("");
-    canvas<{ items: Installed[] }>("list_adapters", {}).then(
-      ({ items }) => { if (!stale) setInstalled(items); },
+    canvas<Library>("list_adapters", {}).then(
+      (value) => { if (!stale) setLibrary(value); },
       (e) => { if (!stale) setInventoryError(String(e)); },
     );
     return () => { stale = true; };
   }, [enabled, refresh, inventoryVersion]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const reloadLibrary = () => setInventoryVersion((v) => v + 1);
+    window.addEventListener("focus", reloadLibrary);
+    return () => window.removeEventListener("focus", reloadLibrary);
+  }, [enabled]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -350,7 +401,9 @@ export function Adapters() {
   }
 
   const attached = draft ?? selection?.adapters ?? [];
-  const local = installed.filter((item) => item.model === model);
+  const local = library?.items.filter((item) => item.model === model) ?? [];
+  const folder = library?.folders?.[model];
+  const skipped = library?.skipped?.[model] ?? 0;
   const available = local.filter((item) => !attached.some((a) => a.id === item.id));
   const pending = jobs.filter((j) => !j.error && active(j.status)).length;
 
@@ -384,14 +437,18 @@ export function Adapters() {
         {selection && (
           <>
             <h3>Installed for {targets[model]} · {attached.length}/4 attached</h3>
-            {!local.length && !attached.length && !inventoryError && <p>No LoRAs installed for this model.</p>}
+            {library && !local.length && !attached.length && !inventoryError && <p>No LoRAs installed for this model.</p>}
+            <div role="status">{skipped > 0 && `Canvas skipped ${skipped} ${skipped === 1 ? "file" : "files"} in this model’s folder.`}</div>
             <ul>
               {attached.map(({ id, strength }, index) => {
-                const title = local.find((item) => item.id === id)?.title || id;
+                const item = local.find((item) => item.id === id);
+                const title = item?.title || id;
                 const input = `${uid}-strength-${index}`;
                 return (
                   <li key={id} className="adapter-line">
-                    <strong className="adapter-grow" id={`${input}-title`}>{title}</strong>
+                    <strong className="adapter-grow" id={`${input}-title`}>
+                      {title}{item?.provider === "manual" && <span className="adapter-badge">Manual</span>}
+                    </strong>
                     <div>
                       <label id={`${input}-label`} htmlFor={input}>Strength · {strength.toFixed(2)}</label>
                       <input type="range" id={input} min="0.05" max="1.5" step="0.01" value={strength}
@@ -404,9 +461,12 @@ export function Adapters() {
                   </li>
                 );
               })}
-              {available.map(({ id, title, size: bytes }) => (
+              {available.map(({ id, title, size: bytes, provider }) => (
                 <li key={id} className="adapter-line">
-                  <div className="adapter-grow">{title}<small>{size(bytes)}</small></div>
+                  <div className="adapter-grow">
+                    {title}{provider === "manual" && <span className="adapter-badge">Manual</span>}
+                    <small>{size(bytes)}</small>
+                  </div>
                   <button type="button" disabled={saving || attached.length >= 4} aria-label={`Attach ${title}`}
                     onClick={() => setDraft([...attached, { id, strength: 1 }])}>Attach</button>
                 </li>
@@ -439,6 +499,7 @@ export function Adapters() {
             </ul>
           </>
         )}
+        {library && <ManualFolder key={folder ?? model} path={folder} model={model} />}
         {selection && <Browser key={model} model={model} jobs={jobs} download={download} />}
       </div>
     </section>

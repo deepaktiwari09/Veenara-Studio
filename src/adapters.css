@@ -99,6 +99,23 @@
   user-select: text;
   cursor: text;
 }
+.adapters code.adapter-source {
+  user-select: all;
+  white-space: pre-wrap;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  background: #fafafe;
+}
+.adapters .adapter-badge {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 1rem;
+  background: #efeffa;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
 .adapters progress {
   width: 100%;
   accent-color: var(--accent);

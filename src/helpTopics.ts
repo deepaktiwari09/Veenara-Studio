@@ -125,6 +125,7 @@ export const topics: Record<Section, Guide[]> = {
       "Canvas: select MiniMax H3 for image generation and edits, or Ming for transparent images. Choose Verify offline for local files or Set up for missing files. Both editors use C:\\AI-Models\\Images by default. For a different root, set VEENARA_FORGE_AI_ROOT and restart Studio and the editors.",
       "Install Canvas 1.2+ and Python 3.12 x64. Set up prepares the Python environment and shared Vulkan engine. Qwen-Image 2.1, MOSS-Image, Krea 2, Anima and FLUX.2 Klein 4B are optional text-to-image profiles. Review each license before downloading.",
       "Open LoRA adapters, select a target model and search Hugging Face or Civitai Red. Review the source and license before downloading. Attach up to four files per model and adjust strength in Studio or Canvas. MCP Edit allows provider queries, downloads and changes to the saved stack.",
+      "If a provider returns HTTP 403 or lists no files, open its site in your browser and sign in if needed. With Canvas 1.2.1 or later, copy the target folder path from Manual downloads and save a compatible .safetensors LoRA directly there. Return to Studio to refresh the library without losing edits. Look for the Manual badge, then choose Attach and Apply changes.",
       "Check the download total, available memory and free space. Required runtimes are selected automatically.",
       "Open System details for hardware and storage. Open a package’s Details for license, requirements and sources.",
     ),
