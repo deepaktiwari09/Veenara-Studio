@@ -47,9 +47,11 @@ try {
     await until(()=>evaluate(`!!Array.from(document.querySelectorAll("button")).find(b=>b.innerText.includes("Canvas model setup"))`));
     await evaluate(`Array.from(document.querySelectorAll("button")).find(b=>b.innerText.includes("Canvas model setup")).click()`);
   } else await evaluate(`document.querySelector('[aria-label="AI models"]').click()`);
-  await until(()=>evaluate(`!!document.querySelector('.package,[role="alert"]')`));
+  await until(()=>evaluate(`!!document.querySelector('.models .package input')`));
   const ids=await evaluate(`Array.from(document.querySelectorAll('.package input'),p=>p.id)`);
   console.log(ids,await evaluate(`document.querySelector('[role="alert"]')?.innerText`));
+  const profiles=JSON.parse(readFileSync(new URL("../src-tauri/image-profiles.json",import.meta.url),"utf8"));
+  for(const {id} of profiles) assert.ok(ids.includes(id),`Missing ${id}`);
   for(const model of ["minimax-h3-image-q6_k","ming-image-0.2-design-q4_k_m"]) {
     assert.ok(ids.includes(model),`Missing ${model}`);
     const row=await evaluate(`document.getElementById('${model}').closest('.package').innerText`);
