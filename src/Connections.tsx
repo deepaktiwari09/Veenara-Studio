@@ -7,6 +7,8 @@ type State = {
   worldsInstalled: boolean;
   forge: string;
   forgeInstalled: boolean;
+  canvas: string;
+  canvasInstalled: boolean;
   film: boolean;
   projects: boolean;
   sound: boolean;
@@ -133,6 +135,28 @@ export function Connections({ busy }: { busy: boolean }) {
               disabled={pending || busy}
               value={data.forge}
               onChange={(e) => refresh("forge:" + e.target.value, true)}
+            >
+              <option value="off">Off</option>
+              <option value="read">Read only</option>
+              <option value="edit">Read and edit</option>
+            </select>
+          </label>
+          <label htmlFor="canvas-access">
+            <span>
+              <span id="canvas-access-name">Canvas · image tools</span>
+              <small id="canvas-access-hint">
+                {data.canvasInstalled
+                  ? "Read includes prompts and image paths across projects. Edit also allows generation, reference edits and cancellation. Shared with Canvas → Connections."
+                  : "Install Canvas and complete its runtime setup to connect."}
+              </small>
+            </span>
+            <select
+              id="canvas-access"
+              aria-labelledby="canvas-access-name"
+              aria-describedby="canvas-access-hint"
+              disabled={pending || busy || (!data.canvasInstalled && data.canvas === "off")}
+              value={data.canvas}
+              onChange={(e) => refresh("canvas:" + e.target.value, true)}
             >
               <option value="off">Off</option>
               <option value="read">Read only</option>

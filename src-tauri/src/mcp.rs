@@ -39,15 +39,25 @@ fn standalone_exe(product: &crate::Product) -> Option<PathBuf> {
         })
 }
 fn standalone_access(root: &Path, id: &str, change: Option<&str>) -> Result<String> {
-    ensure!(matches!(id, "worlds" | "forge"), "Unknown editor");
-    let path = root.join(format!("{id}-mcp-v1.json"));
+    let path = match id {
+        "worlds" | "forge" => root.join(format!("{id}-mcp-v1.json")),
+        "canvas" => {
+            let home = std::env::var_os("VEENARA_CANVAS_HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| root.join("Canvas"));
+            ensure!(home.is_absolute() && (!home.try_exists()? || local::plain(&home)), "Invalid Canvas home");
+            home.join("mcp-access.json")
+        }
+        _ => bail!("Unknown editor"),
+    };
     if let Some(mode) = change {
         ensure!(
             matches!(mode, "off" | "read" | "edit"),
             "Unknown {id} access"
         );
-        fs::create_dir_all(&root)?;
-        let mut tmp = tempfile::NamedTempFile::new_in(root)?;
+        let parent = path.parent().context("Missing editor home")?;
+        fs::create_dir_all(parent)?;
+        let mut tmp = tempfile::NamedTempFile::new_in(parent)?;
         serde_json::to_writer(&mut tmp, mode)?;
         tmp.as_file().sync_all()?;
         tmp.persist(&path)?;
@@ -262,6 +272,8 @@ fn connection_state(
             "worldsInstalled": standalone_exe(&PRODUCTS[2]).is_some(),
             "forge": standalone_access(&root, "forge", None).unwrap_or_else(|_| "off".into()),
             "forgeInstalled": standalone_exe(&PRODUCTS[3]).is_some(),
+            "canvas": standalone_access(&root, "canvas", None).unwrap_or_else(|_| "off".into()),
+            "canvasInstalled": standalone_exe(&PRODUCTS[4]).is_some(),
             "film":p.film,"projects":p.projects,"background":p.background,
             "sound":access.as_ref().copied().unwrap_or(false),"warning":access.err().map(|e|e.to_string()),
             "filmStatus":status(film),"soundStatus":status(sound),"config":serde_json::to_string_pretty(&config)?
@@ -342,7 +354,7 @@ fn tools(method: &str, params: &Value) -> Result<Value> {
     let list = method == "tools/list";
     let name = params["name"].as_str().unwrap_or_default();
     let mut catalog = vec![];
-    for product in [&PRODUCTS[2], &PRODUCTS[3]] {
+    for product in &PRODUCTS[2..] {
         let prefix = format!("{}.", product.id);
         if !(list || name.starts_with(&prefix))
             || !standalone_access(&local::home()?, product.id, None).is_ok_and(|s| s != "off")

@@ -28,7 +28,7 @@ const run = (expected) => {
 try {
   fs.mkdirSync(source);
   const files = fs.readdirSync(kit);
-  const optional = ["Worlds", "Forge"].filter((app) =>
+  const optional = ["Worlds", "Forge", "Canvas"].filter((app) =>
     files.some((f) => f.startsWith(`Veenara-${app}-`)),
   );
   const packages = ["Film", "Sound", ...optional].map((app) => {
@@ -47,6 +47,16 @@ try {
       fs.copyFileSync(path.join(kit, f), path.join(source, f));
     return manifest;
   });
+  const canvas = packages.find((p) => p.file.startsWith("Veenara-Canvas-"));
+  if (canvas) {
+    const file = path.join(source, canvas.file);
+    fs.unlinkSync(file);
+    run(1);
+    fs.copyFileSync(path.join(kit, canvas.file), file);
+    fs.unlinkSync(`${file}.json`);
+    run(1);
+    fs.copyFileSync(path.join(kit, `${canvas.file}.json`), `${file}.json`);
+  }
   const sound = packages[1].file;
   const binary = path.join(source, sound);
   const sidecar = `${binary}.json`;

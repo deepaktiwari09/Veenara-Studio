@@ -47,6 +47,10 @@ const products = {
     name: "Veenara Forge",
     icon: "/forge.svg",
   },
+  canvas: {
+    name: "Veenara Canvas",
+    icon: "/canvas.png",
+  },
 };
 type ProductId = keyof typeof products;
 const operations = {
@@ -175,7 +179,9 @@ function Artwork({ id }: { id: ProductId }) {
   return (
     <div className="art" aria-hidden="true">
       <svg viewBox="0 0 460 145" preserveAspectRatio="xMidYMid slice">
-        {id === "forge" ? (
+        {id === "canvas" ? (
+          <image href="/canvas-landscape.webp" width="460" height="145" preserveAspectRatio="xMidYMid slice" />
+        ) : id === "forge" ? (
           <>
             <defs>
               <linearGradient id="forge-glow" x2="1" y2="1">
@@ -657,9 +663,10 @@ function Studio() {
                   {app && preferred && (
                     <div className="updates">{button(preferred)}</div>
                   )}
+                  {id === "canvas" && <p>Local image generation, editing and storyboards. See Help for Python and model setup.</p>}
                   {management.Err && <p>{management.Err}</p>}
                   {management.Ok?.latest === null && (
-                    <p>No signed installer found. Check for updates or import an offline kit that includes Forge.</p>
+                    <p>No signed installer found. Check for updates or import a kit that includes {name}.</p>
                   )}
                   {(app || plans.length > 0) && <details>
                     <summary>Manage</summary>
@@ -742,7 +749,7 @@ function Studio() {
           </button>
         </div>
         <p>
-          OpenSchooler’s launcher for Film, Sound, Worlds and Forge. Refresh checks this PC.
+          OpenSchooler’s launcher for Film, Sound, Worlds, Forge and Canvas. Refresh checks this PC.
           Check for updates contacts GitHub. Studio keeps verified installers
           locally for offline use.
         </p>

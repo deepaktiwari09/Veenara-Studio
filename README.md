@@ -1,6 +1,12 @@
 # Veenara Studio by OpenSchooler
 
-An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest) and Veenara Forge.
+An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge and Canvas](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
+
+## 1.6.0 · Canvas integration
+
+Install Studio 1.6.0, then choose **Applications → Canvas → Install**. Canvas 1.0.0 supports local image generation, reference editing, selections, lettering, storyboards and upscaling. Follow the [setup guide](OFFLINE.md#canvas-100) for Python, Vulkan and model downloads. The signed editor catalog supports offline import, repair and future updates. Previous kits can omit Canvas.
+
+**Settings → Local assistant** and Canvas → Connections share `Canvas\mcp-access.json` under the Veenara data folder. `canvas.*` is off by default. Read exposes job prompts and asset locations across projects. Edit also permits generation, reference editing and cancellation. Keep the Canvas installer and its signed `.exe.json` together in subsequent Studio releases, alongside Worlds and Forge.
 
 ## 1.5.0 · Forge integration
 

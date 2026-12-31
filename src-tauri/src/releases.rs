@@ -28,7 +28,7 @@ fn repo(p: &Product) -> String {
 }
 
 fn source(p: &Product) -> String {
-    if matches!(p.id, "worlds" | "forge") {
+    if matches!(p.id, "worlds" | "forge" | "canvas") {
         "Veenara-Studio".into()
     } else {
         repo(p)
@@ -91,7 +91,8 @@ impl Package {
         let route = match p.id {
             "worlds" if version == Version::new(1, 0, 0) => "download/v1.4.0".into(),
             "forge" if version == Version::new(0, 1, 0) => "download/v1.5.0".into(),
-            "worlds" | "forge" => "latest/download".into(),
+            "canvas" if version == Version::new(1, 0, 0) => "download/v1.6.0".into(),
+            "worlds" | "forge" | "canvas" => "latest/download".into(),
             _ => format!("download/v{version}"),
         };
         let url = format!(
@@ -229,6 +230,7 @@ pub fn catalog(p: &Product, dir: &Path) -> Result<Catalog> {
         "sound" => Some(include_str!("../releases/sound.json")),
         "worlds" => Some(include_str!("../releases/worlds.json")),
         "forge" => Some(include_str!("../releases/forge.json")),
+        "canvas" => Some(include_str!("../releases/canvas.json")),
         _ => return Err("Unknown application".into()),
     };
     let mut releases = Catalog::new();
@@ -271,7 +273,7 @@ pub fn check(p: &Product, dir: &Path) -> Result<String> {
     let tag = stable(release.tag_name.strip_prefix('v').ok_or("Invalid tag")?)?;
     // Studio mirrors private editor binaries. The editor
     // version comes from the asset and is authenticated by its own manifest.
-    let version = if matches!(p.id, "worlds" | "forge") {
+    let version = if matches!(p.id, "worlds" | "forge" | "canvas") {
         let prefix = format!("{product}-");
         let mirrored = release
             .assets
@@ -288,7 +290,7 @@ pub fn check(p: &Product, dir: &Path) -> Result<String> {
         match mirrored {
             Some(version) => version,
             None if p.id == "forge" => return Ok("Veenara Forge: no installer in the latest Studio release".into()),
-            None => return Err("Worlds installer missing from Studio release".into()),
+            None => return Err(format!("{} installer missing from Studio release", p.editions[0].0)),
         }
     } else {
         tag.clone()

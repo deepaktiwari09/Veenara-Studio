@@ -16,10 +16,10 @@ function guide(title: string, keywords: string, ...steps: string[]): Guide {
 export const topics: Record<Section, Guide[]> = {
   Applications: [
     guide(
-      "Open Film, Sound, Worlds or Forge",
+      "Open Film, Sound, Worlds, Forge or Canvas",
       "launch start video audio editing",
       "Choose Worlds for places, people and history. Choose Film for storyboards, animation and video. Choose Sound for voices, effects and mixing.",
-      "If Forge has no signed installer yet, check for updates or import a kit that includes Forge. You can open an existing installation.",
+      "For Canvas, install Python 3.12 and follow docs/setup.md in the Veenara Canvas installation folder. Use setup-canvas.ps1 to prepare the runtime and choose Ming or MiniMax. Model files are separate downloads.",
       "Select Open on the editor card. If the editor is already running in the background, Studio brings it back.",
       "You can also start any editor directly. Studio does not need to stay open.",
     ),
@@ -194,7 +194,7 @@ export const topics: Record<Section, Guide[]> = {
       "Connect a local assistant with MCP",
       "agent integration configuration json stdio permissions revoke",
       "MCP lets a local assistant call tools in Studio and the editors. Under Local assistant (MCP), enable only the tools you want to share.",
-      "Worlds and Forge have independent access levels. Choose Off, read access or edit access for each editor.",
+      "Worlds, Forge and Canvas have independent access levels. Canvas shares this choice with Connections in its own window. Read includes prompts across all Canvas projects.",
       "Expand Connect your assistant. Copy the configuration into your client’s MCP settings and reconnect to refresh the tool list.",
       "Studio’s window can stay closed. Turn a switch off to revoke that access. Use Check status to refresh editor availability.",
     ),

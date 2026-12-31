@@ -26,7 +26,7 @@ struct Product {
     editions: &'static [(&'static str, &'static str)],
 }
 
-const PRODUCTS: [Product; 4] = [
+const PRODUCTS: [Product; 5] = [
     Product {
         id: "film",
         editions: &[
@@ -48,6 +48,10 @@ const PRODUCTS: [Product; 4] = [
     Product {
         id: "forge",
         editions: &[("Veenara Forge", "veenara-forge.exe")],
+    },
+    Product {
+        id: "canvas",
+        editions: &[("Veenara Canvas", "veenara-canvas.exe")],
     },
 ];
 
@@ -244,6 +248,20 @@ mod tests {
         assert_eq!(scan().unwrap().name, "Video Agent Studio");
         add("Veenara Film", "veenara-film.exe");
         assert_eq!(scan().unwrap().name, "Veenara Film");
+    }
+
+    #[test]
+    fn canvas_requires_the_local_executable() {
+        let root = tempfile::tempdir().unwrap();
+        let roots = [root.path().to_owned()];
+        let folder = root.path().join("Veenara Canvas");
+        fs::create_dir(&folder).unwrap();
+        let canvas = PRODUCTS.iter().find(|p| p.id == "canvas").unwrap();
+        let scan = || canvas.detect(&roots, |_| vec![]);
+        assert!(scan().is_none());
+        let exe = folder.join("veenara-canvas.exe");
+        fs::write(&exe, []).unwrap();
+        assert_eq!(scan().unwrap().path, exe);
     }
 
     #[test]

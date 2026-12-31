@@ -16,6 +16,7 @@ pub(crate) fn minimum(p: &Product) -> Option<Version> {
         "sound" => Some(Version::new(0, 16, 1)),
         "worlds" => Some(Version::new(1, 0, 0)),
         "forge" => Some(Version::new(0, 1, 0)),
+        "canvas" => Some(Version::new(1, 0, 0)),
         _ => unreachable!(),
     }
 }
@@ -75,9 +76,9 @@ fn import(source: &Path, cache: &Path, report: &Report) -> Result<Vec<String>> {
     let mut pending = vec![];
     let mut messages = vec![];
     for product in &PRODUCTS {
-        // Older kits omit one or both mirrored editors. Partial pairs still fail.
+        // Older kits omit mirrored editors. Partial pairs still fail.
         let prefix = format!("{}-", product.editions[0].0.replace(' ', "-"));
-        if matches!(product.id, "worlds" | "forge")
+        if matches!(product.id, "worlds" | "forge" | "canvas")
             && !fs::read_dir(source)?.any(|e| {
                 e.is_ok_and(|f| {
                     f.file_name()
