@@ -95,6 +95,7 @@ impl Package {
             "canvas" if version == Version::new(1, 1, 0) => "download/v1.6.1".into(),
             "canvas" if version == Version::new(1, 2, 0) => "download/v1.7.0".into(),
             "canvas" if version == Version::new(1, 2, 1) => "download/v1.7.1".into(),
+            "canvas" if version == Version::new(1, 3, 0) => "download/v1.7.2".into(),
             "worlds" | "forge" | "canvas" => "latest/download".into(),
             _ => format!("download/v{version}"),
         };

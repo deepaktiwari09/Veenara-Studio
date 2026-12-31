@@ -1,17 +1,17 @@
-# Veenara 1.7.1 · Windows x64
+# Veenara 1.7.2 · Windows x64
 
 The instruments of imagination. Create freely. Work locally. Own your creations.
 
 ## Start here · Windows x64
 
 1. Extract the entire kit to a local drive. Keep the five `.exe.json` manifests beside the editor installers. The Microsoft Edge WebView2 Runtime must already be available for a disconnected installation.
-2. Run `Veenara-Studio-1.7.1-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
-3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1, Worlds 1.0.0, Forge 0.1.0 and Canvas 1.2.1, one at a time. Skip current installations.
+2. Run `Veenara-Studio-1.7.2-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
+3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1, Worlds 1.0.0, Forge 0.1.0 and Canvas 1.3.0, one at a time. Skip current installations.
 4. Choose **Offline setup → Check offline setup**. A verified installer alone does not mean the editor has been installed.
 
 Online, use **Applications → Veenara Worlds → Install** directly. Studio retrieves the public installer without a GitHub login. Open Worlds, create the example world and save it. In Film, pin a visit to a location. Studio indexes the saved visits in Library. Review proposed historical changes in Worlds. Worlds MCP is off by default; choose read or edit access in Settings.
 
-## Canvas 1.2.1
+## Canvas 1.3.0
 
 For manual LoRAs, choose **AI models → LoRA adapters** and copy the target folder path. Place the matching `.safetensors` file directly in that folder, for example `C:\AI-Models\LoRA\Anima\`, then refresh and attach. Discovery works offline.
 

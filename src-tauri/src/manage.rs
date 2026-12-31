@@ -556,7 +556,7 @@ mod tests {
     fn mirrored_editors_offer_signed_seeds_without_a_cached_release() {
         let dir = tempfile::tempdir().unwrap();
         std::fs::write(dir.path().join("film.json"), include_bytes!("../releases/film.json")).unwrap();
-        for (product, version) in [(&PRODUCTS[3], "0.1.0"), (&PRODUCTS[4], "1.2.1")] {
+        for (product, version) in [(&PRODUCTS[3], "0.1.0"), (&PRODUCTS[4], "1.3.0")] {
             let catalog = releases::catalog(product, dir.path()).unwrap();
             let available = options(&State::Missing, &catalog, dir.path());
             assert_eq!(available.latest.as_deref(), Some(version));

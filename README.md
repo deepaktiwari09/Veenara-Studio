@@ -2,9 +2,9 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge and Canvas](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-## 1.7.1 · Manual LoRAs and long prompt fix
+## 1.7.2 · Canvas image viewer and Trash
 
-Install Studio 1.7.1, then choose **Applications → Canvas → Install** or **Update** for Canvas 1.2.1. In **AI models**, set up an image model and search Hugging Face or Civitai Red for LoRAs. You can also save `.safetensors` files directly in the displayed model folder. Studio and Canvas share up to four active adapters per model. Canvas keeps long prompts inside the preview toolbar. Follow the [setup guide](OFFLINE.md#canvas-121) for prerequisites and offline use.
+Install Studio 1.7.2, then choose **Applications → Canvas → Install** or **Update** for Canvas 1.3.0. Scroll to zoom, drag to pan and press **I** for viewer shortcuts. Left-click a History item to reveal **Delete**. Restore it from **History → Trash**. Follow the [setup guide](OFFLINE.md#canvas-130) for prerequisites, manual LoRAs and offline use.
 
 **Settings → Local assistant** and Canvas → Connections share `Canvas\mcp-access.json` under the Veenara data folder. `canvas.*` is off by default. Read exposes job prompts, asset locations and installed adapters. Edit also permits online searches, downloads, adapter changes, generation, reference editing and cancellation. Keep the Canvas installer and its signed `.exe.json` together in subsequent Studio releases, alongside Worlds and Forge.
 
