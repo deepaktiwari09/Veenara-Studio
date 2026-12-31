@@ -23,6 +23,11 @@ pub(crate) fn rpc(exe: &Path, request: Value) -> Result<Value> {
 pub(crate) fn editor_rpc(exe: &Path, request: Value, product: &crate::Product) -> Result<Value> {
     let editor = product.editions[0].0;
     let expected = format!("veenara-{}", product.id);
+    // Canvas SAM has its own 300-second deadline including cold model loading.
+    let timeout = match (product.id, request["params"]["name"].as_str()) {
+        ("canvas", Some("canvas.mask_sam" | "canvas.click_to_edit" | "canvas.board_export" | "canvas.board_generate")) => 320,
+        _ => 40,
+    };
     ensure!(
         serde_json::to_vec(&request)?.len() < if product.id == "sound" { 262144 } else { 16 * 1024 * 1024 },
         "{editor} request too large"
@@ -51,7 +56,7 @@ pub(crate) fn editor_rpc(exe: &Path, request: Value, product: &crate::Product) -
     });
     let start = Instant::now();
     while child.try_wait()?.is_none() {
-        if start.elapsed() > Duration::from_secs(40) {
+        if start.elapsed() > Duration::from_secs(timeout) {
             let _ = child.kill();
             let _ = child.wait();
             bail!("{editor} timed out. Inspect the library and queue before retrying.");

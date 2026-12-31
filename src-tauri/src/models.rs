@@ -41,6 +41,8 @@ struct Package {
     #[serde(default)]
     optional: bool,
     #[serde(default)]
+    image: bool,
+    #[serde(default)]
     vram: u64,
     ram: u64,
     vulkan: bool,
@@ -132,7 +134,9 @@ impl Package {
     }
 
     fn confirm_download(&self, bytes: u64) -> Result<()> {
-        let terms = if self.restricted {
+        let terms = if self.image && self.restricted {
+            "Review the MiniMax license, including territory and output restrictions and section IV for hosted and commercial use. Choose Yes to confirm eligibility and accept the terms."
+        } else if self.restricted {
             "Provider: Deepak Kumar Tiwari, DT Workspace. Tencent is not affiliated with, associated with, sponsoring or endorsing Forge or Studio.\n\n\
              The EU, UK and South Korea are excluded for both models and outputs. \
              The acceptable use policy and redistribution conditions apply. Do not improve \
@@ -144,7 +148,7 @@ impl Package {
             "Choose Yes to download this optional package."
         };
         let answer = rfd::MessageDialog::new()
-            .set_title("Download optional Forge model?")
+            .set_title(if self.image { "Download Canvas and Forge image model?" } else { "Download optional Forge model?" })
             .set_description(format!(
                 "{} · {bytes} bytes from Hugging Face\n{}\n\n{}\n{}\n\n{terms}",
                 self.title, self.detail, self.license, self.license_url
@@ -234,8 +238,18 @@ impl Package {
             })
             .collect()
     }
+    fn managed(&self, base: &Path, lib: &Library) -> PathBuf {
+        if self.image {
+            return image_root().join(self.subdir());
+        }
+        lib.root(base).join(self.subdir())
+    }
     fn locate(&self, base: &Path, lib: &Library) -> PathBuf {
-        let managed = lib.root(base).join(self.subdir());
+        let managed = self.managed(base, lib);
+        // Both image engines load this exact layout, not Studio registry aliases.
+        if self.image {
+            return managed;
+        }
         let mut candidates = Vec::new();
         if let Some(record) = lib.verified.get(&self.id) {
             candidates.push(record.folder.clone())
@@ -268,6 +282,9 @@ impl Package {
     }
     fn valid_record(&self, lib: &Library) -> Option<PathBuf> {
         let record = lib.verified.get(&self.id)?;
+        if self.image && record.folder != image_root().join(self.subdir()) {
+            return None;
+        }
         (self.stamps(&record.folder)? == record.stamps).then(|| record.folder.clone())
     }
     fn view(&self, base: &Path, lib: &Library) -> Value {
@@ -282,12 +299,24 @@ impl Package {
             }
         }
         json!({"id":self.id,"title":self.title,"detail":self.detail,"license":self.license,
-            "optional":self.optional,"restricted":self.restricted,"licenseUrl":self.license_url,"vram":self.vram,
+            "optional":self.optional,"image":self.image,"restricted":self.restricted,"licenseUrl":self.license_url,"vram":self.vram,
             "ram":self.ram,"vulkan":self.vulkan,"folder":folder,"verified":self.valid_record(lib).is_some(),
             "found":self.stamps(&folder).is_some(),"partial":partial,"needed":needed,
             "size":self.files.iter().map(|f|f.size).sum::<u64>(),
             "sources":self.files.iter().map(|a|&a.url).collect::<Vec<_>>()})
     }
+}
+
+fn image_root() -> PathBuf {
+    std::env::var_os("VEENARA_FORGE_AI_ROOT")
+        .map(PathBuf::from)
+        .filter(|path| !path.as_os_str().is_empty())
+        .unwrap_or_else(|| PathBuf::from(r"C:\AI-Models"))
+        .join("Images")
+}
+
+fn free_space(root: &Path) -> Result<u64> {
+    Ok(fs2::available_space(root.ancestors().find(|d| d.is_dir()).context("Storage unavailable")?)?)
 }
 
 fn hardware(root: &Path) -> Result<Value> {
@@ -320,11 +349,7 @@ fn hardware(root: &Path) -> Result<Value> {
         .all(|file| std::env::split_paths(&path).any(|dir| dir.join(file).is_file()));
     let vulkan = std::env::var_os("SystemRoot")
         .is_some_and(|d| PathBuf::from(d).join("System32/vulkan-1.dll").is_file());
-    let free = fs2::available_space(
-        root.ancestors()
-            .find(|d| d.is_dir())
-            .context("Storage unavailable")?,
-    )?;
+    let free = free_space(root)?;
     Ok(
         json!({"cpu":sys.cpus().first().map(|c|c.brand()),"threads":sys.cpus().len(),
         "memory":sys.total_memory(),"available":sys.available_memory(),"free":free,"gpus":adapters,
@@ -335,7 +360,7 @@ fn hardware(root: &Path) -> Result<Value> {
 pub(crate) fn inventory(base: &Path) -> Result<Value> {
     let lib = Library::load(base)?;
     let root = lib.root(base);
-    Ok(json!({"root":root,"hardware":hardware(&root)?,
+    Ok(json!({"root":root,"imageRoot":image_root(),"imageFree":free_space(&image_root()).ok(),"hardware":hardware(&root)?,
         "packages":catalog().iter().map(|p|p.view(base,&lib)).collect::<Vec<_>>() }))
 }
 #[tauri::command]
@@ -362,7 +387,7 @@ fn order(ids: &[String]) -> Result<Vec<Package>> {
         !ids.is_empty() && ids.iter().all(|id| all.iter().any(|p| &p.id == id)),
         "Select a known package."
     );
-    let needs_runtime = all.iter().any(|p| p.vulkan && ids.contains(&p.id));
+    let needs_runtime = all.iter().any(|p| p.vulkan && !p.image && ids.contains(&p.id));
     all.retain(|p| {
         ids.contains(&p.id)
             || (needs_runtime && p.id == "runtime")
@@ -413,15 +438,22 @@ pub async fn prepare_models(
                 needed <= limit,
                 "Download estimate changed. Refresh and review the selection."
             );
-            ensure!(
-                hardware(&lib.root(&base))?["free"].as_u64().unwrap() >= needed + copy_bytes + 256 * 1024 * 1024,
-                "Insufficient free space for this selection."
-            );
+            let images: u64 = plans.iter().filter(|p|p.image)
+                .map(|p|p.view(&base,&lib)["needed"].as_u64().unwrap()).sum();
+            for (root, bytes) in [(image_root(),images),(lib.root(&base),needed-images+copy_bytes)] {
+                if bytes > 0 {
+                    ensure!(root.is_absolute() && free_space(&root)? >= bytes + 256 * 1024 * 1024,
+                        "Insufficient space or invalid model location: {}",root.display());
+                }
+            }
         }
         let mut budget = if download { limit } else { 0 };
         for p in plans {
             let mut folder = p.locate(&base, &lib);
-            let managed = folder == lib.root(&base).join(p.subdir());
+            let managed = folder == p.managed(&base,&lib);
+            if p.image {
+                ensure!(folder.is_absolute(), "Set VEENARA_FORGE_AI_ROOT to an absolute directory.");
+            }
             let report = |stage: &str, name: &str, bytes: u64, total: u64| {
                 if let Some(percent)=bytes.saturating_mul(100).checked_div(total) {let _=ticket.progress(percent.min(100) as u8);}
                 let _ = progress.send(

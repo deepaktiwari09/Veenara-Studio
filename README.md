@@ -2,9 +2,9 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge and Canvas](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-## 1.6.0 · Canvas integration
+## 1.6.1 · Canvas model setup and update checks
 
-Install Studio 1.6.0, then choose **Applications → Canvas → Install**. Canvas 1.0.0 supports local image generation, reference editing, selections, lettering, storyboards and upscaling. Follow the [setup guide](OFFLINE.md#canvas-100) for Python, Vulkan and model downloads. The signed editor catalog supports offline import, repair and future updates. Previous kits can omit Canvas.
+Install Studio 1.6.1, then choose **Applications → Canvas → Install** or **Update**. Canvas 1.1.0 adds 71 MCP tools across all 14 creative workflows. Follow the [setup guide](OFFLINE.md#canvas-110) for Python, Vulkan and model downloads. The signed editor catalog supports offline import, repair and future updates. Previous kits can omit Canvas.
 
 **Settings → Local assistant** and Canvas → Connections share `Canvas\mcp-access.json` under the Veenara data folder. `canvas.*` is off by default. Read exposes job prompts and asset locations across projects. Edit also permits generation, reference editing and cancellation. Keep the Canvas installer and its signed `.exe.json` together in subsequent Studio releases, alongside Worlds and Forge.
 
@@ -103,6 +103,13 @@ The workspace contains Studio's `library.sqlite` (schema 1, stable workspace/pro
 
 ## Shared AI models
 
+**Applications → Canvas → Canvas model setup** opens the AI models catalog.
+Select MiniMax H3 Image Q6_K or Ming-Image 0.2 Design Q4_K_M individually.
+Studio checks and installs these under `C:\AI-Models\Images\<package-id>` or
+`%VEENARA_FORGE_AI_ROOT%\Images\<package-id>` so Canvas and Forge use the
+same files. Use **Verify offline** for existing weights. The [Python and Vulkan
+runtime setup](OFFLINE.md#canvas-110) is separate.
+
 Use the left sidebar to switch between **Applications**, **Library** and **AI models**. The top button collapses the sidebar to icons or expands it again. Studio remembers your choice. **Settings** lets you choose the startup page. **About** shows the version and dedication.
 
 Open **AI models** at any time or after installing an editor. **Minimal** leaves the editors app-only. **Recommended** selects core packages based on RAM and GPU/loader detection. **Complete** includes eight packages (30.39 GB before reuse); **Custom** lets you choose individual features. Hardware estimates are guidance, not an inference benchmark. Expand a package to inspect its location and pinned sources. Check upstream terms, including Fish Audio's restrictions on commercial and hosted use.
@@ -120,7 +127,7 @@ Open Studio to check installations. Expand **Installation details** to see the e
 
 Studio checks Windows uninstall records and standard per-user and Program Files folders. It prefers current editions, falls back to Video Agent Studio and Audio Agent Studio, and excludes preview editions. Versions come from matching Windows registrations. Unregistered installations in default locations can appear without a version.
 
-**Refresh** is local. **Check for updates** checks the latest stable Windows x64 releases on GitHub, using Studio mirrors for Worlds and Forge. Studio never downloads a new installer just because it found an update.
+**Refresh** is local. **Check for updates** checks the latest stable Windows x64 releases on GitHub, using Studio mirrors for Worlds, Forge and Canvas. Each repository is queried once per refresh. On API 403/429, Studio uses GitHub's public release pages and checks exact installer sizes via HEAD. Publisher signatures and SHA-256 checks still apply. Studio never downloads a new installer just because it found an update.
 
 ### Installers and offline use
 

@@ -663,7 +663,12 @@ function Studio() {
                   {app && preferred && (
                     <div className="updates">{button(preferred)}</div>
                   )}
-                  {id === "canvas" && <p>Local image generation, editing and storyboards. See Help for Python and model setup.</p>}
+                  {id === "canvas" && <>
+                    <p>MiniMax H3 and Ming-Image share model files with Forge.</p>
+                    <button type="button" onClick={() => navigate("AI models")}>
+                      <Boxes size={16} /> Canvas model setup
+                    </button>
+                  </>}
                   {management.Err && <p>{management.Err}</p>}
                   {management.Ok?.latest === null && (
                     <p>No signed installer found. Check for updates or import a kit that includes {name}.</p>

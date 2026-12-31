@@ -38,6 +38,7 @@ type Package = {
   license: string;
   licenseUrl: string;
   optional: boolean;
+  image: boolean;
   restricted: boolean;
   vram: number;
   sources: string[];
@@ -53,6 +54,8 @@ type Package = {
 type Inventory = {
   packages: Package[];
   root: string;
+  imageRoot: string;
+  imageFree: number | null;
   hardware: {
     cpu: string;
     threads: number;
@@ -183,7 +186,11 @@ export function Models({
     batch.some((p) => p.id === "alignment") &&
     batch.find((p) => p.id === "whisper")?.folder !==
       batch.find((p) => p.id === "alignment")?.folder;
-  const lowSpace = !!h && h.free < total + 256 * 2 ** 20;
+  const imageBytes = batch.reduce((sum,p) => sum + (p.image ? p.needed : 0), 0);
+  const lowSpace = !!h && (
+    (total > imageBytes && h.free < total - imageBytes + 256 * 2 ** 20) ||
+    (imageBytes > 0 && data?.imageFree != null && data.imageFree < imageBytes + 256 * 2 ** 20)
+  );
   function select(name: string) {
     setPreset(name);
     if (name === "Custom") return;
@@ -218,7 +225,9 @@ export function Models({
       } finally {
         channel.onmessage = () => {};
       }
-      return batch.some((p) => p.optional)
+      return batch.some((p) => p.image)
+        ? "Verification complete. Restart Canvas or Forge to load the image models. Python and the Vulkan runtime are installed separately."
+        : batch.some((p) => p.optional)
         ? "Verification complete. Forge can locate registered models. Its runtime is installed separately."
         : "Verification complete. Compatible Sound packages can now be connected.";
     });
@@ -379,8 +388,10 @@ export function Models({
         )}
         <div className="row storage">
           <div>
-            <small>New downloads</small>
+            <small>Audio and 3D downloads</small>
             <code>{data?.root}</code>
+            <small>Canvas and Forge image models</small>
+            <code>{data?.imageRoot}</code>
           </div>
         </div>
       </details>
@@ -405,10 +416,10 @@ export function Models({
             </select>
           </label>
           <div className="row">
-            <small>
+            <small role="status">
               {!data && !error
                 ? "Checking local models…"
-                : `${batch.length} selected`}
+                : `${packages.length} packages · ${batch.length} selected`}
               {batch.length > 0 && ` · ${format(total)} to download`}
             </small>
             {batch.length > 0 && !split && batch.every((p) => p.found) && (
@@ -552,7 +563,8 @@ export function Models({
                 {p.optional && (
                   <small className="requirements" id={`${p.id}-terms`}>
                     {p.license}.{" "}
-                    {p.restricted && (
+                    {p.image && <>Install Python and the Vulkan runtime separately. See Help → AI models.{" "}</>}
+                    {p.restricted && !p.image && (
                       <>Review the license and acceptable use policy before use.
                         Separate authorization is required above 1 million monthly
                         active users across products in the month before release.
@@ -574,10 +586,10 @@ export function Models({
                   ))}
                   <small className="requirements">
                     {p.ram > 0 ? `${p.ram} GiB RAM suggested · ` : ""}
-                    {p.optional
+                    {p.image ? "Vulkan GPU · shared image runtime" : p.optional
                       ? `${p.vram ? `${p.vram} GB VRAM estimated · ` : ""}Forge requires a separate PyTorch environment. Vulkan detection does not confirm ROCm support.`
                       : needsGpu(p) ? "Vulkan GPU" : "CPU"}
-                    {p.vulkan ? " · Requires audio.cpp" : ""}
+                    {p.vulkan && !p.image ? " · Requires audio.cpp" : ""}
                   </small>
                 </details>
                 {checked &&

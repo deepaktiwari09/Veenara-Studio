@@ -275,10 +275,11 @@ pub async fn check_updates(app: tauri::AppHandle) -> Result<Vec<String>> {
     tauri::async_runtime::spawn_blocking(move || {
         let dir = root(&app)?;
         let _lock = lock(&dir)?;
+        let mut updates = releases::UpdateCheck::new()?;
         Ok(PRODUCTS
             .iter()
             .map(|p| {
-                releases::check(p, &dir).unwrap_or_else(|e| format!("{}: {e}", p.editions[0].0))
+                updates.check(p, &dir).unwrap_or_else(|e| format!("{}: {e}", p.editions[0].0))
             })
             .collect())
     })
@@ -555,7 +556,7 @@ mod tests {
     fn mirrored_editors_offer_signed_seeds_without_a_cached_release() {
         let dir = tempfile::tempdir().unwrap();
         std::fs::write(dir.path().join("film.json"), include_bytes!("../releases/film.json")).unwrap();
-        for (product, version) in [(&PRODUCTS[3], "0.1.0"), (&PRODUCTS[4], "1.0.0")] {
+        for (product, version) in [(&PRODUCTS[3], "0.1.0"), (&PRODUCTS[4], "1.1.0")] {
             let catalog = releases::catalog(product, dir.path()).unwrap();
             let available = options(&State::Missing, &catalog, dir.path());
             assert_eq!(available.latest.as_deref(), Some(version));

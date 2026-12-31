@@ -1,5 +1,76 @@
 [
   {
+    "id": "minimax-h3-image-q6_k",
+    "title": "MiniMax H3 Image · Q6_K",
+    "detail": "Canvas and Forge · image generation and reference edits",
+    "license": "MiniMax H3 Community License · territory, output and commercial restrictions apply",
+    "licenseUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE",
+    "optional": true,
+    "restricted": true,
+    "image": true,
+    "ram": 32,
+    "vulkan": true,
+    "files": [
+      {
+        "name": "minimax_h3_image_pruned-Q6_K.gguf",
+        "size": 16595710688,
+        "hash": "c172b2caadb855cf6c9f5eaf74fbaec89df4be0c3ae4545d07bae4ee67c1e6bc",
+        "url": "https://huggingface.co/unsloth/MiniMax-H3-Image-GGUF/resolve/0d25c7349e007529691bbc0f4426b579fce7de01/minimax_h3_image_pruned-Q6_K.gguf"
+      },
+      {
+        "name": "qwen3vl_32b_minimax_h3-Q4_K_M.gguf",
+        "size": 18218065024,
+        "hash": "11e6efe70a57ce7f4838c47bdbd1a1c4b8ce10e2b7747f1b065990b70f4b05fc",
+        "url": "https://huggingface.co/unsloth/MiniMax-H3-GGUF/resolve/babc040eff0084465460ead58fdb8ec44296f8dd/qwen3vl_32b_minimax_h3-Q4_K_M.gguf"
+      },
+      {
+        "name": "diffusion_pytorch_model.safetensors",
+        "size": 2336964672,
+        "hash": "a7c8bb1e181865e7cf87c29d3d6bc728d944ce4862b92d0e1cbdcc36b3b180b2",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/vae/diffusion_pytorch_model.safetensors"
+      }
+    ],
+    "binaries": []
+  },
+  {
+    "id": "ming-image-0.2-design-q4_k_m",
+    "title": "Ming-Image 0.2 Design · Q4_K_M",
+    "detail": "Canvas and Forge · text to image with optional transparent backgrounds",
+    "license": "MIT",
+    "licenseUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+    "optional": true,
+    "image": true,
+    "ram": 24,
+    "vulkan": true,
+    "files": [
+      {
+        "name": "Ming-Image-0.2-Design-Q4_K_M.gguf",
+        "size": 4130650240,
+        "hash": "4364d9af52a8bf631af3b01ae78c5f117e16127ae72d7ff5cd919b00db07b39c",
+        "url": "https://huggingface.co/Xylolabs/Ming-Image-0.2-Design-GGUF/resolve/f713ddc4c7e205ed917ae0f15e1418124c69860b/Ming-Image-0.2-Design-Q4_K_M.gguf"
+      },
+      {
+        "name": "Ming-Image-0.2-Design-TE-Q4_K_M.gguf",
+        "size": 11824608256,
+        "hash": "809d42f059c2791c6440cdb11af9396326a1cc1c1d221201c5d610bf6ca15a95",
+        "url": "https://huggingface.co/Xylolabs/Ming-Image-0.2-Design-GGUF/resolve/f713ddc4c7e205ed917ae0f15e1418124c69860b/Ming-Image-0.2-Design-TE-Q4_K_M.gguf"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 12210709,
+        "hash": "e7ff01708d504f7bf4dbf7f5815adde57bab9a40e7f563ab6ad1acace4464917",
+        "url": "https://huggingface.co/Xylolabs/Ming-Image-0.2-Design-GGUF/resolve/f713ddc4c7e205ed917ae0f15e1418124c69860b/tokenizer.json"
+      },
+      {
+        "name": "ming_image_vae_bf16.safetensors",
+        "size": 253816696,
+        "hash": "7f5bed402dc8c77dc2e0ab1929a85d4df433b7cf7b599dfa8c353da98db0b90a",
+        "url": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/6d403d8d73dcad7de33d60c856ceeb1e6a90e591/vae/ming_image_vae_bf16.safetensors"
+      }
+    ],
+    "binaries": []
+  },
+  {
     "id": "drama",
     "title": "Drama-3 V2",
     "detail": "Speech and dubbing · Q2_K / Q8",

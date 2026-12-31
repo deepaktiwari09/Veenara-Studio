@@ -27,6 +27,12 @@ fn config() -> Result<PathBuf> {
     Ok(local::home()?.join("mcp-v1.json"))
 }
 fn standalone_exe(product: &crate::Product) -> Option<PathBuf> {
+    #[cfg(test)]
+    if product.id == "canvas" {
+        if let Some(exe) = std::env::var_os("VEENARA_CANVAS_TEST_EXE") {
+            return Some(PathBuf::from(exe));
+        }
+    }
     let (name, exe) = product.editions[0];
     crate::registered(name)
         .into_iter()
@@ -584,6 +590,13 @@ mod tests {
         assert!(access(None).is_err());
         assert_eq!(standalone_access(dir.path(), "worlds", None)?, "edit");
         Ok(())
+    }
+    #[test]
+    #[ignore = "isolated stdio harness for scripts/check-canvas.mjs --test-bridge"]
+    fn canvas_stdio_bridge() -> Result<()> {
+        assert!(std::env::var_os("VEENARA_CANVAS_TEST_EXE").is_some());
+        assert!(std::env::var_os("VEENARA_CANVAS_HOME").is_some());
+        serve()
     }
     #[test]
     #[ignore = "requires VEENARA_FORGE_TEST_EXE and an isolated read-enabled profile"]

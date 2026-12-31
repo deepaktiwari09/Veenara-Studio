@@ -146,7 +146,7 @@ export function Connections({ busy }: { busy: boolean }) {
               <span id="canvas-access-name">Canvas · image tools</span>
               <small id="canvas-access-hint">
                 {data.canvasInstalled
-                  ? "Read includes prompts and image paths across projects. Edit also allows generation, reference edits and cancellation. Shared with Canvas → Connections."
+                  ? "Read includes images, prompts and drafts across projects. Edit allows changing drafts, generation, cancellation, imports, exports and Forge handoff. Shared with Canvas → Connections."
                   : "Install Canvas and complete its runtime setup to connect."}
               </small>
             </span>

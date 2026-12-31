@@ -92,6 +92,7 @@ impl Package {
             "worlds" if version == Version::new(1, 0, 0) => "download/v1.4.0".into(),
             "forge" if version == Version::new(0, 1, 0) => "download/v1.5.0".into(),
             "canvas" if version == Version::new(1, 0, 0) => "download/v1.6.0".into(),
+            "canvas" if version == Version::new(1, 1, 0) => "download/v1.6.1".into(),
             "worlds" | "forge" | "canvas" => "latest/download".into(),
             _ => format!("download/v{version}"),
         };
@@ -202,9 +203,16 @@ fn get(client: &Client, url: &str, seconds: u64) -> Result<Response> {
     Ok(r)
 }
 
-fn json<T: serde::de::DeserializeOwned>(client: &Client, url: &str) -> Result<T> {
-    serde_json::from_reader(get(client, url, 30)?.take(512 * 1024))
-        .map_err(|_| "Invalid GitHub release metadata".into())
+fn bounded(response: Response, limit: u64) -> Result<Vec<u8>> {
+    let mut bytes = Vec::new();
+    response
+        .take(limit + 1)
+        .read_to_end(&mut bytes)
+        .map_err(io)?;
+    if bytes.len() as u64 > limit {
+        return Err("GitHub release metadata too large".into());
+    }
+    Ok(bytes)
 }
 
 #[derive(Deserialize)]
@@ -218,8 +226,115 @@ struct Release {
 #[derive(Deserialize)]
 struct Asset {
     name: String,
-    size: u64,
+    size: Option<u64>,
     digest: Option<String>,
+}
+
+// A single refresh shares the Studio release across all mirrored editors.
+pub struct UpdateCheck {
+    client: Client,
+    limited: bool,
+    releases: std::collections::HashMap<String, Result<Release>>,
+}
+
+impl UpdateCheck {
+    pub fn new() -> Result<Self> {
+        Ok(Self {
+            client: client()?,
+            limited: false,
+            releases: Default::default(),
+        })
+    }
+
+    fn latest(&mut self, repo: &str) -> Result<Release> {
+        if !self.limited {
+            let response = self
+                .client
+                .get(format!(
+                    "https://api.github.com/repos/{OWNER}/{repo}/releases/latest"
+                ))
+                .timeout(Duration::from_secs(30))
+                .send()
+                .map_err(|e| format!("Could not reach GitHub: {}", e.without_url()))?;
+            match response.status().as_u16() {
+                403 | 429 => self.limited = true,
+                200 => {
+                    return serde_json::from_slice(&bounded(response, 512 * 1024)?)
+                        .map_err(|_| "Invalid GitHub release metadata".into())
+                }
+                _ => return Err(format!("GitHub returned {}", response.status())),
+            }
+        }
+        self.public_release(repo).map_err(|e| {
+            format!("GitHub API limited; public release check failed: {e}. Local catalog retained")
+        })
+    }
+
+    fn public_release(&self, repo: &str) -> Result<Release> {
+        let base = format!("https://github.com/{OWNER}/{repo}/releases");
+        let latest = self
+            .client
+            .head(format!("{base}/latest"))
+            .timeout(Duration::from_secs(20))
+            .send()
+            .and_then(Response::error_for_status)
+            .map_err(|e| e.without_url().to_string())?;
+        let tag = latest
+            .url()
+            .as_str()
+            .strip_prefix(&format!("{base}/tag/v"))
+            .ok_or("Unexpected GitHub release redirect")?;
+        let version = stable(tag)?;
+        let url = format!("{base}/expanded_assets/v{version}");
+        let bytes = bounded(get(&self.client, &url, 30)?, 1024 * 1024)?;
+        let html = std::str::from_utf8(&bytes).map_err(|_| "Invalid GitHub release page")?;
+        parse_assets(repo, &version, html)
+    }
+
+    pub fn check(&mut self, p: &Product, dir: &Path) -> Result<String> {
+        let repo = source(p);
+        if !self.releases.contains_key(&repo) {
+            let release = self.latest(&repo);
+            self.releases.insert(repo.clone(), release);
+        }
+        let release = self.releases[&repo].as_ref().map_err(Clone::clone)?;
+        check_release(&self.client, p, dir, release)
+    }
+}
+
+fn parse_assets(repo: &str, tag: &Version, html: &str) -> Result<Release> {
+    // Only extract names and digests, never follow URLs supplied by the page.
+    let prefix = format!("href=\"/{OWNER}/{repo}/releases/download/v{tag}/");
+    let mut assets = Vec::new();
+    for row in html.split("</li>") {
+        let Some((_, link)) = row.split_once(&prefix) else {
+            continue;
+        };
+        let Some((name, rest)) = link.split_once('"') else {
+            continue;
+        };
+        if !(name.ends_with("-Windows-x64.exe") || name.ends_with("-Windows-x64.exe.json")) {
+            continue;
+        }
+        let digest = rest
+            .split_once(">sha256:")
+            .and_then(|(_, tail)| tail.split_once('<'))
+            .map(|(hash, _)| format!("sha256:{hash}"));
+        assets.push(Asset {
+            name: name.to_owned(),
+            size: None,
+            digest,
+        });
+    }
+    if assets.is_empty() {
+        return Err("No Windows assets found on GitHub release page".into());
+    }
+    Ok(Release {
+        tag_name: format!("v{tag}"),
+        prerelease: false,
+        draft: false,
+        assets,
+    })
 }
 
 pub type Catalog = std::collections::BTreeMap<Version, Package>;
@@ -259,14 +374,9 @@ pub fn catalog(p: &Product, dir: &Path) -> Result<Catalog> {
     Ok(releases)
 }
 
-pub fn check(p: &Product, dir: &Path) -> Result<String> {
-    let client = client()?;
+fn check_release(client: &Client, p: &Product, dir: &Path, release: &Release) -> Result<String> {
     let product = repo(p);
     let repo = source(p);
-    let release: Release = json(
-        &client,
-        &format!("https://api.github.com/repos/{OWNER}/{repo}/releases/latest"),
-    )?;
     if release.prerelease || release.draft {
         return Err("Release is not stable".into());
     }
@@ -289,8 +399,15 @@ pub fn check(p: &Product, dir: &Path) -> Result<String> {
             .max();
         match mirrored {
             Some(version) => version,
-            None if p.id == "forge" => return Ok("Veenara Forge: no installer in the latest Studio release".into()),
-            None => return Err(format!("{} installer missing from Studio release", p.editions[0].0)),
+            None if p.id == "forge" => {
+                return Ok("Veenara Forge: no installer in the latest Studio release".into())
+            }
+            None => {
+                return Err(format!(
+                    "{} installer missing from Studio release",
+                    p.editions[0].0
+                ))
+            }
         }
     } else {
         tag.clone()
@@ -308,25 +425,39 @@ pub fn check(p: &Product, dir: &Path) -> Result<String> {
         .iter()
         .find(|a| a.name == name)
         .ok_or("Windows x64 installer missing")?;
-    let pkg = match catalog.get(&version) {
+    let base = format!("https://github.com/{OWNER}/{repo}/releases/download/v{tag}");
+    let pkg: Package = match catalog.get(&version) {
         Some(existing) => existing.clone(),
         None => {
             let sidecar = format!("{name}.json");
             if !release
                 .assets
                 .iter()
-                .any(|a| a.name == sidecar && a.size <= 8192)
+                .any(|a| a.name == sidecar && a.size.is_none_or(|size| size <= 8192))
             {
                 return Err(format!("v{version} is missing its signed manifest"));
             }
-            json(
-                &client,
-                &format!("https://github.com/{OWNER}/{repo}/releases/download/v{tag}/{sidecar}"),
-            )?
+            let response = get(client, &format!("{base}/{sidecar}"), 30)?;
+            serde_json::from_slice(&bounded(response, 8192)?)
+                .map_err(|_| "Invalid publisher manifest")?
         }
     };
+    // The HTML lists rounded sizes. Obtain the exact byte count without downloading.
+    let size = match asset.size {
+        Some(size) => size,
+        None => client
+            .head(format!("{base}/{name}"))
+            .timeout(Duration::from_secs(30))
+            .send()
+            .and_then(Response::error_for_status)
+            .map_err(|e| e.without_url().to_string())?
+            .headers()
+            .get(reqwest::header::CONTENT_LENGTH)
+            .and_then(|v| v.to_str().ok()?.parse::<u64>().ok())
+            .ok_or("Missing GitHub installer size")?,
+    };
     if pkg.validate(p)? != version
-        || pkg.size != asset.size
+        || pkg.size != size
         || asset.digest.as_deref() != Some(&format!("sha256:{}", pkg.sha256))
     {
         return Err("GitHub asset does not match the publisher manifest".into());
@@ -370,11 +501,41 @@ mod tests {
     }
 
     #[test]
+    fn public_assets_bind_digest_to_the_correct_repository_tag_and_row() {
+        let html = r#"
+          <li><a href="/deepaktiwari09/Veenara-Studio/releases/download/v1.5.0/Old-Windows-x64.exe"></a></li>
+          <li><a href="/deepaktiwari09/Other/releases/download/v1.6.0/Other-Windows-x64.exe"></a></li>
+          <li><a href="/deepaktiwari09/Veenara-Studio/releases/download/v1.6.0/Veenara-Canvas-1.0.0-Windows-x64.exe"></a></li>
+          <li><a href="/deepaktiwari09/Veenara-Studio/releases/download/v1.6.0/Veenara-Canvas-1.0.0-Windows-x64.exe.json"></a><span>sha256:abc</span></li>"#;
+        let tag = Version::new(1, 6, 0);
+        let release = parse_assets("Veenara-Studio", &tag, html).unwrap();
+        assert_eq!(release.assets.len(), 2);
+        assert!(release.assets[0].digest.is_none());
+        assert_eq!(release.assets[1].digest.as_deref(), Some("sha256:abc"));
+        assert!(parse_assets("Veenara-Studio", &tag, "Unavailable").is_err());
+    }
+
+    #[test]
+    #[ignore = "checks public release metadata without downloading installers"]
+    fn live_update_check() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut updates = UpdateCheck::new().unwrap();
+        updates.limited = true;
+        for p in &PRODUCTS {
+            let message = updates.check(p, dir.path()).unwrap();
+            assert!(message.contains(" v"), "{message}");
+            println!("{message}");
+        }
+        assert_eq!(updates.releases.len(), 3);
+    }
+
+    #[test]
     #[ignore = "downloads published installers into temporary storage, never runs them"]
     fn live_packages() {
+        let mut updates = UpdateCheck::new().unwrap();
         for p in &PRODUCTS {
             let dir = tempfile::tempdir().unwrap();
-            let message = check(p, dir.path()).unwrap();
+            let message = updates.check(p, dir.path()).unwrap();
             assert!(!message.contains("no installer"), "{message}");
             println!("{message}");
             let (_, pkg) = catalog(p, dir.path()).unwrap().pop_last().unwrap();
