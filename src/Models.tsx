@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { Connections } from "./Connections";
+import { Adapters } from "./Adapters";
 import {
   AudioLines,
   ChevronRight,
@@ -226,7 +227,7 @@ export function Models({
         channel.onmessage = () => {};
       }
       return batch.some((p) => p.image)
-        ? "Verification complete. Restart Canvas or Forge to load the image models. Python and the Vulkan runtime are installed separately."
+        ? download ? "Setup complete. Refresh Canvas to select your image models." : "Files verified. Choose Set up to prepare the Canvas runtime."
         : batch.some((p) => p.optional)
         ? "Verification complete. Forge can locate registered models. Its runtime is installed separately."
         : "Verification complete. Compatible Sound packages can now be connected.";
@@ -395,6 +396,7 @@ export function Models({
           </div>
         </div>
       </details>
+      <Adapters />
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -431,7 +433,7 @@ export function Models({
                 <ShieldCheck size={16} /> Verify offline
               </button>
             )}
-            {batch.length > 0 && (!batch.every((p) => p.found) || split) && (
+            {batch.length > 0 && (batch.some(p=>p.image || !p.found) || split) && (
               <button
                 className="primary"
                 type="submit"
@@ -563,7 +565,7 @@ export function Models({
                 {p.optional && (
                   <small className="requirements" id={`${p.id}-terms`}>
                     {p.license}.{" "}
-                    {p.image && <>Install Python and the Vulkan runtime separately. See Help → AI models.{" "}</>}
+                    {p.image && <>Set up prepares Canvas Python and downloads Vulkan if needed. Requires Canvas 1.2+ and Python 3.12 x64.{" "}</>}
                     {p.restricted && !p.image && (
                       <>Review the license and acceptable use policy before use.
                         Separate authorization is required above 1 million monthly

@@ -70,13 +70,19 @@ function workflows() {
 }
 try {
   fs.mkdirSync(home, {recursive:true});
-  for (const [mode, count] of [["off",0],["read",4],["edit",7],["off",0]]) {
+  for (const [mode, count] of [["off",0],["read",20],["edit",79],["off",0]]) {
     fs.writeFileSync(path.join(home, "mcp-access.json"), JSON.stringify(mode));
     const tools = request("tools/list").tools.filter(t=>t.name.startsWith("canvas."));
     if (mode==="off") assert.equal(tools.length,0);
     else assert.ok(tools.length >= count);
     console.log(mode, tools.length);
     if (mode==="edit") assert.ok(tools.some(t=>t.name==="canvas.generate_image"));
+    if (mode!=="off") {
+      assert.equal(tools.some(t=>t.name==="canvas.search_adapters"),mode==="edit");
+      const stack=call("get_adapters",{model:"qwen"});
+      assert.deepEqual(stack.adapters,[]);
+      if(mode==="edit") assert.equal(call("set_adapters",stack).rev,stack.rev+1);
+    }
     if (mode==="edit" && process.argv.includes("--workflows")) workflows();
     if (mode==="read") {
       const info = request("tools/call",{name:"canvas.get_capabilities",arguments:{}});

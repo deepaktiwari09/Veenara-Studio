@@ -664,7 +664,7 @@ function Studio() {
                     <div className="updates">{button(preferred)}</div>
                   )}
                   {id === "canvas" && <>
-                    <p>MiniMax H3 and Ming-Image share model files with Forge.</p>
+                    <p>Set up image models and browse LoRAs from Hugging Face and Civitai Red.</p>
                     <button type="button" onClick={() => navigate("AI models")}>
                       <Boxes size={16} /> Canvas model setup
                     </button>

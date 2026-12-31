@@ -1,0 +1,118 @@
+.adapters {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #dedeea;
+  border-radius: 0.9rem;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.adapters h2 button {
+  width: 100%;
+  padding: 0.25rem 0;
+  border: none;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.adapters h2 svg {
+  flex: none;
+  color: var(--accent);
+}
+.adapters h2 [aria-expanded="true"] svg {
+  rotate: 90deg;
+}
+.adapters h3 {
+  margin: 1rem 0 0.5rem;
+  padding-block-start: 0.9rem;
+  border-top: 1px solid #e6e6ef;
+  font-size: 1rem;
+}
+.adapters .adapter-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.adapters div.adapter-line:not(:empty),
+.adapters form.adapter-line {
+  align-items: end;
+  margin-block-start: 0.75rem;
+}
+.adapters .adapter-line > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.adapters .adapter-grow {
+  flex: 1 1 14rem;
+}
+.adapters label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-block-end: 0.25rem;
+}
+.adapters select,
+.adapters input[type="search"] {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  height: auto;
+  min-height: 2.6rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.6rem;
+  border: 1px solid #87869a;
+  background: #fafafe;
+}
+.adapters input[type="search"] {
+  cursor: text;
+}
+.adapters input[type="range"] {
+  display: block;
+  width: 12rem;
+  max-width: 100%;
+  height: 1.5rem;
+}
+.adapters ul {
+  display: block;
+  padding: 0;
+}
+.adapters li {
+  padding-block: 0.7rem;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  font-size: 0.925rem;
+}
+.adapters li + li {
+  border-top: 1px solid #e6e6ef;
+}
+.adapters details {
+  border: none;
+  margin-block-start: 0.35rem;
+}
+.adapters summary {
+  padding: 0.3rem 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.adapters .adapter-source {
+  user-select: text;
+  cursor: text;
+}
+.adapters progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.adapters div[role="status"]:not(:empty) {
+  margin-top: 0.65rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+.adapters [role="alert"]:empty {
+  margin: 0;
+}
+@media (pointer: coarse) {
+  .adapters :is(button, input, select, summary) {
+    min-height: 48px;
+  }
+}

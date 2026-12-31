@@ -218,6 +218,7 @@ fn main() {
             manage::manage_app,
             manage::windows_apps,
             models::model_inventory,
+            mcp::canvas_adapters,
             models::choose_folder,
             models::prepare_models,
             models::pause_models,

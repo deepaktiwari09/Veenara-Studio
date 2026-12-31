@@ -2,11 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge and Canvas](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-## 1.6.1 · Canvas model setup and update checks
+## 1.7.0 · Canvas models and LoRA adapters
 
-Install Studio 1.6.1, then choose **Applications → Canvas → Install** or **Update**. Canvas 1.1.0 adds 71 MCP tools across all 14 creative workflows. Follow the [setup guide](OFFLINE.md#canvas-110) for Python, Vulkan and model downloads. The signed editor catalog supports offline import, repair and future updates. Previous kits can omit Canvas.
+Install Studio 1.7.0, then choose **Applications → Canvas → Install** or **Update** for Canvas 1.2.0. In **AI models**, set up an image model and search Hugging Face or Civitai Red for LoRAs. Studio and Canvas share up to four active adapters per model. Follow the [setup guide](OFFLINE.md#canvas-120) for prerequisites and offline use.
 
-**Settings → Local assistant** and Canvas → Connections share `Canvas\mcp-access.json` under the Veenara data folder. `canvas.*` is off by default. Read exposes job prompts and asset locations across projects. Edit also permits generation, reference editing and cancellation. Keep the Canvas installer and its signed `.exe.json` together in subsequent Studio releases, alongside Worlds and Forge.
+**Settings → Local assistant** and Canvas → Connections share `Canvas\mcp-access.json` under the Veenara data folder. `canvas.*` is off by default. Read exposes job prompts, asset locations and installed adapters. Edit also permits online searches, downloads, adapter changes, generation, reference editing and cancellation. Keep the Canvas installer and its signed `.exe.json` together in subsequent Studio releases, alongside Worlds and Forge.
 
 ## 1.5.0 · Forge integration
 

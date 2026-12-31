@@ -44,6 +44,34 @@ fn standalone_exe(product: &crate::Product) -> Option<PathBuf> {
                 .then_some(path)
         })
 }
+fn canvas_exe() -> Result<PathBuf> {
+    let (name, binary) = PRODUCTS[4].editions[0];
+    crate::registered(name).into_iter().find_map(|(dir, v)| {
+        let path = dir.join(binary);
+        (semver::Version::parse(&v?).ok()? >= semver::Version::new(1,2,0)
+            && path.is_file() && local::plain(&path)).then_some(path)
+    }).context("Install or update Veenara Canvas to 1.2.0 or later in Studio.")
+}
+
+pub(crate) fn setup_canvas() -> Result<()> {
+    use std::os::windows::process::CommandExt;
+    let script = canvas_exe()?.with_file_name("setup-canvas.ps1");
+    ensure!(script.is_file() && local::plain(&script), "Reinstall Canvas: setup script missing.");
+    let shell = PathBuf::from(std::env::var_os("SystemRoot").context("Missing Windows directory")?)
+        .join("System32/WindowsPowerShell/v1.0/powershell.exe");
+    let output = std::process::Command::new(shell)
+        .args(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File"])
+        .arg(&script).arg("-InstallVulkan").creation_flags(0x08000000).output()?;
+    ensure!(output.status.success(), "Canvas setup requires CPython 3.12 x64. {}",
+        String::from_utf8_lossy(&output.stderr).chars().take(800).collect::<String>());
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn canvas_adapters(name: String, args: Value) -> Result<Value, String> {
+    local::blocking(move || sound::adapter_rpc(&canvas_exe()?, json!({"name":name,"args":args}))).await
+}
+
 fn standalone_access(root: &Path, id: &str, change: Option<&str>) -> Result<String> {
     let path = match id {
         "worlds" | "forge" => root.join(format!("{id}-mcp-v1.json")),
@@ -518,6 +546,21 @@ pub fn serve() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    #[ignore = "packaged Canvas with isolated VEENARA_CANVAS_HOME"]
+    fn canvas_adapter_bridge() -> Result<()> {
+        let exe = PathBuf::from(std::env::var_os("VEENARA_CANVAS_TEST_EXE").context("Set Canvas test executable")?);
+        let home = PathBuf::from(std::env::var_os("VEENARA_CANVAS_HOME").context("Set isolated home")?);
+        ensure!(home.starts_with(std::env::temp_dir()) && !home.join("mcp-access.json").exists(), "Use isolated MCP-off profile");
+        let call = |name: &str, args: Value| sound::adapter_rpc(&exe, json!({"name":name,"args":args}));
+        assert!(call("generate_image", json!({"prompt":"test"})).is_err());
+        assert!(call("list_adapters",json!({}))?["items"].is_array());
+        let stack = call("get_adapters",json!({"model":"h3"}))?;
+        let updated = call("set_adapters",stack.clone())?;
+        assert_ne!(updated["rev"],stack["rev"]);
+        assert!(call("set_adapters",stack).is_err());
+        Ok(())
+    }
     #[test]
     fn settings_change_only_sound_access() -> Result<()> {
         let root = tempfile::tempdir()?;

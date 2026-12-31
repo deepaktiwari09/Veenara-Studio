@@ -32,19 +32,35 @@ pub(crate) fn editor_rpc(exe: &Path, request: Value, product: &crate::Product) -
         serde_json::to_vec(&request)?.len() < if product.id == "sound" { 262144 } else { 16 * 1024 * 1024 },
         "{editor} request too large"
     );
+    let text = exchange(exe, editor, "--mcp", timeout, [
+        json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"veenara-studio","version":env!("CARGO_PKG_VERSION")}}}),
+        json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
+        request,
+    ])?;
+    parse_replies(&text, product, editor, &expected)
+}
+
+pub(crate) fn adapter_rpc(exe: &Path, request: Value) -> Result<Value> {
+    ensure!(serde_json::to_vec(&request)?.len() < 128 * 1024, "Adapter request too large");
+    let text = exchange(exe, "Canvas", "--adapters", 90, [request])?;
+    let response: Value = serde_json::from_str(&text)
+        .context("Canvas did not respond. Select an image model and choose Set up to prepare its runtime.")?;
+    if let Some(error) = response["error"].as_str() {
+        bail!("{error}");
+    }
+    response.get("result").cloned().context("Invalid Canvas adapter response")
+}
+
+fn exchange(exe: &Path, editor: &str, mode: &str, timeout: u64, messages: impl IntoIterator<Item=Value>) -> Result<String> {
     let mut child = Command::new(exe)
-        .arg("--mcp")
+        .arg(mode)
         .creation_flags(0x08000000)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()?;
     let mut input = child.stdin.take().unwrap();
-    for msg in [
-        json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"veenara-studio","version":env!("CARGO_PKG_VERSION")}}}),
-        json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
-        request,
-    ] {
+    for msg in messages {
         writeln!(input, "{msg}")?;
     }
     drop(input);
@@ -66,6 +82,10 @@ pub(crate) fn editor_rpc(exe: &Path, request: Value, product: &crate::Product) -
     let text = reader
         .join()
         .map_err(|_| anyhow!("{editor} connection failed"))??;
+    Ok(text)
+}
+
+fn parse_replies(text: &str, product: &crate::Product, editor: &str, expected: &str) -> Result<Value> {
     let replies = text
         .lines()
         .map(serde_json::from_str::<Value>)
@@ -73,7 +93,7 @@ pub(crate) fn editor_rpc(exe: &Path, request: Value, product: &crate::Product) -
     ensure!(
         replies.iter().any(|r| {
             let name = &r["result"]["serverInfo"]["name"];
-            r["id"] == 1 && (name == &expected || (product.id == "sound" && name == "audio-agent-studio"))
+            r["id"] == 1 && (name == expected || (product.id == "sound" && name == "audio-agent-studio"))
         }),
         "{editor} did not complete the MCP handshake."
     );

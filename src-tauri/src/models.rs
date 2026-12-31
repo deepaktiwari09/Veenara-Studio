@@ -50,7 +50,9 @@ struct Package {
     binaries: Vec<Asset>,
 }
 fn catalog() -> Vec<Package> {
-    serde_json::from_str(include_str!("../models.json")).expect("bundled model catalog")
+    let mut packages: Vec<Package> = serde_json::from_str(include_str!("../models.json")).expect("bundled model catalog");
+    packages.extend(serde_json::from_str::<Vec<Package>>(include_str!("../image-profiles.json")).expect("Canvas profiles"));
+    packages
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -134,7 +136,9 @@ impl Package {
     }
 
     fn confirm_download(&self, bytes: u64) -> Result<()> {
-        let terms = if self.image && self.restricted {
+        let terms = if self.image && self.restricted && !self.id.starts_with("minimax-") {
+            "Check the model-specific license above before downloading. Choose Yes to confirm eligibility and accept its terms."
+        } else if self.image && self.restricted {
             "Review the MiniMax license, including territory and output restrictions and section IV for hosted and commercial use. Choose Yes to confirm eligibility and accept the terms."
         } else if self.restricted {
             "Provider: Deepak Kumar Tiwari, DT Workspace. Tencent is not affiliated with, associated with, sponsoring or endorsing Forge or Studio.\n\n\
@@ -148,7 +152,7 @@ impl Package {
             "Choose Yes to download this optional package."
         };
         let answer = rfd::MessageDialog::new()
-            .set_title(if self.image { "Download Canvas and Forge image model?" } else { "Download optional Forge model?" })
+            .set_title(if self.image { "Download Canvas image model?" } else { "Download optional Forge model?" })
             .set_description(format!(
                 "{} · {bytes} bytes from Hugging Face\n{}\n\n{}\n{}\n\n{terms}",
                 self.title, self.detail, self.license, self.license_url
@@ -448,6 +452,7 @@ pub async fn prepare_models(
             }
         }
         let mut budget = if download { limit } else { 0 };
+        let mut runtime_ready = false;
         for p in plans {
             let mut folder = p.locate(&base, &lib);
             let managed = folder == p.managed(&base,&lib);
@@ -469,6 +474,11 @@ pub async fn prepare_models(
                     p.confirm_download(p.view(&base, &lib)["needed"].as_u64().unwrap())?;
                 }
                 p.check_layout(&folder, install)?;
+            }
+            if p.image && download && !runtime_ready {
+                report("Setting up Canvas Python and Vulkan", "", 0, 0);
+                crate::mcp::setup_canvas()?;
+                runtime_ready = true;
             }
             if lib.verified.remove(&p.id).is_some() {lib.save(&base)?;}
             if split && p.subdir()=="transcription" && folder!=transcription {
