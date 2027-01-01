@@ -1,8 +1,16 @@
-# Veenara Motion 0.4.0 · Windows x64
+# Veenara Motion 0.5.0 · Windows x64
 
-[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.0/Veenara-Motion-0.4.0-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.0) · [Architecture](ARCHITECTURE.md)
+[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.1/Veenara-Motion-0.5.0-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.1) · [Architecture](ARCHITECTURE.md)
 
-**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.9.0, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.9.1, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+
+## History, live clock, thumbnails & analytics · Motion 0.5.0
+
+- **Live timestamp clock & render durations:** Displays elapsed/waiting time and start time during generation, plus recorded durations and finish timestamps in History and shot metadata (legacy clips parse `DGL execution completed in … s` from `.log` files read-only).
+- **FFmpeg video thumbnails:** Automatically generates `320px` JPEG thumbnails (`<id>.jpg`) on completion and lazily backfills existing MP4 clips via `ensure_thumbnail`, served over `http://motion.localhost/<id>.jpg`.
+- **Sorting & grouping:** Sort History by `Newest`, `Oldest`, `Status`, `Longest`, or `Shortest`; group by `Base model`, `LoRA used`, `Resolution`, or `Steps` with per-group counts and average render times.
+- **Generation Analytics modal:** Summarizes measured shots, overall average, average per step, average per video second, OLS `+s per +1s video`, and breakdown tables by resolution, base model, steps, LoRA, and duration delta.
+- **Full History prefill:** Selecting a History item loads its video plus all shot settings and exact native LoRA stack/strengths (in-memory without overwriting saved defaults).
 
 ## Local assistant (MCP) · Motion 0.4.0
 

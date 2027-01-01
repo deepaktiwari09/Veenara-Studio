@@ -2,7 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.0) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.1) · [Motion setup](MOTION.md)
+
+## 1.9.1 · Motion 0.5.0 clock, thumbnails, analytics & history prefill
+
+Ships signed **Veenara Motion 0.5.0**, adding a live generation timestamp/elapsed clock, FFmpeg JPEG thumbnails in History (with lazy backfill for existing clips), History sorting (`Newest`, `Oldest`, `Status`, `Longest`, `Shortest`) and grouping (`Base model`, `LoRA used`, `Resolution`, `Steps`) with per-group average render times, a **Generation Analytics** modal (averages per resolution, base model, steps, LoRA, and `+s per +1s video`), and full shot + native LoRA stack prefill on History selection.
 
 ## 1.9.0 · Tabbed AI models UI and Motion 0.4.0 MCP
 

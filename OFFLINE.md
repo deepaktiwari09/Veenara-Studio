@@ -1,17 +1,17 @@
-# Veenara 1.9.0 · Windows x64
+# Veenara 1.9.1 · Windows x64
 
 The instruments of imagination. Create freely. Work locally. Own your creations.
 
 ## Start here · Windows x64
 
 1. Extract the entire kit to a local drive. Keep the six `.exe.json` manifests beside the editor installers. The Microsoft Edge WebView2 Runtime must already be available for a disconnected installation.
-2. Run `Veenara-Studio-1.9.0-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
-3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1, Worlds 1.0.0, Forge 0.1.0, Canvas 1.4.0 and Motion 0.4.0, one at a time. Skip current installations.
+2. Run `Veenara-Studio-1.9.1-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
+3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1, Worlds 1.0.0, Forge 0.1.0, Canvas 1.4.0 and Motion 0.5.0, one at a time. Skip current installations.
 4. Choose **Offline setup → Check offline setup**. A verified installer alone does not mean the editor has been installed.
 
 Online, use **Applications → Veenara Worlds → Install** directly. Studio retrieves the public installer without a GitHub login. Open Worlds, create the example world and save it. In Film, pin a visit to a location. Studio indexes the saved visits in Library. Review proposed historical changes in Worlds. Worlds MCP is off by default; choose read or edit access in Settings.
 
-## Motion 0.4.0
+## Motion 0.5.0
 
 Motion 0.4.0 adds standalone headless MCP support (`--mcp`, gated in **Studio → Settings → Local assistant (MCP) → Motion · video tools** via `motion-mcp-v1.json`) with a detached `--render-job` worker and cross-process `.cancel` marker support. Motion defaults to **Native Vulkan** (no ComfyUI required) and retains optional **ComfyUI (Advanced)** support. Before disconnecting, open **AI models → Video** (also linked from **Motion models & tools** on the Motion card in **Applications**), accept the MiniMax H3 license terms, and run **Set up Motion** or **Verify Motion files** offline. Models default to `C:\AI-Models\Video\MiniMax-H3` and runtimes (`stable-diffusion.cpp-400a530-windows-vulkan` and `ffmpeg\bin`) default to `C:\AI-Models\Runtimes`. Set `VEENARA_MOTION_ROOT` to override the root. Native Vulkan jobs share Studio's engine queue under **Motion H3**.
 
