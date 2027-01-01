@@ -1,12 +1,19 @@
-# Veenara Motion 0.3.0 · Windows x64
+# Veenara Motion 0.4.0 · Windows x64
 
-[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.8.2/Veenara-Motion-0.3.0-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.8.2) · [Architecture](ARCHITECTURE.md)
+[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.0/Veenara-Motion-0.4.0-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.0) · [Architecture](ARCHITECTURE.md)
 
-**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.8.2, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.9.0, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+
+## Local assistant (MCP) · Motion 0.4.0
+
+Enable **Studio → Settings → Local assistant (MCP) → Motion · video tools** (`Off` by default, `Read only`, or `Read and edit`). Studio delegates `motion.*` requests to `veenara-motion.exe --mcp`, gated by `%LOCALAPPDATA%\OpenSchooler\Veenara\motion-mcp-v1.json` (fail-closed on every call). Older Motion builds (< `0.4.0`) remain disabled in Studio Settings.
+
+- **Read tools:** `motion.capabilities`, `motion.list_jobs`, `motion.get_job` (includes trailing `.log` output), `motion.list_loras`.
+- **Edit tools:** `motion.generate_video` (spawns a detached headless `--render-job <id>` worker that runs through Studio's `Motion H3` queue slot; pass `adapters` from `motion.list_loras` to apply LoRAs), `motion.cancel_job` (cross-process `.cancel` marker, idempotent for terminal native jobs).
 
 ## Native Vulkan (default)
 
-Native Vulkan runs locally using `stable-diffusion.cpp` (`400a530`), FFmpeg `9.1` and MiniMax H3 GGUF/VAE weights. Manage setup in **Studio → AI models → Motion models & tools** (also reachable from the Motion card in **Applications**):
+Native Vulkan runs locally using `stable-diffusion.cpp` (`400a530`), FFmpeg `9.1` and MiniMax H3 GGUF/VAE weights. Manage setup in **Studio → AI models → Video** (also reachable from **Motion models & tools** on the Motion card in **Applications**):
 
 - **Refresh file list** performs a quick local inventory check by file size.
 - **Verify Motion files** checks SHA-256 hashes offline without downloading.

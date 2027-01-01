@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useId, useState } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { ChevronRight, Download, RefreshCw, Search } from "lucide-react";
 import "./adapters.css";
@@ -319,9 +319,18 @@ function Browser(props: BrowseProps) {
   );
 }
 
-export function Adapters() {
+export function Adapters({
+  embedded = false,
+  active: isActive = true,
+  refreshSignal = 0,
+}: {
+  embedded?: boolean;
+  active?: boolean;
+  refreshSignal?: number;
+}) {
   const uid = useId();
   const [open, setOpen] = useState<boolean>();
+  const [activated, setActivated] = useState(false);
   const [model, setModel] = useState<Model>("h3");
   const [library, setLibrary] = useState<Library>();
   const [selection, setSelection] = useState<Selection>();
@@ -333,7 +342,19 @@ export function Adapters() {
   const [refresh, setRefresh] = useState(0);
   const [inventoryVersion, setInventoryVersion] = useState(0);
   const [jobs, setJobs] = useState<Transfer[]>([]);
-  const enabled = open !== undefined;
+  const lastRefreshSignal = useRef(refreshSignal);
+
+  useEffect(() => {
+    if (embedded && isActive) setActivated(true);
+  }, [embedded, isActive]);
+
+  const enabled = embedded ? activated : open !== undefined;
+
+  useEffect(() => {
+    if (refreshSignal === lastRefreshSignal.current) return;
+    lastRefreshSignal.current = refreshSignal;
+    if (enabled && !draft && !saving) setRefresh((n) => n + 1);
+  }, [refreshSignal, enabled, draft, saving]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -347,11 +368,11 @@ export function Adapters() {
   }, [enabled, refresh, inventoryVersion]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || (embedded && !isActive)) return;
     const reloadLibrary = () => setInventoryVersion((v) => v + 1);
     window.addEventListener("focus", reloadLibrary);
     return () => window.removeEventListener("focus", reloadLibrary);
-  }, [enabled]);
+  }, [enabled, embedded, isActive]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -408,14 +429,24 @@ export function Adapters() {
   const pending = jobs.filter((j) => !j.error && active(j.status)).length;
 
   return (
-    <section className="adapters">
-      <h2>
-        <button type="button" aria-expanded={!!open} aria-controls={uid} onClick={() => setOpen(!open)}>
-          <ChevronRight aria-hidden="true" size={20} /> LoRA adapters
-          {pending > 0 && <small>{pending} downloading</small>}
-        </button>
-      </h2>
-      <div id={uid} hidden={!open}>
+    <section className={embedded ? "adapters adapters-embedded" : "adapters"}>
+      {embedded ? (
+        <div className="adapter-head">
+          <div>
+            <h2>Image LoRAs (Canvas)</h2>
+            <small>Applies to MiniMax H3 Image and other Canvas image models — not MiniMax H3 video.</small>
+          </div>
+          {pending > 0 && <span className="status-chip">{pending} downloading</span>}
+        </div>
+      ) : (
+        <h2>
+          <button type="button" aria-expanded={!!open} aria-controls={uid} onClick={() => setOpen(!open)}>
+            <ChevronRight aria-hidden="true" size={20} /> LoRA adapters
+            {pending > 0 && <small>{pending} downloading</small>}
+          </button>
+        </h2>
+      )}
+      <div id={uid} hidden={!embedded && !open}>
         <div className="adapter-line">
           <div className="adapter-grow">
             <label htmlFor={`${uid}-model`}>Target model</label>

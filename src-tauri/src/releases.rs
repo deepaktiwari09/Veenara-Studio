@@ -101,6 +101,7 @@ impl Package {
             "motion" if version == Version::new(0, 2, 0) => "download/v1.8.0".into(),
             "motion" if version == Version::new(0, 2, 1) => "download/v1.8.1".into(),
             "motion" if version == Version::new(0, 3, 0) => "download/v1.8.2".into(),
+            "motion" if version == Version::new(0, 4, 0) => "download/v1.9.0".into(),
             _ if p.mirrored() => "latest/download".into(),
             _ => format!("download/v{version}"),
         };
@@ -508,7 +509,7 @@ mod tests {
         let (_, pkg) = catalog(motion, dir.path()).unwrap().pop_last().unwrap();
         assert!(pkg.validate(&PRODUCTS[4]).is_err());
         let release = Release {
-            tag_name: "v1.8.2".into(),
+            tag_name: "v1.9.0".into(),
             prerelease: false,
             draft: false,
             assets: vec![Asset {
@@ -519,7 +520,7 @@ mod tests {
         };
         assert_eq!(
             check_release(&client().unwrap(), motion, dir.path(), &release).unwrap(),
-            "Veenara Motion v0.3.0"
+            "Veenara Motion v0.4.0"
         );
         assert!(dir.path().join(format!("{}.json", pkg.file)).is_file());
     }

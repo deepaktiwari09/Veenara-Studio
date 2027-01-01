@@ -33,6 +33,12 @@ fn standalone_exe(product: &crate::Product) -> Option<PathBuf> {
             return Some(PathBuf::from(exe));
         }
     }
+    #[cfg(test)]
+    if product.id == "motion" {
+        if let Some(exe) = std::env::var_os("VEENARA_MOTION_TEST_EXE") {
+            return Some(PathBuf::from(exe));
+        }
+    }
     let (name, exe) = product.editions[0];
     crate::registered(name)
         .into_iter()
@@ -40,6 +46,7 @@ fn standalone_exe(product: &crate::Product) -> Option<PathBuf> {
             let version = semver::Version::parse(&v?).ok()?;
             let path = dir.join(exe);
             ((product.id != "worlds" || version >= semver::Version::new(0, 14, 0))
+                && (product.id != "motion" || version >= semver::Version::new(0, 4, 0))
                 && path.is_file() && local::plain(&path))
                 .then_some(path)
         })
@@ -74,7 +81,7 @@ pub async fn canvas_adapters(name: String, args: Value) -> Result<Value, String>
 
 fn standalone_access(root: &Path, id: &str, change: Option<&str>) -> Result<String> {
     let path = match id {
-        "worlds" | "forge" => root.join(format!("{id}-mcp-v1.json")),
+        "worlds" | "forge" | "motion" => root.join(format!("{id}-mcp-v1.json")),
         "canvas" => {
             let home = std::env::var_os("VEENARA_CANVAS_HOME")
                 .map(PathBuf::from)
@@ -308,6 +315,8 @@ fn connection_state(
             "forgeInstalled": standalone_exe(&PRODUCTS[3]).is_some(),
             "canvas": standalone_access(&root, "canvas", None).unwrap_or_else(|_| "off".into()),
             "canvasInstalled": standalone_exe(&PRODUCTS[4]).is_some(),
+            "motion": standalone_access(&root, "motion", None).unwrap_or_else(|_| "off".into()),
+            "motionInstalled": standalone_exe(&PRODUCTS[5]).is_some(),
             "film":p.film,"projects":p.projects,"background":p.background,
             "sound":access.as_ref().copied().unwrap_or(false),"warning":access.err().map(|e|e.to_string()),
             "filmStatus":status(film),"soundStatus":status(sound),"config":serde_json::to_string_pretty(&config)?
@@ -503,7 +512,7 @@ fn dispatch(msg: Value) -> Option<Value> {
                 .as_str()
                 .filter(|v| ["2024-11-05", "2025-03-26", "2025-06-18"].contains(v))
                 .unwrap_or("2025-11-25");
-            json!({"protocolVersion":version,"serverInfo":{"name":"veenara-studio","version":env!("CARGO_PKG_VERSION")},"capabilities":{"tools":{}},"instructions":"Use film.list_projects then film.open_project before project tools. Sound jobs follow the editor's approval settings. Poll audio.get_job_status."})
+            json!({"protocolVersion":version,"serverInfo":{"name":"veenara-studio","version":env!("CARGO_PKG_VERSION")},"capabilities":{"tools":{}},"instructions":"Use film.list_projects then film.open_project before project tools. Sound jobs follow the editor's approval settings. Poll audio.get_job_status or motion.get_job."})
         }
         "ping" => json!({}),
         m @ ("tools/list" | "tools/call") => match tools(m, params) {
@@ -632,6 +641,33 @@ mod tests {
         fs::write(dir.path().join("forge-mcp-v1.json"), b"true")?;
         assert!(access(None).is_err());
         assert_eq!(standalone_access(dir.path(), "worlds", None)?, "edit");
+        Ok(())
+    }
+    #[test]
+    fn motion_permissions_are_independent_and_fail_closed() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let access = |mode| standalone_access(dir.path(), "motion", mode);
+        assert_eq!(access(None)?, "off");
+        standalone_access(dir.path(), "worlds", Some("edit"))?;
+        standalone_access(dir.path(), "forge", Some("read"))?;
+        let canvas_before = if std::env::var_os("VEENARA_CANVAS_HOME").is_none() {
+            Some(standalone_access(dir.path(), "canvas", Some("read"))?)
+        } else {
+            None
+        };
+        assert_eq!(access(None)?, "off");
+        for mode in ["read", "edit", "off"] {
+            access(Some(mode))?;
+            assert_eq!(access(None)?, mode);
+        }
+        assert!(access(Some("admin")).is_err());
+        fs::write(dir.path().join("motion-mcp-v1.json"), b"true")?;
+        assert!(access(None).is_err());
+        assert_eq!(standalone_access(dir.path(), "worlds", None)?, "edit");
+        assert_eq!(standalone_access(dir.path(), "forge", None)?, "read");
+        if let Some(before) = canvas_before {
+            assert_eq!(standalone_access(dir.path(), "canvas", None)?, before);
+        }
         Ok(())
     }
     #[test]

@@ -2,7 +2,13 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.8.2) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.0) · [Motion setup](MOTION.md)
+
+## 1.9.0 · Tabbed AI models UI and Motion 0.4.0 MCP
+
+Reorganizes **AI models** into seven accessible tabs (`Overview`, `Video`, `Image`, `Audio`, `3D`, `LoRAs`, `Runtimes`) with a compact hardware strip, search and status filters, deduplicated runtime/terms banners, **Profile** scoped to `Audio`, human-readable `GiB`/`MiB` sizes in **Video**, read-only Motion LoRA discovery alongside **Image LoRAs (Canvas)**, copyable storage paths, a contextual bottom action bar that hides when idle and empty, and direct deep links from **Applications** cards.
+
+Ships signed **Veenara Motion 0.4.0** with standalone headless MCP (`--mcp`) and detached `--render-job` worker support, plus **Settings → Local assistant (MCP) → Motion · video tools** (`Off` / `Read only` / `Read and edit`, stored in `%LOCALAPPDATA%\OpenSchooler\Veenara\motion-mcp-v1.json`, fail-closed on every call, gated to Motion `>= 0.4.0`). See [MOTION.md](MOTION.md) for tool names and setup details.
 
 ## 1.8.2 · Motion 0.3.0 in-app player, LoRAs and generation controls
 

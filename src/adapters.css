@@ -6,6 +6,24 @@
   background: white;
   overflow-wrap: anywhere;
 }
+.adapters-embedded {
+  margin-block: 0;
+}
+.adapter-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e6e6ef;
+}
+.adapter-head h2 {
+  font-size: 1.1rem;
+}
+.adapter-head small {
+  margin-top: 0.15rem;
+}
 .adapters h2 button {
   width: 100%;
   padding: 0.25rem 0;

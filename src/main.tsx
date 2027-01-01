@@ -23,7 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { version } from "../package.json";
-import { Models } from "./Models";
+import { Models, type ModelsTab } from "./Models";
 import motionIcon from "./motion.svg";
 import { Library } from "./Library";
 import { useStudioHelp } from "./Help";
@@ -308,7 +308,7 @@ function Studio() {
     window.scrollTo(0, 0);
   }, [page]);
   const about = useRef<HTMLDialogElement>(null);
-  const motionPanel = useRef<HTMLDetailsElement>(null);
+  const [modelsTab, setModelsTab] = useState<ModelsTab>("Overview");
   const help = useStudioHelp(page);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState<string | null>("scan");
@@ -516,7 +516,8 @@ function Studio() {
         setBusy={setBusy}
       />
       <Models
-        motionPanel={motionPanel}
+        tab={modelsTab}
+        setTab={setModelsTab}
         active={page === "AI models" || page === "Settings"}
         help={help.icon(page)}
         goSetup={() => {
@@ -691,21 +692,18 @@ function Studio() {
                   )}
                   {id === "canvas" && <>
                     <p>Set up image models and browse LoRAs from Hugging Face and Civitai Red.</p>
-                    <button type="button" onClick={() => navigate("AI models")}>
+                    <button type="button" onClick={() => {
+                      setModelsTab("Image");
+                      navigate("AI models");
+                    }}>
                       <Boxes size={16} /> Canvas model setup
                     </button>
                   </>}
                   {id === "motion" && <>
                     <p>Generate video from text, animate an image or use a video reference. Native Vulkan runs locally without ComfyUI.</p>
                     <button type="button" onClick={() => {
+                      setModelsTab("Video");
                       navigate("AI models");
-                      requestAnimationFrame(() => {
-                        const panel = motionPanel.current;
-                        if (!panel) return;
-                        panel.open = true;
-                        panel.querySelector("summary")?.focus();
-                        panel.scrollIntoView({ block: "start" });
-                      });
                     }}>
                       <Boxes size={16} /> Motion models &amp; tools
                     </button>

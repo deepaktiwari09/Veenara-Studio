@@ -9,6 +9,8 @@ type State = {
   forgeInstalled: boolean;
   canvas: string;
   canvasInstalled: boolean;
+  motion: string;
+  motionInstalled: boolean;
   film: boolean;
   projects: boolean;
   sound: boolean;
@@ -157,6 +159,28 @@ export function Connections({ busy }: { busy: boolean }) {
               disabled={pending || busy || (!data.canvasInstalled && data.canvas === "off")}
               value={data.canvas}
               onChange={(e) => refresh("canvas:" + e.target.value, true)}
+            >
+              <option value="off">Off</option>
+              <option value="read">Read only</option>
+              <option value="edit">Read and edit</option>
+            </select>
+          </label>
+          <label htmlFor="motion-access">
+            <span>
+              <span id="motion-access-name">Motion · video tools</span>
+              <small id="motion-access-hint">
+                {data.motionInstalled
+                  ? "Read includes capabilities, jobs, logs, output paths and installed video LoRAs. Edit also allows starting and canceling native H3 video jobs with Motion closed."
+                  : "Install Motion 0.4.0 or later to connect."}
+              </small>
+            </span>
+            <select
+              id="motion-access"
+              aria-labelledby="motion-access-name"
+              aria-describedby="motion-access-hint"
+              disabled={pending || busy || (!data.motionInstalled && data.motion === "off")}
+              value={data.motion}
+              onChange={(e) => refresh("motion:" + e.target.value, true)}
             >
               <option value="off">Off</option>
               <option value="read">Read only</option>

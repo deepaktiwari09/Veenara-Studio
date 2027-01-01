@@ -229,6 +229,7 @@ fn main() {
             manage::windows_apps,
             models::model_inventory,
             motion::motion_readiness,
+            motion::list_motion_loras,
             motion_setup::motion_setup,
             motion_setup::stop_motion_setup,
             mcp::canvas_adapters,
