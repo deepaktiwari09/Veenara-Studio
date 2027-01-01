@@ -1,8 +1,14 @@
-# Veenara Motion 0.6.0 · Windows x64
+# Veenara Motion 0.6.1 · Windows x64
 
-[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.2/Veenara-Motion-0.6.0-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.2) · [Architecture](ARCHITECTURE.md)
+[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.3/Veenara-Motion-0.6.1-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.3) · [Architecture](ARCHITECTURE.md)
 
-**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.9.2, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.9.3, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+
+## Packed W3 / W5 / W6 model support · Motion 0.6.1
+
+- Adds native Vulkan and CPU support for ComfyUI-packed **`w3a8_int8`**, **`w5a8_int8`**, and **`w6a8_int8`** H3 checkpoints (such as `10Eros_Max_8stepTurbo_v1.0_ref2va_w3_Micro.safetensors`) via the side-by-side `stable-diffusion.cpp-400a530-wxa8-windows-vulkan` runtime (`sd-400a530-wxa8-bin-win-vulkan-x64.zip`, with `wxa8-400a530.patch` included).
+- Upstream `stable-diffusion.cpp-400a530-windows-vulkan` remains untouched for Canvas and Forge compatibility. Run **Studio → AI models → Video → Set up Motion** (or **Verify Motion files**) to install and SHA-256-verify both runtimes automatically.
+- If only the upstream `400a530` runtime is present, Motion rejects packed W3/W5/W6 checkpoints before queueing with a clear message telling you to install the `wxa8` runtime or choose Default Q6_K.
 
 ## Projects, models and Canvas images · Motion 0.6.0
 

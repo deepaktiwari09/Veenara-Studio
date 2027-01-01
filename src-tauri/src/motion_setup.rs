@@ -24,6 +24,9 @@ const SD: &str = "stable-diffusion.cpp-400a530-windows-vulkan";
 // Canvas setup-canvas.ps1: SHA256 of sorted (filename || raw SHA256) pairs.
 const SD_HASH: &str = "e4c115cdfe16dcd2a7537fa598b7124225de9c6d91a43dfda424b4ecb6ddf962";
 const SD_BYTES: u64 = 61_387_776;
+const SD_WXA8: &str = "stable-diffusion.cpp-400a530-wxa8-windows-vulkan";
+const SD_WXA8_HASH: &str = "bb58741b9a399d490f23c0a3375c5179004cf3e25de55ea970ac02122b8d151d";
+const SD_WXA8_BYTES: u64 = 60_472_320;
 
 #[derive(Clone, Copy)]
 struct Asset {
@@ -71,6 +74,9 @@ const MODELS: [Asset; 5] = [
 const SD_ZIP: Asset = Asset::new(
     "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/sd-master-400a530-bin-win-vulkan-x64.zip",
     23999917, "8deed846e8ca3d3aff009f64bbde37b23719b9484e8fd091382640bfecce694a");
+const SD_WXA8_ZIP: Asset = Asset::new(
+    "https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.3/sd-400a530-wxa8-bin-win-vulkan-x64.zip",
+    23249794, "445638b7852c296aa030e38e7c49ae49d9ce2ee97106c3fb268bd2423a4d5c57");
 const FF_ZIP: Asset = Asset::new(
     "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip",
     119467219,
@@ -310,7 +316,13 @@ fn download(dir: &Path, a: Asset, channel: &Channel<Value>) -> Result<()> {
     publish(&part, &dest, channel)
 }
 
-fn sd_ready(dir: &Path, deep: bool, channel: &Channel<Value>) -> Result<bool> {
+fn sd_ready(
+    dir: &Path,
+    expected_bytes: u64,
+    expected_hash: &str,
+    deep: bool,
+    channel: &Channel<Value>,
+) -> Result<bool> {
     if !dir.is_dir() || !plain(&dir.join("sd-cli.exe")) {
         return Ok(false);
     }
@@ -330,7 +342,7 @@ fn sd_ready(dir: &Path, deep: bool, channel: &Channel<Value>) -> Result<bool> {
             files.push(path);
         }
     }
-    if bytes != SD_BYTES || files.len() != 14 {
+    if bytes != expected_bytes || files.len() != 14 {
         return Ok(false);
     }
     if !deep {
@@ -343,7 +355,7 @@ fn sd_ready(dir: &Path, deep: bool, channel: &Channel<Value>) -> Result<bool> {
         hash.update(name.as_bytes());
         hash.update(digest(&mut File::open(&path)?, &name, channel)?.as_ref());
     }
-    Ok(hex(hash.finish()) == SD_HASH)
+    Ok(hex(hash.finish()) == expected_hash)
 }
 
 fn unpack(root: &Path, archive: Asset, stage: &Path, channel: &Channel<Value>) -> Result<()> {
@@ -363,7 +375,7 @@ fn unpack(root: &Path, archive: Asset, stage: &Path, channel: &Channel<Value>) -
             .file_name()
             .context("Missing runtime filename")?
             .to_string_lossy();
-        let target = if archive.name() == SD_ZIP.name() {
+        let target = if archive.name() == SD_ZIP.name() || archive.name() == SD_WXA8_ZIP.name() {
             if path.components().count() != 1 {
                 continue;
             }
@@ -451,19 +463,30 @@ fn run(action: &str, channel: &Channel<Value>) -> Result<Value> {
         files.push(json!({"name":a.name(),"size":a.size,"ready":ready}));
     }
     let runtimes = folder(&root, "Runtimes", setup)?;
-    let sd = folder(&root, &format!("Runtimes/{SD}"), false)?;
-    let mut ready = sd_ready(&sd, deep, channel)?;
-    if setup && !ready {
-        let stage = tempfile::tempdir_in(runtimes)?;
-        unpack(&root, SD_ZIP, stage.path(), channel)?;
-        ensure!(
-            sd_ready(stage.path(), true, channel)?,
-            "Vulkan runtime verification failed"
-        );
-        publish(stage.path(), &sd, channel)?;
-        ready = true;
+    for (dir_name, label, expected_bytes, expected_hash, zip) in [
+        (SD, "sd-cli.exe", SD_BYTES, SD_HASH, SD_ZIP),
+        (
+            SD_WXA8,
+            "sd-cli.exe (W3/W5/W6)",
+            SD_WXA8_BYTES,
+            SD_WXA8_HASH,
+            SD_WXA8_ZIP,
+        ),
+    ] {
+        let sd = folder(&root, &format!("Runtimes/{dir_name}"), false)?;
+        let mut ready = sd_ready(&sd, expected_bytes, expected_hash, deep, channel)?;
+        if setup && !ready {
+            let stage = tempfile::tempdir_in(&runtimes)?;
+            unpack(&root, zip, stage.path(), channel)?;
+            ensure!(
+                sd_ready(stage.path(), expected_bytes, expected_hash, true, channel)?,
+                "Vulkan runtime verification failed ({dir_name})"
+            );
+            publish(stage.path(), &sd, channel)?;
+            ready = true;
+        }
+        files.push(json!({"name":label,"size":expected_bytes,"ready":ready}));
     }
-    files.push(json!({"name":"sd-cli.exe","size":SD_BYTES,"ready":ready}));
     folder(&root, "Runtimes/ffmpeg", setup)?;
     let bin = folder(&root, "Runtimes/ffmpeg/bin", false)?;
     let mut status = ff_status(&bin, deep, channel)?;

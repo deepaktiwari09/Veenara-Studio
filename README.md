@@ -2,7 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.2) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.3) · [Motion setup](MOTION.md)
+
+## 1.9.3 · Motion 0.6.1 & native W3/W5/W6 H3 quantization
+
+Ships signed **Veenara Motion 0.6.1** and the side-by-side `stable-diffusion.cpp-400a530-wxa8-windows-vulkan` runtime (`sd-400a530-wxa8-bin-win-vulkan-x64.zip`, with `wxa8-400a530.patch` source diff), adding native Vulkan + CPU support for ComfyUI-packed **`w3a8_int8`**, **`w5a8_int8`**, and **`w6a8_int8`** H3 checkpoints (such as `10Eros_Max_8stepTurbo_v1.0_ref2va_w3_Micro.safetensors`) while keeping upstream `400a530` untouched for Canvas and Forge.
 
 ## 1.9.2 · Shared AI upscaling and project folders
 
