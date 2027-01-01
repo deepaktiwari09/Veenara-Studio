@@ -2,6 +2,8 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge and Canvas](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Veenara Motion 0.1.0 — standalone video generator](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/motion-v0.1.0) · [Motion setup](MOTION.md)
+
 ## 1.7.3 · Canvas FineView v2, sampling controls and large seeds
 
 Install Studio 1.7.3, then choose **Applications → Canvas → Install** or **Update** for Canvas 1.4.0. Select the local FineView v2 checkpoint under MiniMax H3, add optional negative prompts, tune per-model `Steps` and `CFG scale` with defaults, and use exact integer seeds up to `9,007,199,254,740,991`. Scroll to zoom, drag to pan and press **I** for viewer shortcuts. Left-click a History item to reveal **Delete** and restore it from **History → Trash**. Follow the [setup guide](OFFLINE.md#canvas-140) for prerequisites, manual LoRAs and offline use.

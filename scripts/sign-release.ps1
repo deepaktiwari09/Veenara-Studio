@@ -6,8 +6,8 @@ param(
 # Publisher only. Never ship the private signing key with the launcher.
 $ErrorActionPreference = 'Stop'
 $file = Get-Item -LiteralPath $Installer
-if ($file.Name -cnotmatch '^Veenara-(Film|Sound|Worlds|Forge|Canvas)-(\d+\.\d+\.\d+)-Windows-x64\.exe$') {
-    throw 'Expected a Veenara Film, Sound, Worlds, Forge or Canvas release installer'
+if ($file.Name -cnotmatch '^Veenara-(Film|Sound|Worlds|Forge|Canvas|Motion)-(\d+\.\d+\.\d+)-Windows-x64\.exe$') {
+    throw 'Expected a Veenara Film, Sound, Worlds, Forge, Canvas or Motion release installer'
 }
 $keyName = 'OpenSchooler.Veenara.Release.v1'
 $public = Join-Path $PSScriptRoot '..\src-tauri\releases\publisher.bin'
