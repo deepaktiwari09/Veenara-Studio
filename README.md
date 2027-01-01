@@ -2,7 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.8.0) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.8.1) · [Motion setup](MOTION.md)
+
+## 1.8.1 · Motion 0.2.1 Windows record-save race fix
+
+Ships signed **Veenara Motion 0.2.1**, fixing a Windows `failed to persist temporary file: Access is denied. (os error 5)` race when saving job JSON records concurrently with status polling or external file readers, plus an updated six-editor offline kit.
 
 ## 1.8.0 · Native Motion models & tools
 
