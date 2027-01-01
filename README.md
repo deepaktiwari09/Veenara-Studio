@@ -2,7 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.4) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.5) · [Motion setup](MOTION.md)
+
+## 1.9.5 · Motion 0.6.2 (25 s clips & Extend)
+
+Ships signed **Veenara Motion 0.6.2**, raising Native H3 duration up to **`600` frames (`25.00 s`)** at `24 fps` and adding **Extend…** to extract a clip's exact last frame, generate the next segment with a new prompt, and save the full combined video as a new chainable entry in History.
 
 ## 1.9.4 · Canvas 1.5.1 dynamic base models
 

@@ -1,15 +1,19 @@
-# Veenara 1.9.4 · Windows x64
+# Veenara 1.9.5 · Windows x64
 
 The instruments of imagination. Create freely. Work locally. Own your creations.
 
 ## Start here · Windows x64
 
 1. Extract the entire kit to a local drive. Keep the six `.exe.json` manifests beside the editor installers. The Microsoft Edge WebView2 Runtime must already be available for a disconnected installation.
-2. Run `Veenara-Studio-1.9.4-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
-3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1, Worlds 1.0.0, Forge 0.1.0, Canvas 1.5.1 and Motion 0.6.1, one at a time. Skip current installations.
+2. Run `Veenara-Studio-1.9.5-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
+3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1, Worlds 1.0.0, Forge 0.1.0, Canvas 1.5.1 and Motion 0.6.2, one at a time. Skip current installations.
 4. Choose **Offline setup → Check offline setup**. A verified installer alone does not mean the editor has been installed.
 
 Online, use **Applications → Veenara Worlds → Install** directly. Studio retrieves the public installer without a GitHub login. Open Worlds, create the example world and save it. In Film, pin a visit to a location. Studio indexes the saved visits in Library. Review proposed historical changes in Worlds. Worlds MCP is off by default; choose read or edit access in Settings.
+
+## Motion 0.6.2
+
+Raises Native H3 max clip duration to **`600` frames (`25.00 s`)** at `24 fps` (including MCP `maxFrames`) and adds **Extend…** to extract the exact last frame of any completed clip, generate the next segment with a new prompt, trim the seam frame, and save the combined full video as a new chainable History entry (with `48 kHz` stereo AAC audio). AI Video Upscale remains capped at `300` frames (`12.5 s`).
 
 ## Motion 0.6.1
 

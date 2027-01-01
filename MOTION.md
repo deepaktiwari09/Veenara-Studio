@@ -1,8 +1,14 @@
-# Veenara Motion 0.6.1 · Windows x64
+# Veenara Motion 0.6.2 · Windows x64
 
-[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.3/Veenara-Motion-0.6.1-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.3) · [Architecture](ARCHITECTURE.md)
+[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.5/Veenara-Motion-0.6.2-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.5) · [Architecture](ARCHITECTURE.md)
 
-**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.9.3, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.9.5, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+
+## 25-second native duration & Extend · Motion 0.6.2
+
+- **25-second clips (`600` frames):** Native H3 generation, validation, duration picker, and MCP (`motion.generate_video` / capabilities) now support up to **`600` frames (`25.00 s` exact)** at `24 fps` on the `17k + 5` grid (e.g. `10Eros` W3 Micro at `480p` uses ~`17.1 GiB` inside the `18 GiB` budget; `Q6_K` at `480p` `600` frames exceeds `20 GiB` VRAM).
+- **Extend & combine:** Click **Extend…** on any completed clip in History to extract its exact last frame, generate the next segment (up to `25.00 s`) with a new prompt, trim the duplicate boundary frame, normalize audio to `48 kHz` stereo AAC (synthesizing silence for silent clips), and save the **full combined video** as a new History entry (chainable across multiple extends). Source clips stay untouched and are protected from deletion while an extend is active.
+- AI Video Upscale currently remains capped at `300` frames (`12.5 s`).
 
 ## Packed W3 / W5 / W6 model support · Motion 0.6.1
 
@@ -67,7 +73,7 @@ Prompt tags are restricted to matching `<Picture n>` tags in **References** and 
 Native limits and behavior:
 
 - **Resolution:** up to `800 × 480` landscape or `480 × 800` portrait (read-only in Native mode; use **⇄** to swap).
-- **Duration:** `107`–`192` frames following `17k + 5` at 24 fps (`107`, `124`, `141`, `158`, `175` or `192` frames; about 4.46–8.00 s). The initial setting is `124` frames (about 5.17 s).
+- **Duration:** `107`–`600` frames following `17k + 5` at 24 fps (`107`–`600` frames; about 4.46–25.00 s). The initial setting is `124` frames (about 5.17 s).
 - **Sampling & seed:** fixed at `4` steps, CFG `1`, Euler sampler and a 31-bit nonnegative integer seed (`0`–`2,147,483,647`). Optional LoRAs are not used in Native mode.
 - **Memory & queue:** preflight requires at least `20 GiB` available physical RAM (and stops if free RAM stays below `2 GiB` for 3 seconds). Native jobs share Studio's engine queue under **`Motion H3`**, one heavy job at a time across participating apps. Up to 16 active or queued native shots can be held at once. Both queued and running native jobs can be canceled from Motion.
 - **Outputs:** `ffmpeg` encodes validated H.264 MP4 (`yuv420p`, 24 fps, `+faststart`) with stereo AAC audio (192 kbps) and writes a `.log` file beside the clip. **Open video** launches the system player; **Show in folder** locates your clip for import into Film. Motion keeps MP4s and JSON recipes, including prompts and source paths, under `%LOCALAPPDATA%\com.openschooler.veenara.motion\Clips`. Keep original input files available for reuse.
