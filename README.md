@@ -2,7 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.8.1) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.8.2) · [Motion setup](MOTION.md)
+
+## 1.8.2 · Motion 0.3.0 in-app player, LoRAs and generation controls
+
+Ships signed **Veenara Motion 0.3.0**, adding an integrated MP4 video player with built-in transport controls (`motion://` Range streaming), manual + Hugging Face / Civitai Red LoRA management (`C:\AI-Models\LoRA\MiniMax-H3-Video` plus existing ComfyUI H3 video LoRAs), `144p–768p` H3-aligned resolution & aspect-ratio presets, and Steps / CFG controls.
 
 ## 1.8.1 · Motion 0.2.1 Windows record-save race fix
 
