@@ -28,7 +28,7 @@ const run = (expected) => {
 try {
   fs.mkdirSync(source);
   const files = fs.readdirSync(kit);
-  const optional = ["Worlds", "Forge", "Canvas"].filter((app) =>
+  const optional = ["Worlds", "Forge", "Canvas", "Motion"].filter((app) =>
     files.some((f) => f.startsWith(`Veenara-${app}-`)),
   );
   const packages = ["Film", "Sound", ...optional].map((app) => {
@@ -47,15 +47,14 @@ try {
       fs.copyFileSync(path.join(kit, f), path.join(source, f));
     return manifest;
   });
-  const canvas = packages.find((p) => p.file.startsWith("Veenara-Canvas-"));
-  if (canvas) {
-    const file = path.join(source, canvas.file);
+  for (const pkg of packages.filter((p) => /^Veenara-(Canvas|Motion)-/.test(p.file))) {
+    const file = path.join(source, pkg.file);
     fs.unlinkSync(file);
     run(1);
-    fs.copyFileSync(path.join(kit, canvas.file), file);
+    fs.copyFileSync(path.join(kit, pkg.file), file);
     fs.unlinkSync(`${file}.json`);
     run(1);
-    fs.copyFileSync(path.join(kit, `${canvas.file}.json`), `${file}.json`);
+    fs.copyFileSync(path.join(kit, `${pkg.file}.json`), `${file}.json`);
   }
   const sound = packages[1].file;
   const binary = path.join(source, sound);
@@ -75,6 +74,16 @@ try {
     [],
   );
   fs.copyFileSync(path.join(kit, sound), binary);
+  const motion = packages.find((p) => p.file.startsWith("Veenara-Motion-"));
+  if (motion) {
+    const pair = [motion.file, `${motion.file}.json`];
+    for (const f of pair) fs.renameSync(path.join(source, f), path.join(tmp, f));
+    run(0);
+    for (const f of pair) {
+      assert.ok(!fs.existsSync(path.join(cache, f)));
+      fs.renameSync(path.join(tmp, f), path.join(source, f));
+    }
+  }
   run(0);
   const film = path.join(cache, packages[0].file);
   const before = fs.statSync(film).ino;

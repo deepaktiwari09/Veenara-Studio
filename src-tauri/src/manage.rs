@@ -556,7 +556,11 @@ mod tests {
     fn mirrored_editors_offer_signed_seeds_without_a_cached_release() {
         let dir = tempfile::tempdir().unwrap();
         std::fs::write(dir.path().join("film.json"), include_bytes!("../releases/film.json")).unwrap();
-        for (product, version) in [(&PRODUCTS[3], "0.1.0"), (&PRODUCTS[4], "1.4.0")] {
+        for (product, version) in [
+            (&PRODUCTS[3], "0.1.0"),
+            (&PRODUCTS[4], "1.4.0"),
+            (&PRODUCTS[5], "0.1.1"),
+        ] {
             let catalog = releases::catalog(product, dir.path()).unwrap();
             let available = options(&State::Missing, &catalog, dir.path());
             assert_eq!(available.latest.as_deref(), Some(version));
@@ -564,6 +568,32 @@ mod tests {
                        [Action::Install, Action::Download]);
             assert!(available.plans.iter().all(|plan| plan.version == version && !plan.cached));
         }
+    }
+
+    #[test]
+    fn motion_updates_legacy_installs_and_repairs_the_signed_version() {
+        let dir = tempfile::tempdir().unwrap();
+        let catalog = releases::catalog(&PRODUCTS[5], dir.path()).unwrap();
+        let actions = |version| {
+            let installed = State::Managed {
+                version,
+                folder: dir.path().into(),
+                can_remove: true,
+            };
+            options(&installed, &catalog, dir.path())
+                .plans
+                .into_iter()
+                .map(|plan| plan.action)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            actions(Version::new(0, 1, 0)),
+            [Action::Update, Action::Uninstall, Action::Download]
+        );
+        assert_eq!(
+            actions(Version::new(0, 1, 1)),
+            [Action::Repair, Action::Uninstall, Action::Download]
+        );
     }
 
     #[test]

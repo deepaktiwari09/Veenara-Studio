@@ -16,12 +16,21 @@ function guide(title: string, keywords: string, ...steps: string[]): Guide {
 export const topics: Record<Section, Guide[]> = {
   Applications: [
     guide(
-      "Open Film, Sound, Worlds, Forge or Canvas",
+      "Open Film, Sound, Worlds, Forge, Canvas or Motion",
       "launch start video audio editing",
       "Choose Worlds for places, people and history. Choose Film for storyboards, animation and video. Choose Sound for voices, effects and mixing.",
       "For Canvas, choose Canvas model setup for Ming or MiniMax. Install Python 3.12 and follow docs/setup.md in the Canvas installation folder to prepare the runtime.",
+      "Choose Motion for video with synchronized audio from text, first and last frames or reference images.",
       "Select Open on the editor card. If the editor is already running in the background, Studio brings it back.",
       "You can also start any editor directly. Studio does not need to stay open.",
+    ),
+    guide(
+      "Set up Motion 0.1.1 for local video generation",
+      "ComfyUI MiniMax H3 FL2VA REF2VA encoder VAE port offline busy missing nodes",
+      "In Studio 1.7.4, choose Check for updates or import a kit containing Motion. Install or update Motion, then expand Motion model setup on its card.",
+      "Install ComfyUI with native H3 video nodes. Copy the listed .safetensors files into its models folders. All modes use the encoder and both VAEs. Add FL2VA for Text and Frames, REF2VA for References, or both.",
+      "Start or restart ComfyUI. Enter its port (usually 8188, sometimes 8000) and choose Check readiness. If nodes are missing, update ComfyUI. If files are missing, check their names and folders.",
+      "Wait for any busy jobs to finish. Open Motion, enter the same port and refresh. Track generation in Motion or ComfyUI, separately from Studio’s queue.",
     ),
     guide(
       "Install the offline kit",
@@ -122,6 +131,7 @@ export const topics: Record<Section, Guide[]> = {
       "Choose a setup profile",
       "minimal recommended complete custom hardware GPU RAM Vulkan disk",
       "Minimal selects no models. Recommended chooses supported core packages based on this PC. Complete selects all standard packages. Choose optional Canvas and Forge models individually under Custom.",
+      "For MiniMax H3 video, go to Applications → Veenara Motion → Motion model setup. Motion uses separate ComfyUI files.",
       "Canvas: select MiniMax H3 for image generation and edits, or Ming for transparent images. Choose Verify offline for local files or Set up for missing files. Both editors use C:\\AI-Models\\Images by default. For a different root, set VEENARA_FORGE_AI_ROOT and restart Studio and the editors.",
       "Install Canvas 1.2+ and Python 3.12 x64. Set up prepares the Python environment and shared Vulkan engine. Qwen-Image 2.1, MOSS-Image, Krea 2, Anima and FLUX.2 Klein 4B are optional text-to-image profiles. Review each license before downloading.",
       "Open LoRA adapters, select a target model and search Hugging Face or Civitai Red. Review the source and license before downloading. Attach up to four files per model and adjust strength in Studio or Canvas. MCP Edit allows provider queries, downloads and changes to the saved stack.",

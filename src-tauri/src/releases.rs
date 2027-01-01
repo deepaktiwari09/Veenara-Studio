@@ -28,7 +28,7 @@ fn repo(p: &Product) -> String {
 }
 
 fn source(p: &Product) -> String {
-    if matches!(p.id, "worlds" | "forge" | "canvas") {
+    if p.mirrored() {
         "Veenara-Studio".into()
     } else {
         repo(p)
@@ -97,7 +97,8 @@ impl Package {
             "canvas" if version == Version::new(1, 2, 1) => "download/v1.7.1".into(),
             "canvas" if version == Version::new(1, 3, 0) => "download/v1.7.2".into(),
             "canvas" if version == Version::new(1, 4, 0) => "download/v1.7.3".into(),
-            "worlds" | "forge" | "canvas" => "latest/download".into(),
+            "motion" if version == Version::new(0, 1, 1) => "download/v1.7.4".into(),
+            _ if p.mirrored() => "latest/download".into(),
             _ => format!("download/v{version}"),
         };
         let url = format!(
@@ -350,6 +351,7 @@ pub fn catalog(p: &Product, dir: &Path) -> Result<Catalog> {
         "worlds" => Some(include_str!("../releases/worlds.json")),
         "forge" => Some(include_str!("../releases/forge.json")),
         "canvas" => Some(include_str!("../releases/canvas.json")),
+        "motion" => Some(include_str!("../releases/motion.json")),
         _ => return Err("Unknown application".into()),
     };
     let mut releases = Catalog::new();
@@ -387,7 +389,7 @@ fn check_release(client: &Client, p: &Product, dir: &Path, release: &Release) ->
     let tag = stable(release.tag_name.strip_prefix('v').ok_or("Invalid tag")?)?;
     // Studio mirrors private editor binaries. The editor
     // version comes from the asset and is authenticated by its own manifest.
-    let version = if matches!(p.id, "worlds" | "forge" | "canvas") {
+    let version = if p.mirrored() {
         let prefix = format!("{product}-");
         let mirrored = release
             .assets
@@ -493,6 +495,30 @@ mod tests {
         pkg.sha256 = "0".repeat(64);
         assert!(pkg.validate(&PRODUCTS[0]).is_err());
         assert!(stable("1.0.0-beta.1").is_err());
+    }
+
+    #[test]
+    fn motion_uses_the_signed_editor_version_on_the_studio_release() {
+        let dir = tempfile::tempdir().unwrap();
+        let motion = &PRODUCTS[5];
+        assert_eq!(source(motion), "Veenara-Studio");
+        let (_, pkg) = catalog(motion, dir.path()).unwrap().pop_last().unwrap();
+        assert!(pkg.validate(&PRODUCTS[4]).is_err());
+        let release = Release {
+            tag_name: "v1.7.4".into(),
+            prerelease: false,
+            draft: false,
+            assets: vec![Asset {
+                name: pkg.file.clone(),
+                size: Some(pkg.size),
+                digest: Some(format!("sha256:{}", pkg.sha256)),
+            }],
+        };
+        assert_eq!(
+            check_release(&client().unwrap(), motion, dir.path(), &release).unwrap(),
+            "Veenara Motion v0.1.1"
+        );
+        assert!(dir.path().join(format!("{}.json", pkg.file)).is_file());
     }
 
     #[test]

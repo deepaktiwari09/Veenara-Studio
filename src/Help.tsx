@@ -32,7 +32,7 @@ const tour = [
   ],
   [
     "Applications",
-    "Open Film for video or Sound for audio. Setting up a new PC? Import the extracted offline kit, then install each editor.",
+    "Install and open all six editors here. For video generation, choose Motion model setup on the Motion card.",
     LayoutGrid,
   ],
   [
@@ -47,7 +47,7 @@ const tour = [
   ],
   [
     "Queue",
-    "Heavy jobs run one at a time. Check progress here, pause new work or cancel a waiting job.",
+    "Film, Sound and Worlds share one slot for heavy jobs. Track Motion jobs separately in Motion or ComfyUI.",
     ListOrdered,
   ],
   [

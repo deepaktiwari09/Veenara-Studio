@@ -6,6 +6,7 @@ mod local;
 mod manage;
 mod mcp;
 mod models;
+mod motion;
 mod offline;
 mod queue;
 mod releases;
@@ -26,7 +27,7 @@ struct Product {
     editions: &'static [(&'static str, &'static str)],
 }
 
-const PRODUCTS: [Product; 5] = [
+const PRODUCTS: [Product; 6] = [
     Product {
         id: "film",
         editions: &[
@@ -52,6 +53,10 @@ const PRODUCTS: [Product; 5] = [
     Product {
         id: "canvas",
         editions: &[("Veenara Canvas", "veenara-canvas.exe")],
+    },
+    Product {
+        id: "motion",
+        editions: &[("Veenara Motion", "veenara-motion.exe")],
     },
 ];
 
@@ -104,6 +109,10 @@ fn registered(name: &str) -> Vec<(PathBuf, Option<String>)> {
 }
 
 impl Product {
+    fn mirrored(&self) -> bool {
+        matches!(self.id, "worlds" | "forge" | "canvas" | "motion")
+    }
+
     fn detect(
         &self,
         roots: &[PathBuf],
@@ -218,6 +227,7 @@ fn main() {
             manage::manage_app,
             manage::windows_apps,
             models::model_inventory,
+            motion::motion_readiness,
             mcp::canvas_adapters,
             models::choose_folder,
             models::prepare_models,
@@ -252,17 +262,19 @@ mod tests {
     }
 
     #[test]
-    fn canvas_requires_the_local_executable() {
+    fn canvas_and_motion_require_their_own_local_executables() {
         let root = tempfile::tempdir().unwrap();
         let roots = [root.path().to_owned()];
-        let folder = root.path().join("Veenara Canvas");
-        fs::create_dir(&folder).unwrap();
-        let canvas = PRODUCTS.iter().find(|p| p.id == "canvas").unwrap();
-        let scan = || canvas.detect(&roots, |_| vec![]);
-        assert!(scan().is_none());
-        let exe = folder.join("veenara-canvas.exe");
-        fs::write(&exe, []).unwrap();
-        assert_eq!(scan().unwrap().path, exe);
+        for (id, name) in [("canvas", "Veenara Canvas"), ("motion", "Veenara Motion")] {
+            let folder = root.path().join(name);
+            fs::create_dir(&folder).unwrap();
+            let product = PRODUCTS.iter().find(|p| p.id == id).unwrap();
+            let scan = || product.detect(&roots, |_| vec![]);
+            assert!(scan().is_none());
+            let exe = folder.join(format!("veenara-{id}.exe"));
+            fs::write(&exe, []).unwrap();
+            assert_eq!(scan().unwrap().path, exe);
+        }
     }
 
     #[test]

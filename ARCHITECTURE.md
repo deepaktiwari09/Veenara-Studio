@@ -4,21 +4,21 @@
 
 **Snapshot · 1 January 2027.** “Current” describes the local repositories or explicitly identified companion releases. “Proposed” describes work to build and verify. Versions identify the baseline, not a tested compatibility matrix.
 
-> **Motion 0.1.0 is a standalone local ComfyUI application for MiniMax H3 video generation.** It is not integrated with Studio. There is no Motion installer entry, shared queue participation, project sync or Studio MCP route assumed here. Film’s own ComfyUI bridge is a separate path.
+> **Studio 1.7.4 manages Motion 0.1.1** and checks its local ComfyUI server and MiniMax H3 files. Motion uses ComfyUI's queue. Shared scheduling, project sync and Motion MCP are future work. Film’s ComfyUI bridge is a separate path.
 
 ## System map
 
 | Application | Current baseline | Owns | Boundary today |
 | --- | --- | --- | --- |
-| [Studio](README.md) | 1.7.3 | Installation, shared library, timing approvals, model setup and access | Manages Film, Sound, Worlds, Forge and Canvas on Windows |
+| [Studio](README.md) | 1.7.4 | Installation, shared library, timing approvals, model setup and access | Manages six editors on Windows |
 | [Canvas](#canvas) | 1.4.0 | Still images, selections, style references and boards | Direct Forge reference submission; file bundles for other consumers |
-| [Motion](#motion) | 0.1.0 standalone | Local H3 video generation | Transfer rendered media manually |
+| [Motion](#motion) | 0.1.1 | Local H3 video generation | Transfer rendered media manually |
 | [Film](#film) | 0.96.1 local source | Scripts, shots, editorial timing, graphics and delivery | Imports media, submits trusted ComfyUI workflows and exchanges project data |
 | [Forge](#forge) | 0.1.0 | Single-object geometry, UVs and materials | Accepts references and exports GLB, maps and reports |
 | [Sound](#sound) | 0.16.1 | Performances, cues, stems, dubbing and mix | Exchanges audio and timeline packages; participates in Studio timing |
 | [Worlds](#worlds) | 1.0.0 | World state, history, visits and continuity decisions | Shares the library; Film features depend on companion version |
 
-**Version boundary.** Worlds documents location checks and pinned visits with Film 0.97.0, then lasting events and alternate histories with Film 0.98.0. The local Film package reports 0.96.1. Check the installed pair before offering these actions. [Motion setup and prerequisites](MOTION.md) are separate from the five-editor kit.
+**Version boundary.** Worlds documents location checks and pinned visits with Film 0.97.0, then lasting events and alternate histories with Film 0.98.0. The local Film package reports 0.96.1. Check the installed pair before offering these actions. The six-editor kit includes Motion; [its inference prerequisites](MOTION.md) are separate.
 
 ## A shot through the suite
 
@@ -37,7 +37,7 @@
 
 **Current.** Applications discovers, installs, repairs and rolls back editors. Offline kits stage verified installers. Library indexes projects, assets, saved editor records and timing history. AI models manages packages and local registrations. Transfers, engine scheduling and assistant permissions have separate controls.
 
-**Proposed.** Add Motion first as an independently installable application with version detection, signed installer metadata, offline checks and recovery. Show three separate readiness results: application installed, local ComfyUI reachable, and selected workflow validated. Later, let Library trace a take back to its recipe, source revisions and consumers. Show which episodes would be affected before replacing a shared reference.
+**Proposed.** Extend the Motion connection and file checks with workflow validation. Let Library trace a take back to its recipe, source revisions and consumers. Show which episodes would be affected before replacing a shared reference.
 
 **Dependencies.** Motion release metadata, a versioned capability response, compatible library migrations and a tested offline kit that still accepts older app sets. See [offline setup](OFFLINE.md) and [application management](src-tauri/src/manage.rs).
 
@@ -51,7 +51,7 @@
 
 ### Motion
 
-**Current.** The standalone Motion 0.1.0 app submits local ComfyUI H3 workflows for text, first/last frames and up to three image references. It monitors the selected job, cancels pending work by ID and saves MP4 files with local history. The following table describes the broader **upstream model capabilities**. Video and audio reference inputs are future work.
+**Current.** Motion 0.1.1 submits local ComfyUI H3 workflows for text, first/last frames and up to three image references. It monitors the selected job, cancels pending work by ID and saves MP4 files with local history. The following table describes the broader **upstream model capabilities**. Video and audio reference inputs are future work.
 
 | Direction | Required family | Proposed binding |
 | --- | --- | --- |

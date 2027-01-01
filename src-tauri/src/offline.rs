@@ -17,6 +17,7 @@ pub(crate) fn minimum(p: &Product) -> Option<Version> {
         "worlds" => Some(Version::new(1, 0, 0)),
         "forge" => Some(Version::new(0, 1, 0)),
         "canvas" => Some(Version::new(1, 0, 0)),
+        "motion" => Some(Version::new(0, 1, 1)),
         _ => unreachable!(),
     }
 }
@@ -78,7 +79,7 @@ fn import(source: &Path, cache: &Path, report: &Report) -> Result<Vec<String>> {
     for product in &PRODUCTS {
         // Older kits omit mirrored editors. Partial pairs still fail.
         let prefix = format!("{}-", product.editions[0].0.replace(' ', "-"));
-        if matches!(product.id, "worlds" | "forge" | "canvas")
+        if product.mirrored()
             && !fs::read_dir(source)?.any(|e| {
                 e.is_ok_and(|f| {
                     f.file_name()
@@ -147,9 +148,13 @@ fn import(source: &Path, cache: &Path, report: &Report) -> Result<Vec<String>> {
 
 fn check_editor(p: &Product, cache: &Path, report: &Report) -> Result<String> {
     let min = minimum(p);
-    let installed = match (p.installed(), &min) {
+    // Motion uses ComfyUI's own queue, so its installer floor isn't a scheduling check.
+    let scheduling_min = min.as_ref().filter(|_| p.id != "motion");
+    let installed = match (p.installed(), scheduling_min) {
         (None, _) => "not installed".into(),
-        (Some(app), None) => app.version.map_or_else(|| "installed".into(), |v| format!("v{v} installed")),
+        (Some(app), None) => {
+            app.version.map_or_else(|| "installed".into(), |v| format!("v{v} installed"))
+        }
         (Some(app), Some(min)) => match app
             .version
             .as_deref()

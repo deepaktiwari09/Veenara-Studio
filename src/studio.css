@@ -488,6 +488,35 @@ progress {
 .body > button {
   margin-bottom: 1rem;
 }
+.motion-setup {
+  margin-block: 0.75rem;
+  font-size: 0.925rem;
+  overflow-wrap: anywhere;
+}
+.motion-setup form,
+.motion-setup [role="status"] {
+  margin-block: 1rem;
+}
+.motion-setup .row {
+  justify-content: flex-start;
+  margin-top: 0.3rem;
+}
+.motion-setup input {
+  width: 7rem;
+  padding: 0.45rem;
+  border: 1px solid #78788f;
+  border-radius: 0.55rem;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+.motion-setup input:user-invalid {
+  border-color: #9f2142;
+}
+.motion-setup code {
+  user-select: all;
+  margin-top: 0.2rem;
+}
 .tools {
   justify-content: flex-start;
   margin-top: 0.75rem;

@@ -1,8 +1,12 @@
 # Veenara Studio by OpenSchooler
 
-An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge and Canvas](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
+An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Veenara Motion 0.1.0 — standalone video generator](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/motion-v0.1.0) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.7.4) · [Motion setup](MOTION.md)
+
+## 1.7.4 · Motion joins Applications
+
+Choose **Applications → Motion → Install** or **Update** for Motion 0.1.1. Check your local ComfyUI connection and MiniMax H3 model files before opening the editor. The six-editor offline kit includes Motion's installer and signed manifest. ComfyUI, WebView2 and model weights are provisioned separately.
 
 ## 1.7.3 · Canvas FineView v2, sampling controls and large seeds
 

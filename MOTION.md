@@ -1,8 +1,8 @@
-# Veenara Motion 0.1.0 · Windows x64
+# Veenara Motion 0.1.1 · Windows x64
 
-[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/motion-v0.1.0/Veenara-Motion-0.1.0-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/motion-v0.1.0) · [Architecture](ARCHITECTURE.md)
+[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.7.4/Veenara-Motion-0.1.1-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.7.4) · [Architecture](ARCHITECTURE.md)
 
-**Powered by MiniMax H3.** Motion is a standalone editor. Install it directly; Studio 1.7.3 and its offline kit do not install it. Windows WebView2 and a working local [ComfyUI](https://github.com/Comfy-Org/ComfyUI) installation with native MiniMax H3 video nodes are required. The installer contains no runtime for inference, model weights or cloud credentials.
+**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.7.4, import the six-editor kit, or run the direct installer. Windows WebView2 and a working local [ComfyUI](https://github.com/Comfy-Org/ComfyUI) installation with native MiniMax H3 video nodes are required. The installer contains no runtime for inference, model weights or cloud credentials.
 
 ## Connect the engine
 

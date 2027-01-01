@@ -24,6 +24,8 @@ import {
 } from "lucide-react";
 import { version } from "../package.json";
 import { Models } from "./Models";
+import { MotionSetup } from "./MotionSetup";
+import motionIcon from "./motion.svg";
 import { Library } from "./Library";
 import { useStudioHelp } from "./Help";
 import { EngineQueue, required } from "./EngineQueue";
@@ -50,6 +52,10 @@ const products = {
   canvas: {
     name: "Veenara Canvas",
     icon: "/canvas.png",
+  },
+  motion: {
+    name: "Veenara Motion",
+    icon: motionIcon,
   },
 };
 type ProductId = keyof typeof products;
@@ -123,7 +129,7 @@ function Confirmation({
           settings and model files in their existing locations.
         </p>
       )}
-      {action !== "Uninstall" &&
+      {action !== "Uninstall" && required[id] !== undefined &&
         version.localeCompare(required[id], undefined, { numeric: true }) <
           0 && (
           <p className="notice">
@@ -179,7 +185,23 @@ function Artwork({ id }: { id: ProductId }) {
   return (
     <div className="art" aria-hidden="true">
       <svg viewBox="0 0 460 145" preserveAspectRatio="xMidYMid slice">
-        {id === "canvas" ? (
+        {id === "motion" ? (
+          <>
+            <defs>
+              <linearGradient id="motion-glow" x2="1" y2="1">
+                <stop stopColor="#201c49" />
+                <stop offset=".55" stopColor="#5342a8" />
+                <stop offset="1" stopColor="#126767" />
+              </linearGradient>
+            </defs>
+            <rect width="460" height="145" fill="url(#motion-glow)" />
+            {Array.from({ length: 9 }, (_, i) => (
+              <path key={i} d="M0 22 Q0 12 10 18 L88 65 Q100 72 88 79 L10 126 Q0 132 0 122 Z"
+                transform={`translate(${140 + i * 18} 0)`}
+                stroke="#aaffe9" fill={i === 8 ? "#65e6ce" : "none"} opacity={(i + 1) / 9} />
+            ))}
+          </>
+        ) : id === "canvas" ? (
           <image href="/canvas-landscape.webp" width="460" height="145" preserveAspectRatio="xMidYMid slice" />
         ) : id === "forge" ? (
           <>
@@ -516,6 +538,9 @@ function Studio() {
           <div className="row">
             <h1>Applications</h1>
             {help.icon("Applications")}
+            {!!entries.length && (
+              <small>{entries.filter((entry) => entry.installation).length} of {Object.keys(products).length} installed</small>
+            )}
           </div>
           <div className="row tools">
             <button
@@ -669,6 +694,7 @@ function Studio() {
                       <Boxes size={16} /> Canvas model setup
                     </button>
                   </>}
+                  {id === "motion" && <MotionSetup />}
                   {management.Err && <p>{management.Err}</p>}
                   {management.Ok?.latest === null && (
                     <p>No signed installer found. Check for updates or import a kit that includes {name}.</p>
@@ -754,7 +780,7 @@ function Studio() {
           </button>
         </div>
         <p>
-          OpenSchooler’s launcher for Film, Sound, Worlds, Forge and Canvas. Refresh checks this PC.
+          OpenSchooler’s launcher for Film, Sound, Worlds, Forge, Canvas and Motion. Refresh checks this PC.
           Check for updates contacts GitHub. Studio keeps verified installers
           locally for offline use.
         </p>
