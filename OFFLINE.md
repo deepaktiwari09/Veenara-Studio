@@ -1,19 +1,21 @@
-# Veenara 1.7.4 · Windows x64
+# Veenara 1.8.0 · Windows x64
 
 The instruments of imagination. Create freely. Work locally. Own your creations.
 
 ## Start here · Windows x64
 
 1. Extract the entire kit to a local drive. Keep the six `.exe.json` manifests beside the editor installers. The Microsoft Edge WebView2 Runtime must already be available for a disconnected installation.
-2. Run `Veenara-Studio-1.7.4-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
-3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1, Worlds 1.0.0, Forge 0.1.0, Canvas 1.4.0 and Motion 0.1.1, one at a time. Skip current installations.
+2. Run `Veenara-Studio-1.8.0-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
+3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1, Worlds 1.0.0, Forge 0.1.0, Canvas 1.4.0 and Motion 0.2.0, one at a time. Skip current installations.
 4. Choose **Offline setup → Check offline setup**. A verified installer alone does not mean the editor has been installed.
 
 Online, use **Applications → Veenara Worlds → Install** directly. Studio retrieves the public installer without a GitHub login. Open Worlds, create the example world and save it. In Film, pin a visit to a location. Studio indexes the saved visits in Library. Review proposed historical changes in Worlds. Worlds MCP is off by default; choose read or edit access in Settings.
 
-## Motion 0.1.1
+## Motion 0.2.0
 
-Before disconnecting, install ComfyUI and provision the H3 video weights listed in `Motion-Setup.md`. Start the local server, check its port and files in Studio, then use that same port in Motion. Motion submits to ComfyUI's queue, separately from Studio scheduling. The kit does not contain model weights.
+Motion 0.2.0 defaults to **Native Vulkan** (no ComfyUI required) and retains optional **ComfyUI (Advanced)** support. Before disconnecting, open **AI models → Motion models & tools** (also linked from the Motion card in **Applications**), accept the MiniMax H3 license terms, and run **Set up Motion** or **Verify Motion files** offline. Models default to `C:\AI-Models\Video\MiniMax-H3` and runtimes (`stable-diffusion.cpp-400a530-windows-vulkan` and `ffmpeg\bin`) default to `C:\AI-Models\Runtimes`. Set `VEENARA_MOTION_ROOT` to override the root. Native Vulkan jobs share Studio's engine queue under **Motion H3**.
+
+For optional ComfyUI use, install ComfyUI and place the H3 `.safetensors` weights under `C:\AI-Models\Video\MiniMax-H3\ComfyUI` or `ComfyUI/models` (hardlinks preserve existing ComfyUI paths), start the local server and check its port and files under **Advanced · Optional ComfyUI readiness**. ComfyUI uses its own queue, separate from Studio scheduling. Older ComfyUI-only Motion installers (0.1.1) remain importable in offline kits, though **Motion 0.2.0** or later is required for shared scheduling. The kit does not contain model weights or inference runtimes. See [MOTION.md](MOTION.md).
 
 ## Canvas 1.4.0
 

@@ -80,15 +80,13 @@ fn import(source: &Path, cache: &Path, report: &Report) -> Result<Vec<String>> {
         // Older kits omit mirrored editors. Partial pairs still fail.
         let prefix = format!("{}-", product.editions[0].0.replace(' ', "-"));
         if product.mirrored()
-            && !fs::read_dir(source)?.any(|e| {
-                e.is_ok_and(|f| {
-                    f.file_name()
-                        .to_string_lossy()
-                        .starts_with(&prefix)
-                })
-            })
+            && !fs::read_dir(source)?
+                .any(|e| e.is_ok_and(|f| f.file_name().to_string_lossy().starts_with(&prefix)))
         {
-            messages.push(format!("Legacy kit: {} not included.", product.editions[0].0));
+            messages.push(format!(
+                "Legacy kit: {} not included.",
+                product.editions[0].0
+            ));
             continue;
         }
         let (version, pkg) = package(source, product)?;
@@ -148,13 +146,18 @@ fn import(source: &Path, cache: &Path, report: &Report) -> Result<Vec<String>> {
 
 fn check_editor(p: &Product, cache: &Path, report: &Report) -> Result<String> {
     let min = minimum(p);
-    // Motion uses ComfyUI's own queue, so its installer floor isn't a scheduling check.
-    let scheduling_min = min.as_ref().filter(|_| p.id != "motion");
+    // Older ComfyUI-only Motion installers remain importable.
+    let native = Version::new(0, 2, 0);
+    let scheduling_min = if p.id == "motion" {
+        Some(&native)
+    } else {
+        min.as_ref()
+    };
     let installed = match (p.installed(), scheduling_min) {
         (None, _) => "not installed".into(),
-        (Some(app), None) => {
-            app.version.map_or_else(|| "installed".into(), |v| format!("v{v} installed"))
-        }
+        (Some(app), None) => app
+            .version
+            .map_or_else(|| "installed".into(), |v| format!("v{v} installed")),
         (Some(app), Some(min)) => match app
             .version
             .as_deref()

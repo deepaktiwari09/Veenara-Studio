@@ -488,6 +488,51 @@ progress {
 .body > button {
   margin-bottom: 1rem;
 }
+.motion-native {
+  margin-block: 0.5rem 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #dedeea;
+  border-radius: 1rem;
+  background: white;
+  overflow-wrap: anywhere;
+  scroll-margin-block-start: 1rem;
+}
+.motion-native > summary {
+  padding: 0;
+  font-weight: 600;
+}
+.motion-native > p,
+.motion-native > form,
+.motion-native > [role="status"]:not(:empty) {
+  margin-block-start: 0.75rem;
+}
+.motion-native a {
+  color: var(--accent);
+}
+.motion-files {
+  padding: 0;
+  margin-block: 0.75rem;
+  font-size: 0.925rem;
+}
+.motion-files li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid #ececf4;
+  font-variant-numeric: tabular-nums;
+}
+.motion-consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-end: 0.8rem;
+}
+.motion-native .row {
+  justify-content: flex-start;
+}
 .motion-setup {
   margin-block: 0.75rem;
   font-size: 0.925rem;
@@ -501,8 +546,10 @@ progress {
   justify-content: flex-start;
   margin-top: 0.3rem;
 }
-.motion-setup input {
+.motion-setup input[type="number"] {
   width: 7rem;
+  height: auto;
+  cursor: text;
   padding: 0.45rem;
   border: 1px solid #78788f;
   border-radius: 0.55rem;

@@ -279,7 +279,9 @@ pub async fn check_updates(app: tauri::AppHandle) -> Result<Vec<String>> {
         Ok(PRODUCTS
             .iter()
             .map(|p| {
-                updates.check(p, &dir).unwrap_or_else(|e| format!("{}: {e}", p.editions[0].0))
+                updates
+                    .check(p, &dir)
+                    .unwrap_or_else(|e| format!("{}: {e}", p.editions[0].0))
             })
             .collect())
     })
@@ -555,18 +557,31 @@ mod tests {
     #[test]
     fn mirrored_editors_offer_signed_seeds_without_a_cached_release() {
         let dir = tempfile::tempdir().unwrap();
-        std::fs::write(dir.path().join("film.json"), include_bytes!("../releases/film.json")).unwrap();
+        std::fs::write(
+            dir.path().join("film.json"),
+            include_bytes!("../releases/film.json"),
+        )
+        .unwrap();
         for (product, version) in [
             (&PRODUCTS[3], "0.1.0"),
             (&PRODUCTS[4], "1.4.0"),
-            (&PRODUCTS[5], "0.1.1"),
+            (&PRODUCTS[5], "0.2.0"),
         ] {
             let catalog = releases::catalog(product, dir.path()).unwrap();
             let available = options(&State::Missing, &catalog, dir.path());
             assert_eq!(available.latest.as_deref(), Some(version));
-            assert_eq!(available.plans.iter().map(|plan| plan.action).collect::<Vec<_>>(),
-                       [Action::Install, Action::Download]);
-            assert!(available.plans.iter().all(|plan| plan.version == version && !plan.cached));
+            assert_eq!(
+                available
+                    .plans
+                    .iter()
+                    .map(|plan| plan.action)
+                    .collect::<Vec<_>>(),
+                [Action::Install, Action::Download]
+            );
+            assert!(available
+                .plans
+                .iter()
+                .all(|plan| plan.version == version && !plan.cached));
         }
     }
 
@@ -591,7 +606,7 @@ mod tests {
             [Action::Update, Action::Uninstall, Action::Download]
         );
         assert_eq!(
-            actions(Version::new(0, 1, 1)),
+            actions(Version::new(0, 2, 0)),
             [Action::Repair, Action::Uninstall, Action::Download]
         );
     }

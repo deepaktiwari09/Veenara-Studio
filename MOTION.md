@@ -1,34 +1,66 @@
-# Veenara Motion 0.1.1 · Windows x64
+# Veenara Motion 0.2.0 · Windows x64
 
-[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.7.4/Veenara-Motion-0.1.1-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.7.4) · [Architecture](ARCHITECTURE.md)
+[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.8.0/Veenara-Motion-0.2.0-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.8.0) · [Architecture](ARCHITECTURE.md)
 
-**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.7.4, import the six-editor kit, or run the direct installer. Windows WebView2 and a working local [ComfyUI](https://github.com/Comfy-Org/ComfyUI) installation with native MiniMax H3 video nodes are required. The installer contains no runtime for inference, model weights or cloud credentials.
+**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.8.0, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
 
-## Connect the engine
+## Native Vulkan (default)
 
-1. Start ComfyUI on this computer. Confirm the native H3 templates load. For offline use, prepare the runtime and models first.
-2. Use [Comfy-Org H3 files](https://huggingface.co/Comfy-Org/MiniMax-H3) in ComfyUI's `models` folders. Existing installations pointing to a shared model directory work too. Examples below use INT8 ConvRot. This first release uses `.safetensors` and native ComfyUI loaders, not the separate GGUF/Vulkan workflow.
+Native Vulkan runs locally using `stable-diffusion.cpp` (`400a530`), FFmpeg `9.1` and MiniMax H3 GGUF/VAE weights. Manage setup in **Studio → AI models → Motion models & tools** (also reachable from the Motion card in **Applications**):
+
+- **Refresh file list** performs a quick local inventory check by file size.
+- **Verify Motion files** checks SHA-256 hashes offline without downloading.
+- **Set up Motion** requires reviewing and accepting the MiniMax H3 terms checkbox, downloads missing or incomplete files with resume support (`.motion-part`), verifies hashes and can be canceled in the same panel. Verified FFmpeg `9.1` essentials or full binaries already on `PATH` are reused when present. Setup and verification run under Studio's **Model setup** queue slot.
+
+### Default model and runtime layout
+
+Default root is `C:\AI-Models`. Set the `VEENARA_MOTION_ROOT` environment variable to an absolute path and restart Studio and Motion to use another root.
+
+| Folder | Files | Use |
+| --- | --- | --- |
+| `C:\AI-Models\Video\MiniMax-H3` | `minimax_h3_fl2va_pruned-Q6_K.gguf` | Text to Video and Image to Video |
+| `C:\AI-Models\Video\MiniMax-H3` | `minimax_h3_ref2va_pruned-Q6_K.gguf` | Video to Video and References |
+| `C:\AI-Models\Video\MiniMax-H3` | `qwen3vl_32b_minimax_h3-Q4_K_M.gguf` | All native modes |
+| `C:\AI-Models\Video\MiniMax-H3` | `minimax_h3_video_vae_fp16.safetensors` | All native modes |
+| `C:\AI-Models\Video\MiniMax-H3` | `minimax_h3_audio_vae_fp32.safetensors` | All native modes |
+| `C:\AI-Models\Runtimes\stable-diffusion.cpp-400a530-windows-vulkan` | `sd-cli.exe` and its Vulkan DLLs | Native Vulkan inference |
+| `C:\AI-Models\Runtimes\ffmpeg\bin` | `ffmpeg.exe` and `ffprobe.exe` (`9.1`) | Input decoding, H.264/AAC encoding and validation |
+
+### Generate a shot (Native Vulkan)
+
+- **Text to Video:** describe the subject, movement, camera, lighting and sound.
+- **Image to Video:** choose a first frame, a last frame or both (PNG, JPEG or WebP).
+- **Video to Video:** choose a local 2–15 second reference video (`mp4`, `mov`, `m4v`, `mkv`, `webm` or `avi`) for a reference-guided shot, not a pixel edit. Only the first 2 seconds guide visual motion (up to 48 frames at 24 fps, scaled within 960×960 preserving aspect ratio, at least 5 frames required). Source audio is ignored.
+- **References:** add one to three images and refer to them by order, e.g. `A slow camera move around the vase from <Picture 1> on the table in <Picture 2>.`
+
+Prompt tags are restricted to matching `<Picture n>` tags in **References** and `<Video 1>` in **Video to Video** (missing tags for supplied inputs are appended automatically; other `<...>` directives are rejected).
+
+Native limits and behavior:
+
+- **Resolution:** up to `800 × 480` landscape or `480 × 800` portrait (read-only in Native mode; use **⇄** to swap).
+- **Duration:** `107`–`192` frames following `17k + 5` at 24 fps (`107`, `124`, `141`, `158`, `175` or `192` frames; about 4.46–8.00 s). The initial setting is `124` frames (about 5.17 s).
+- **Sampling & seed:** fixed at `4` steps, CFG `1`, Euler sampler and a 31-bit nonnegative integer seed (`0`–`2,147,483,647`). Optional LoRAs are not used in Native mode.
+- **Memory & queue:** preflight requires at least `20 GiB` available physical RAM (and stops if free RAM stays below `2 GiB` for 3 seconds). Native jobs share Studio's engine queue under **`Motion H3`**, one heavy job at a time across participating apps. Up to 16 active or queued native shots can be held at once. Both queued and running native jobs can be canceled from Motion.
+- **Outputs:** `ffmpeg` encodes validated H.264 MP4 (`yuv420p`, 24 fps, `+faststart`) with stereo AAC audio (192 kbps) and writes a `.log` file beside the clip. **Open video** launches the system player; **Show in folder** locates your clip for import into Film. Motion keeps MP4s and JSON recipes, including prompts and source paths, under `%LOCALAPPDATA%\com.openschooler.veenara.motion\Clips`. Keep original input files available for reuse.
+
+## Advanced · Optional ComfyUI backend
+
+ComfyUI remains available as an optional engine for users who want ComfyUI workflows, larger dimensions, longer clips or the Turbo 8-step LoRA. Switch **Engine** in Motion to **ComfyUI (Advanced)**, or check readiness under **Studio → AI models → Motion models & tools → Advanced · Optional ComfyUI readiness**.
+
+1. Start a local [ComfyUI](https://github.com/Comfy-Org/ComfyUI) installation with native MiniMax H3 video nodes. Motion only connects to `127.0.0.1` (usually port `8188`; some desktop installations use `8000`). Use a trusted local server.
+2. Place [Comfy-Org H3 files](https://huggingface.co/Comfy-Org/MiniMax-H3) (`.safetensors`, not GGUF) under `C:\AI-Models\Video\MiniMax-H3\ComfyUI` or `ComfyUI/models`. Existing ComfyUI paths can be preserved with hardlinks when sharing storage. Keep the original filenames:
 
 | Folder | File | Use |
 | --- | --- | --- |
 | `diffusion_models` | `minimax_h3_fl2va_pruned_int8_convrot.safetensors` | Text and Frames |
 | `diffusion_models` | `minimax_h3_ref2va_pruned_int8_convrot.safetensors` | References |
-| `text_encoders` | `qwen3vl_32b_minimax_h3_int8_convrot.safetensors` | All modes |
-| `vae` | `minimax_h3_video_vae_int8_convrot.safetensors` and `minimax_h3_audio_vae_fp32.safetensors` | All modes |
+| `text_encoders` | `qwen3vl_32b_minimax_h3_int8_convrot.safetensors` | All ComfyUI modes |
+| `vae` | `minimax_h3_video_vae_int8_convrot.safetensors` and `minimax_h3_audio_vae_fp32.safetensors` | All ComfyUI modes |
 | `loras` | `minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors` | Optional 8-step Text/Frames sampler |
 
-3. In Motion, enter the local port shown by ComfyUI (usually 8188; some desktop installations use 8000) and refresh. Motion only connects to `127.0.0.1`. Use a trusted local server. Missing nodes mean you need a compatible ComfyUI build; missing files mean the server cannot see matching filenames. Keep the original file names.
+3. Refresh in Motion and select a mode: **Text**, **Frames** (first, last or both) or **References** (1–3 images). **Video to Video** requires Native Vulkan. Input images must be PNG, JPEG or WebP (up to 32 MiB each); Motion uploads copies to the local ComfyUI input directory.
+4. Size controls accept multiples of 32 (`256`–`2048`), frame counts follow `17k + 5` from `107` to `362` at 24 fps, and base sampling uses 20 steps (or 8 steps with the optional FL2V Turbo LoRA for Text/Frames). ComfyUI uses its own queue, separate from Studio's **`Motion H3`** slot. Cancel in Motion only removes a waiting ComfyUI job by ID; use ComfyUI to stop already-running work. Closing Motion leaves ComfyUI jobs running; reopen the shot in **History** on the original port before clearing ComfyUI history. Saved MP4s (up to 1 GiB each) and JSON recipes are stored in `%LOCALAPPDATA%\com.openschooler.veenara.motion\Clips`; ComfyUI also keeps its input copies and original outputs.
 
-## Generate a shot
+Stop other heavy workloads before starting either engine. Detection of files or nodes does not guarantee a given GPU can run inference.
 
-- **Text:** describe the subject, movement, camera, lighting and sound.
-- **Frames:** choose a first frame, last frame or both. Motion uploads a copy to the local ComfyUI input directory.
-- **References:** add one to three images and refer to them by order, e.g. `A slow camera move around the vase from <Picture 1> on the table in <Picture 2>.` Input images must be PNG, JPEG or WebP, up to 32 MiB each.
-
-Choose a seed, size and duration. The initial 800 × 480 setting uses 124 frames (about 5.17 seconds). Frame counts follow `17k + 5` from 107 to 362 at 24 fps. The size controls accept multiples of 32; large settings can exhaust memory. Base sampling uses 20 steps. Stop other heavy workloads before starting. The transformer and encoder are large; detection does not guarantee a given GPU can run them.
-
-Select **Generate video**. Motion tracks the selected job. Cancel only removes a waiting job by ID; use ComfyUI for already-running work. Closing Motion leaves ComfyUI jobs running. Reopen the shot in **History** to resume tracking on the original port before clearing ComfyUI history. If the connection drops during submission, check the server queue before retrying.
-
-Motion requests H.264 MP4 with generated stereo audio. **Open video** launches the system player; **Show in folder** locates your clip for import into Film. Motion keeps MP4s (up to 1 GiB each) and JSON recipes, including prompts and source paths, under `%LOCALAPPDATA%\com.openschooler.veenara.motion\Clips`. ComfyUI also keeps its input copies and original outputs. Keep the original images available for reuse.
-
-**Verification scope:** native ComfyUI workflow validation and fixture output transfer, not a GPU inference or quality benchmark. See the [MiniMax H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) before use. The license excludes the US, EU, UK and South Korea, including output use. Clearly disclose AI generation when sharing publicly. Review additional terms for commercial use, hosted services and adapters.
+**Verification scope:** automated unit tests, packaged UI checks, and live RX 7900 XT Vulkan runs passed for **Text to Video** (`640×384`, 22 frames in 42.8 s; `800×480`, 107 frames in 178.7 s), **Image to Video** (`640×384`, 22 frames in 46.1 s) and **Video to Video** (`640×384`, 22 frames in 104.1 s, `ref2va` Q6_K), each producing validated H.264 MP4 output with non-silent stereo AAC audio. **References** shares `ref2va` Q6_K and passed unit checks but was not separately GPU-timed in this run. The optional ComfyUI backend passed workflow/fixture validation without live ComfyUI GPU inference. See the [MiniMax H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) before use. The license excludes the US, EU, UK and South Korea, including output use. Clearly disclose AI generation when sharing publicly. Review additional terms for commercial use, hosted services and adapters.

@@ -24,7 +24,6 @@ import {
 } from "lucide-react";
 import { version } from "../package.json";
 import { Models } from "./Models";
-import { MotionSetup } from "./MotionSetup";
 import motionIcon from "./motion.svg";
 import { Library } from "./Library";
 import { useStudioHelp } from "./Help";
@@ -309,6 +308,7 @@ function Studio() {
     window.scrollTo(0, 0);
   }, [page]);
   const about = useRef<HTMLDialogElement>(null);
+  const motionPanel = useRef<HTMLDetailsElement>(null);
   const help = useStudioHelp(page);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState<string | null>("scan");
@@ -516,6 +516,7 @@ function Studio() {
         setBusy={setBusy}
       />
       <Models
+        motionPanel={motionPanel}
         active={page === "AI models" || page === "Settings"}
         help={help.icon(page)}
         goSetup={() => {
@@ -694,7 +695,21 @@ function Studio() {
                       <Boxes size={16} /> Canvas model setup
                     </button>
                   </>}
-                  {id === "motion" && <MotionSetup />}
+                  {id === "motion" && <>
+                    <p>Generate video from text, animate an image or use a video reference. Native Vulkan runs locally without ComfyUI.</p>
+                    <button type="button" onClick={() => {
+                      navigate("AI models");
+                      requestAnimationFrame(() => {
+                        const panel = motionPanel.current;
+                        if (!panel) return;
+                        panel.open = true;
+                        panel.querySelector("summary")?.focus();
+                        panel.scrollIntoView({ block: "start" });
+                      });
+                    }}>
+                      <Boxes size={16} /> Motion models &amp; tools
+                    </button>
+                  </>}
                   {management.Err && <p>{management.Err}</p>}
                   {management.Ok?.latest === null && (
                     <p>No signed installer found. Check for updates or import a kit that includes {name}.</p>

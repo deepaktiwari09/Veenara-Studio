@@ -1,5 +1,130 @@
-import { useState, type FormEvent } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { useRef, useState, type FormEvent, type RefObject } from "react";
+import { Channel, invoke } from "@tauri-apps/api/core";
+
+type Action = "inventory" | "verify" | "setup";
+type Inventory = {
+  ready: boolean;
+  root: string;
+  files: { name: string; ready: boolean; size: number }[];
+  message: string;
+};
+
+// Models stays mounted when Settings replaces the panel.
+export function useMotionSetup(busy: boolean, setBusy: (value: string | null) => void) {
+  const [inventory, setInventory] = useState<Inventory>();
+  const [action, setAction] = useState<Action>();
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [stopping, setStopping] = useState(false);
+  const current = useRef<Channel<{ message: string }> | null>(null);
+
+  async function run(next: Action) {
+    if (current.current || (busy && next !== "inventory")) return;
+    if (next !== "inventory") setBusy("models");
+    setAction(next);
+    setError("");
+    setMessage("");
+    try {
+      const progress = new Channel<{ message: string }>();
+      current.current = progress;
+      progress.onmessage = (event) => {
+        if (current.current === progress) setMessage(event.message);
+      };
+      const result = await invoke<Inventory>("motion_setup", { action: next, progress });
+      setInventory(result);
+      setMessage(result.message);
+    } catch (e) {
+      setError(String(e));
+      setMessage("");
+      setInventory(undefined);
+    } finally {
+      current.current = null;
+      setStopping(false);
+      setAction(undefined);
+      if (next !== "inventory") setBusy(null);
+    }
+  }
+
+  async function cancel() {
+    const job = current.current;
+    if (!job || stopping) return;
+    setStopping(true);
+    setError("");
+    try {
+      await invoke("stop_motion_setup");
+    } catch (e) {
+      if (current.current === job) {
+        setError(`Could not cancel: ${String(e)}`);
+        setStopping(false);
+      }
+    }
+  }
+
+  return { inventory, action, message, error, stopping, busy, run, cancel };
+}
+
+export function MotionSetup({ panel, motion }: {
+  panel: RefObject<HTMLDetailsElement | null>;
+  motion: ReturnType<typeof useMotionSetup>;
+}) {
+  const { inventory, action, message, error, stopping, busy, run, cancel } = motion;
+  const working = action === "verify" || action === "setup";
+  const [expanded, setExpanded] = useState(working);
+  const summary = stopping ? "Canceling…" : action === "verify" ? "Verifying…" :
+    action === "setup" ? "Setting up…" : action ? "Checking files…" :
+    inventory ? (inventory.ready ? "Ready" : "Needs attention") : "MiniMax H3";
+
+  return (
+    <details className="motion-native" ref={panel} open={expanded}
+      onToggle={(event) => {
+        setExpanded(event.currentTarget.open);
+        if (event.currentTarget.open && !inventory && !error) void run("inventory");
+      }}>
+      <summary id="motion-title">Motion models &amp; tools · {summary}</summary>
+      <p>Motion 0.2.0 uses native Vulkan by default. No ComfyUI server is needed.
+        Describe a shot in text, animate a still image or guide a new shot with a reference video.
+        Track native jobs in Queue under Motion H3.</p>
+      <p>Models: <code>{`${inventory?.root || "C:\\AI-Models"}\\Video\\MiniMax-H3`}</code>
+        {" · "}Vulkan and FFmpeg: <code>{`${inventory?.root || "C:\\AI-Models"}\\Runtimes`}</code></p>
+      {inventory && (
+        <ul className="motion-files">
+          {inventory.files.map(({ name, ready, size }) => (
+            <li key={name}>
+              <code>{name}</code>
+              <span>{ready ? "Ready" : "Missing or incomplete"} · {size.toLocaleString()} bytes</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p>Verify checks local files without downloading. Set up downloads the required models and tools.
+        {" "}<a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE"
+          target="_blank" rel="noopener noreferrer">Read the MiniMax H3 license</a>.</p>
+      <form aria-labelledby="motion-title" onSubmit={(event) => {
+        event.preventDefault();
+        if (busy || action || !event.currentTarget.reportValidity()) return;
+        event.currentTarget.reset();
+        void run("setup");
+      }}>
+        <div className="motion-consent">
+          <input id="motion-terms" name="terms" type="checkbox" required disabled={busy || !!action} />
+          <label htmlFor="motion-terms">I accept the MiniMax H3 terms and authorize the model and tool downloads (required for setup).</label>
+        </div>
+        <div className="row">
+          <button type="submit" disabled={busy || !!action}>Set up Motion</button>
+          <button type="button" disabled={busy || !!action} onClick={() => run("verify")}>Verify Motion files</button>
+          <button type="button" disabled={!!action} onClick={() => run("inventory")}>Refresh file list</button>
+          {working && <button type="button" disabled={stopping} onClick={cancel}>
+            {stopping ? "Canceling…" : "Cancel"}
+          </button>}
+        </div>
+      </form>
+      {working && <p>{message}</p>}
+      <div role="status">{!action && message}</div>
+      {error && <p role="alert">{error}</p>}
+      <ComfyReadiness />
+    </details>
+  );
+}
 
 type Readiness = {
   fl2va: boolean;
@@ -31,7 +156,7 @@ function status(result: Readiness) {
   return "All three modes detected.";
 }
 
-export function MotionSetup() {
+function ComfyReadiness() {
   const [port, setPort] = useState(() => localStorage.getItem("motion.port") || "8188");
   const [checking, setChecking] = useState(false);
   const [result, setResult] = useState<Readiness | null>(null);
@@ -53,10 +178,8 @@ export function MotionSetup() {
   }
 
   return (
-    <>
-      <p>Generate video with synchronized audio using MiniMax H3 and local ComfyUI.</p>
       <details className="motion-setup">
-        <summary id="motion-setup-title">Motion model setup</summary>
+        <summary id="motion-setup-title">Advanced · Optional ComfyUI readiness</summary>
         <p>Install or update ComfyUI with native H3 video nodes from:</p>
         <code>https://github.com/Comfy-Org/ComfyUI</code>
         <p>Download the encoder, both VAEs and a model for your mode from:</p>
@@ -93,6 +216,5 @@ export function MotionSetup() {
           </div>
         ))}
       </details>
-    </>
   );
 }

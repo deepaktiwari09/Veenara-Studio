@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { Connections } from "./Connections";
 import { Adapters } from "./Adapters";
+import { MotionSetup, useMotionSetup } from "./MotionSetup";
 import {
   AudioLines,
   ChevronRight,
@@ -94,6 +95,7 @@ const format = (n: number) =>
       : `${(n / 2 ** 20).toFixed(1)} MiB`;
 
 export function Models({
+  motionPanel,
   active,
   help,
   goSetup,
@@ -105,6 +107,7 @@ export function Models({
   setBusy,
   sound,
 }: {
+  motionPanel: React.RefObject<HTMLDetailsElement | null>;
   active: boolean;
   help: React.ReactNode;
   goSetup: () => void;
@@ -117,6 +120,7 @@ export function Models({
   sound: boolean;
 }) {
   const [data, setData] = useState<Inventory>();
+  const motion = useMotionSetup(busy, setBusy);
   const [selected, setSelected] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
@@ -396,6 +400,7 @@ export function Models({
           </div>
         </div>
       </details>
+      <MotionSetup panel={motionPanel} motion={motion} />
       <Adapters />
       <form
         onSubmit={(e) => {

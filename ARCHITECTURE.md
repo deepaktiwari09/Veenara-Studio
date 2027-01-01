@@ -4,15 +4,15 @@
 
 **Snapshot · 1 January 2027.** “Current” describes the local repositories or explicitly identified companion releases. “Proposed” describes work to build and verify. Versions identify the baseline, not a tested compatibility matrix.
 
-> **Studio 1.7.4 manages Motion 0.1.1** and checks its local ComfyUI server and MiniMax H3 files. Motion uses ComfyUI's queue. Shared scheduling, project sync and Motion MCP are future work. Film’s ComfyUI bridge is a separate path.
+> **Studio 1.8.0 manages Motion 0.2.0**, which uses **Native Vulkan** by default (managed under **AI models → Motion models & tools**, sharing Studio's engine queue under **Motion H3**) and keeps **ComfyUI** as an optional advanced backend with a separate queue. Project sync and Motion MCP are future work. Film’s ComfyUI bridge is a separate path.
 
 ## System map
 
 | Application | Current baseline | Owns | Boundary today |
 | --- | --- | --- | --- |
-| [Studio](README.md) | 1.7.4 | Installation, shared library, timing approvals, model setup and access | Manages six editors on Windows |
+| [Studio](README.md) | 1.8.0 | Installation, shared library, timing approvals, model setup and access | Manages six editors on Windows |
 | [Canvas](#canvas) | 1.4.0 | Still images, selections, style references and boards | Direct Forge reference submission; file bundles for other consumers |
-| [Motion](#motion) | 0.1.1 | Local H3 video generation | Transfer rendered media manually |
+| [Motion](#motion) | 0.2.0 | Local H3 video generation (native Vulkan default; optional ComfyUI) | Native runs share the `Motion H3` queue; transfer rendered media manually |
 | [Film](#film) | 0.96.1 local source | Scripts, shots, editorial timing, graphics and delivery | Imports media, submits trusted ComfyUI workflows and exchanges project data |
 | [Forge](#forge) | 0.1.0 | Single-object geometry, UVs and materials | Accepts references and exports GLB, maps and reports |
 | [Sound](#sound) | 0.16.1 | Performances, cues, stems, dubbing and mix | Exchanges audio and timeline packages; participates in Studio timing |
@@ -51,7 +51,7 @@
 
 ### Motion
 
-**Current.** Motion 0.1.1 submits local ComfyUI H3 workflows for text, first/last frames and up to three image references. It monitors the selected job, cancels pending work by ID and saves MP4 files with local history. The following table describes the broader **upstream model capabilities**. Video and audio reference inputs are future work.
+**Current.** Motion 0.2.0 defaults to local **Native Vulkan** (`stable-diffusion.cpp` `400a530` + FFmpeg `9.1`) for **Text to Video**, **Image to Video** (first/last/both), **Video to Video** (first 2 seconds of a reference video; source audio ignored) and **References** (1–3 images). Native runs share Studio's engine queue under **`Motion H3`**, allow canceling queued or running jobs, and validate/save H.264/AAC MP4 files with local history. ComfyUI remains an optional advanced backend for **Text**, **Frames**, **References** and the optional FL2V Turbo 8-step LoRA on ComfyUI's separate queue. See [MOTION.md](MOTION.md) for paths, limits and license terms. The following table describes the broader **upstream model capabilities**. Audio reference inputs and larger multi-clip reference sets are future work.
 
 | Direction | Required family | Proposed binding |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Choose the family before quantization. A smaller FL2VA checkpoint cannot supply 
 
 **Proposed.** Bind inputs to validated [ComfyUI H3 nodes](https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_extras/nodes_minimax_h3.py). Record workflow version, model files, seed, sampling settings, references and actual output properties per take. Support drafts, comparison, cancellation, recovery and explicit retry. Offer a higher-resolution regeneration separately from an upscale of an approved take. For continuation, overlap footage or share an endpoint, then check the picture seam and audio join in Film.
 
-**Dependencies.** Probe the server, installed nodes, transformer, encoder, video/audio VAEs and optional accelerators. The local inventory found both pruned INT8 transformers and an INT8 encoder, while some templates expect NVFP4 or absent LoRAs. File presence does not establish inference support. Run both families on AMD before choosing defaults. Latent upscaling requires compatible latents; the upstream hosted 2K pipeline is outside the offline baseline.
+**Dependencies.** For the optional ComfyUI backend, probe the server, installed nodes, transformer, encoder, video/audio VAEs and optional accelerators. The local inventory found both pruned INT8 transformers and an INT8 encoder, while some templates expect NVFP4 or absent LoRAs. For ComfyUI, file presence does not establish inference support. Native Vulkan Text to Video, Image to Video and Video to Video were verified on RX 7900 XT (see [MOTION.md](MOTION.md)). Latent upscaling requires compatible latents; the upstream hosted 2K pipeline is outside the offline baseline.
 
 ### Film
 
@@ -107,7 +107,7 @@ Add a reshoot track above the original. Start with trim, keying, grading and com
 | --- | --- | --- |
 | [Library and recovery](src-tauri/src/library) | SQLite index, shared media, editor imports, verified backups and staged restore | Back up native editor databases and external files separately. Studio snapshots exclude those, models, settings and credentials. |
 | [Universal timing](src-tauri/src/library/universal.rs) | Audio Master, Video Master or Hybrid sections; drafts and locked approvals pin source hashes | Read the approved revision explicitly. A later draft does not supersede it. |
-| [Engine queue](src-tauri/src/engine.rs) | Participating Film, Sound and Studio work shares one running ticket. Holds block new starts; abandoned owners become interrupted. | Studio can close. External ComfyUI work can continue. Reconcile outputs before retrying. |
+| [Engine queue](src-tauri/src/engine.rs) | Participating Film, Sound, Worlds, native Motion H3 and Studio work shares one running ticket. Holds block new starts; abandoned owners become interrupted. | Studio can close. External ComfyUI work can continue. Reconcile outputs before retrying. |
 | [Model management](src-tauri/src/models.rs) | Packages, hardware information, registered files and verification | Track installed weights separately from runtime and workflow readiness. |
 | [Local assistant](src-tauri/src/mcp.rs) | Studio routes permitted tools over stdio and checks access per call | Preserve each editor’s permissions and approval rules. Approved timing is separately opt-in and read-only. |
 
@@ -126,7 +126,7 @@ Use small, versioned manifests referencing immutable media. Start with folders t
 
 **Time conversion.** Use zero-based, start-inclusive, end-exclusive intervals. Keep native timestamps and convert absolute boundaries rather than rounding each clip independently. An eight-second H3 take at 24 fps contains 192 frames. It occupies 240 Film frames and 384,000 samples per channel at Studio’s 48 kHz timing rate. Convert cadence and resample audio without changing elapsed time. Record any trim, hold or speed change separately.
 
-**Job recovery.** Validate inputs before queueing. Keep editorial approval distinct from compute state. Persist the request before submission and reconcile the server ID after interruption. Reuse a cached take only when the recipe and input hashes match and its files verify. A retry creates a new attempt; a completed job never approves itself. Add Motion scheduling only when its worker can hold the engine ticket through actual inference and reconcile cancellation.
+**Job recovery.** Validate inputs before queueing. Keep editorial approval distinct from compute state. Persist the request before submission and reconcile the server ID after interruption. Reuse a cached take only when the recipe and input hashes match and its files verify. A retry creates a new attempt; a completed job never approves itself. Native Motion 0.2.0 holds the `Motion H3` engine ticket through inference and supports cancellation; optional ComfyUI runs remain outside the shared queue.
 
 ## Delivery phases
 
@@ -135,7 +135,7 @@ These phases are dependency gates, not release dates. The first useful milestone
 | Phase | Build in order | Exit test |
 | --- | --- | --- |
 | **1 · Portable shot** | Film shot identity and timing → Canvas reference bundle → manual Motion take import → Sound locks | Move the bundle, relink it, replace one shot and undo. Verify adjacent frames, cue positions and mix hash. |
-| **2 · Motion integration** | Studio installation and offline discovery → capability checks → FL2VA and Ref2VA bindings → scheduling, cache and recovery → opt-in automation | Test each family on AMD, missing dependencies, cancellation and interrupted jobs. Reopen without duplicate submission. Older kits still load. |
+| **2 · Motion integration** | Studio installation, native Vulkan setup and `Motion H3` scheduling (0.2.0) → capability checks → automated FL2VA and Ref2VA shot exchange, cache and recovery → opt-in automation | Test each family on AMD (Text, Image and Video modes verified on RX 7900 XT), missing dependencies, cancellation and interrupted jobs. Reopen without duplicate submission. Older kits still load. |
 | **3 · Reusable production** | Reference tray → Forge revisions and Worlds guides → series, animation, reference and ad workflows | Reuse a cast and set across two episodes. Change one variant and show exactly which shots need rebuilding. |
 | **4 · Controlled reshoots** | Range and mask track → tracking and compositing → optional pose, depth and temporal edits | Compare boundaries, untouched pixels before encoding, subject identity, flicker and audio sync. Disable the revision to recover the source. |
 | **5 · Delivery and catalog** | Searchable local scripts and episodes → rights, previews, subtitles, stems and export manifests | Reopen a delivery pack offline, verify media and identify the approved cut, mix and sources. |

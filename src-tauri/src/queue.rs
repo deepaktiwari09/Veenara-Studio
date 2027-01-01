@@ -8,6 +8,7 @@ const ENGINES: &[&str] = &[
     "Film render",
     "Blender",
     "ComfyUI",
+    "Motion H3",
     "Film lab",
     "HyperFrames",
     "Speech",

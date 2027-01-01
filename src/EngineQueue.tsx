@@ -21,6 +21,7 @@ export const required: Record<string, string> = {
   film: "0.96.1",
   sound: "0.16.1",
   worlds: "1.0.0",
+  motion: "0.2.0",
 };
 export function EngineQueue({
   editors,
@@ -180,6 +181,7 @@ export function EngineQueue({
         </summary>
         <p>
           Pausing an engine holds its next tasks. Other engines can continue.
+          {" "}Motion H3 covers native Vulkan jobs. ComfyUI has its own queue.
         </p>
         <div className="engine-list">
           {data?.engines.map((name) => (

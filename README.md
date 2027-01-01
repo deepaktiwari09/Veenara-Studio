@@ -2,7 +2,13 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.7.4) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.8.0) · [Motion setup](MOTION.md)
+
+## 1.8.0 · Native Motion models & tools
+
+Install Studio 1.8.0, then choose **Applications → Motion → Install** or **Update** for Motion 0.2.0. Open **Motion models & tools** on the Motion card (under **AI models**) to inspect local file inventory, verify SHA-256 hashes offline without downloading, or run resumable setup with MiniMax H3 license consent and cancel support.
+
+Motion 0.2.0 uses **Native Vulkan** by default (no ComfyUI required), powered by `stable-diffusion.cpp` (`400a530`) and FFmpeg `9.1`, with four modes: **Text to Video**, **Image to Video** (first frame, last frame or both), **Video to Video** (first 2 seconds of a reference video; source audio ignored) and **References** (1–3 images). Native jobs share Studio's engine queue under **Motion H3**. Models default to `C:\AI-Models\Video\MiniMax-H3` and runtimes to `C:\AI-Models\Runtimes` (override with `VEENARA_MOTION_ROOT`). ComfyUI remains available as an optional advanced engine with its own separate queue. Text to Video, Image to Video and Video to Video were verified live on RX 7900 XT Vulkan (see [MOTION.md](MOTION.md) for exact filenames, timings, limits, license terms and verification scope).
 
 ## 1.7.4 · Motion joins Applications
 

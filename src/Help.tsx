@@ -32,7 +32,7 @@ const tour = [
   ],
   [
     "Applications",
-    "Install and open all six editors here. For video generation, choose Motion model setup on the Motion card.",
+    "Install and open all six editors here. For video generation, choose Motion models & tools on the Motion card.",
     LayoutGrid,
   ],
   [
@@ -42,12 +42,12 @@ const tour = [
   ],
   [
     "AI models",
-    "Start with just the editors. When you need AI, choose a setup profile or use Find existing to reuse local models.",
+    "Choose Motion models & tools for native Vulkan video. For other models, choose a setup profile or use Find existing.",
     Boxes,
   ],
   [
     "Queue",
-    "Film, Sound and Worlds share one slot for heavy jobs. Track Motion jobs separately in Motion or ComfyUI.",
+    "Film, Sound, Worlds and native Motion H3 jobs share one slot. ComfyUI jobs use a separate queue.",
     ListOrdered,
   ],
   [
