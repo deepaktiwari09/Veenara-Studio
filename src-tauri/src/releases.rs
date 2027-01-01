@@ -98,6 +98,7 @@ impl Package {
             "canvas" if version == Version::new(1, 3, 0) => "download/v1.7.2".into(),
             "canvas" if version == Version::new(1, 4, 0) => "download/v1.7.3".into(),
             "canvas" if version == Version::new(1, 5, 0) => "download/v1.9.2".into(),
+            "canvas" if version == Version::new(1, 5, 1) => "download/v1.9.4".into(),
             "motion" if version == Version::new(0, 1, 1) => "download/v1.7.4".into(),
             "motion" if version == Version::new(0, 2, 0) => "download/v1.8.0".into(),
             "motion" if version == Version::new(0, 2, 1) => "download/v1.8.1".into(),

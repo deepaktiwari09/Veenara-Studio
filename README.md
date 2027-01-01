@@ -2,7 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.3) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.4) · [Motion setup](MOTION.md)
+
+## 1.9.4 · Canvas 1.5.1 dynamic base models
+
+Ships signed **Veenara Canvas 1.5.1**, adding header-based discovery and **Base model** selection across all Canvas image families (including Krea 2 checkpoints such as `lustify-v10-krea-turbo-fp8.safetensors` alongside MiniMax H3 `FineView v2 · Q6_K`).
 
 ## 1.9.3 · Motion 0.6.1 & native W3/W5/W6 H3 quantization
 
