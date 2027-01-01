@@ -2,7 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.1) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.2) · [Motion setup](MOTION.md)
+
+## 1.9.2 · Shared AI upscaling and project folders
+
+Studio manages Real-ESRGAN for Canvas 1.5.0 and Motion 0.6.0. Organize History into projects in either editor. Motion also supports recoverable deletion, custom output folders, H3 base model selection and direct frame selection from Canvas.
 
 ## 1.9.1 · Motion 0.5.0 clock, thumbnails, analytics & history prefill
 

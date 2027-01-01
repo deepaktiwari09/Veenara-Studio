@@ -1,8 +1,16 @@
-# Veenara Motion 0.5.0 · Windows x64
+# Veenara Motion 0.6.0 · Windows x64
 
-[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.1/Veenara-Motion-0.5.0-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.1) · [Architecture](ARCHITECTURE.md)
+[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.2/Veenara-Motion-0.6.0-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.2) · [Architecture](ARCHITECTURE.md)
 
-**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.9.1, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.9.2, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+
+## Projects, models and Canvas images · Motion 0.6.0
+
+- Create a project with **+** beside Projects. Drop History shots on a folder or use **Move to project**. Removing a folder leaves its clips in **Unfiled**. These folders organize History without moving video files.
+- Use **Trash** to restore deleted shots. For custom output folders, keep the drive connected: the video stays on that drive in `.motion-trash` until restored or permanently deleted. Changing the output folder applies to new renders.
+- Click a frame or image reference and choose **Canvas Images** or **From device**. For AI upscaling, install and select a Real-ESRGAN model in Studio before using Upscale.
+- Choose an H3 **Base model** independently of LoRAs. Native scans `Video\MiniMax-H3`, its `BaseModels` folder and `ComfyUI\diffusion_models`. Hybrid files such as PinkCherry can appear without FL2VA or REF2VA tags. Check the model author's supported modes. ComfyUI lists its own installed checkpoints.
+- MCP: `motion.list_base_models` lists native options. Pass the exact filename as `model` to `motion.generate_video`, or omit it to use the mode default.
 
 ## History, live clock, thumbnails & analytics · Motion 0.5.0
 

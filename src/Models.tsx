@@ -3,6 +3,7 @@ import { Channel, invoke } from "@tauri-apps/api/core";
 import { Connections } from "./Connections";
 import { Adapters } from "./Adapters";
 import { MotionSetup, useMotionSetup } from "./MotionSetup";
+import { UpscaleSetup, useUpscaleSetup } from "./UpscaleSetup";
 import { CopyPath, formatBytes } from "./CopyPath";
 import {
   AudioLines,
@@ -222,6 +223,7 @@ export function Models({
   const uid = useId();
   const [data, setData] = useState<Inventory>();
   const motion = useMotionSetup(busy, setBusy);
+  const upscale = useUpscaleSetup(active && !settings && (tab === "Video" || tab === "Image"), busy, setBusy);
   const [selected, setSelected] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
@@ -345,6 +347,7 @@ export function Models({
   }
 
   function refreshAll() {
+    void upscale.run("status");
     setLoraRefresh((n) => n + 1);
     if (!motion.action) void motion.run("inventory");
     void run(async () => "Local inventory refreshed.");
@@ -945,6 +948,7 @@ export function Models({
         hidden={tab !== "Video"}
       >
         <div className="panel-body">
+          <UpscaleSetup setup={upscale} />
           <MotionSetup motion={motion} />
         </div>
       </div>
@@ -967,6 +971,7 @@ export function Models({
               )}
             </p>
           </div>
+          <UpscaleSetup setup={upscale} />
           <PackageToolbar
             uid={`${uid}-image`}
             label="image models"

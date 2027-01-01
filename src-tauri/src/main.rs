@@ -8,6 +8,7 @@ mod mcp;
 mod models;
 mod motion;
 mod motion_setup;
+mod upscale;
 mod offline;
 mod queue;
 mod releases;
@@ -232,6 +233,7 @@ fn main() {
             motion::list_motion_loras,
             motion_setup::motion_setup,
             motion_setup::stop_motion_setup,
+            upscale::upscale_setup,
             mcp::canvas_adapters,
             models::choose_folder,
             models::prepare_models,

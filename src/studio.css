@@ -706,6 +706,28 @@ progress {
   color: inherit;
 }
 
+.upscale-setup fieldset,
+.upscale-setup .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.upscale-setup fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0.6rem 0;
+  min-inline-size: 0;
+}
+.upscale-setup legend {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.upscale-setup input {
+  vertical-align: middle;
+  accent-color: var(--accent);
+  margin: 0 0.35rem 0 0;
+}
+
 /* Search + filter toolbar */
 .package-toolbar {
   display: flex;
