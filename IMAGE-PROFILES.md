@@ -4,7 +4,7 @@
 
 ## Recipes at stable-diffusion.cpp `400a530`
 
-The model links document component compatibility; the settings links give steps and CFG. Sizes count only the listed files.
+The table records original upstream recipes. The packaged `args` now use Veenara Balanced: MOSS 30/3, Anima 10/1, Qwen 25/1, Krea 8/1, Klein 4/1. Canvas resolves the actual schedule from its bundled `sampling.json` and native dimensions. Sizes count only the listed files.
 
 | Model | Encoder and VAE | Steps / CFG | Bytes |
 | --- | --- | --- | ---: |

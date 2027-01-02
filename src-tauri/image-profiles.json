@@ -13,7 +13,7 @@
     "vulkan": true,
     "args": [
       "--steps",
-      "20",
+      "30",
       "--sampling-method",
       "euler",
       "--cfg-scale",
@@ -104,7 +104,7 @@
     "id": "anima-turbo-v1.2b",
     "key": "anima",
     "title": "Anima Turbo · v1.2b",
-    "detail": "Canvas · 8-step illustration and anime generation",
+    "detail": "Canvas · 8–12 step illustration and anime generation",
     "license": "CircleStone Labs Non-Commercial License v1.2 · non-commercial, non-production model use; NVIDIA derivative terms apply",
     "licenseUrl": "https://huggingface.co/circlestone-labs/Anima/blob/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/LICENSE.md",
     "optional": true,
@@ -114,7 +114,7 @@
     "vulkan": true,
     "args": [
       "--steps",
-      "8",
+      "10",
       "--sampling-method",
       "euler",
       "--cfg-scale",
@@ -208,11 +208,11 @@
     "vulkan": true,
     "args": [
       "--steps",
-      "20",
+      "25",
       "--sampling-method",
       "euler",
       "--cfg-scale",
-      "6"
+      "1"
     ],
     "inputs": {
       "--diffusion-model": "diffusion_models/qwen_image_2.1_Q6_K.gguf",
