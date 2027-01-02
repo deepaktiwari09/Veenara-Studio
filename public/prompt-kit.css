@@ -379,6 +379,7 @@ dialog.pk.pk-side {
 .pk .pk-row:has(> .pk-row:first-child) { justify-content: space-between; }
 .pk .pk-filters input { flex: 1 1 190px; }
 .pk .pk-filters select { font-size: 13px; }
+.pk .pk-groups { max-height: 112px; overflow: auto; padding: 2px; overscroll-behavior: contain; }
 .pk .pk-grid {
   display: grid;
   gap: 12px;

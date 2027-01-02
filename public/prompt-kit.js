@@ -13,6 +13,8 @@
     lighting: "M17 12a5 5 0 1 0-10 0 5 5 0 0 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1",
     composition: "M3 4h18v16H3ZM9 4v16m6-16v16M3 10h18M3 15h18",
     angle: "M20 5 3 19h18M10 13q3 2 3 6", editing: "M3 4h18v16H3ZM7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4",
+    film: "M3 5h18v14H3ZM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4M10 9.5l5 2.5-5 2.5Z",
+    custom: "M4 6h16M4 12h10M4 18h16M18 10v6M15 13h6",
     library: "M4 4v16M9 4v16m5-15 6 14", save: "M5 3h14v18l-7-5-7 5Z",
     undo: "M9 14 4 9l5-5M4 9h10a6 6 0 1 1 0 12h-3",
     preview: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
@@ -60,10 +62,38 @@
     node.setAttribute("aria-label", name);
     return node;
   };
+  const validCatId = key => typeof key === "string" && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(key);
+  const humanize = key => String(key || "").replace(/[_-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+  const localLabel = labels => {
+    if (!labels || typeof labels !== "object") return "";
+    const lang = navigator.language || "en";
+    return labels[lang] || labels[lang.split("-")[0]] || labels.en || "";
+  };
+  const iconKey = key => Object.hasOwn(icons, key) ? key : /film|genre|cinema/i.test(String(key)) ? "film" : "custom";
+  function collectCategories(items, mediaScope = "both") {
+    const out = {...categories};
+    const extras = new Map();
+    for (const x of items || []) {
+      if (!x || x.kind !== "preset" || x.archived || !validCatId(x.category) || Object.hasOwn(categories, x.category)) continue;
+      if (!fits(x, mediaScope)) continue;
+      const existing = extras.get(x.category);
+      const label = localLabel(x.sourceInfo?.category) || x.categoryLabel || humanize(x.category);
+      const order = Number.isFinite(x.sourceInfo?.categoryOrder) ? x.sourceInfo.categoryOrder : 99999;
+      if (!existing) extras.set(x.category, {key: x.category, label, order});
+      else {
+        if (order < existing.order) existing.order = order;
+        if (!existing.label && label) existing.label = label;
+      }
+    }
+    for (const entry of [...extras.values()].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label))) {
+      out[entry.key] = entry.label;
+    }
+    return out;
+  }
   function icon(key) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     const path = document.createElementNS(svg.namespaceURI, "path");
-    path.setAttribute("d", icons[key] || icons.style);
+    path.setAttribute("d", icons[iconKey(key)] || icons.custom);
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
     svg.append(path);
@@ -187,7 +217,7 @@
     bitmap.close();
     return canvas.toDataURL("image/jpeg", .84);
   }
-  function edit(o, original, asset) {
+  function edit(o, original, asset, catMap = categories) {
     const item = {...original};
     const card = item.kind === "card", preset = item.kind === "preset";
     const m = modal(card ? "Model card" : `${item.id ? "Edit" : "Save"} ${item.kind}`);
@@ -235,7 +265,11 @@
     } else {
       add("media", "Available for", select("Available for", media, item.media || o.media));
       if (preset) {
-        add("category", "Category", select("Category", categories, item.category || "style"));
+        const opts = {...catMap};
+        if (validCatId(item.category) && !Object.hasOwn(opts, item.category)) {
+          opts[item.category] = localLabel(item.sourceInfo?.category) || humanize(item.category);
+        }
+        add("category", "Category", select("Category", opts, item.category || "style"));
         add("subcategory", "Subcategory");
       }
       const text = add("text", "Prompt · use [subject] for a template field", field(item.text, 5), true);
@@ -314,7 +348,7 @@
     const name = obj => obj?.labels?.[language] || obj?.labels?.[language.split("-")[0]] || obj?.labels?.en;
     return data.presets.flatMap(p => {
       const c = map.get(p.categoryId), sub = map.get(p.subCategoryId);
-      if (!c || !Object.hasOwn(categories, c.id)) {
+      if (!c || !validCatId(c.id)) {
         issues.add(`Unknown category: ${p.categoryId}`);
         return [];
       }
@@ -323,9 +357,10 @@
       for (const key of slotsIn(p.prompt)) {
         if (!/^(subject|object a|object b)$/i.test(key)) issues.add(`Check field: [${key}]`);
       }
+      const mediaScope = Object.hasOwn(media, c.mediaScope) ? c.mediaScope : "both";
       return [{
         id: `topview:${p.id}`, kind: "preset", title: name(p) || p.id, text: p.prompt,
-        category: c.id, subcategory: name(sub) || "", media: c.mediaScope, sort: p.sort,
+        category: c.id, subcategory: name(sub) || "", media: mediaScope, sort: p.sort,
         status: p.status, archived: p.status === "disabled", sourcePack: "topview",
         sourceInfo: {id: p.id, labels: p.labels, category: c.labels, subcategory: sub?.labels,
           subCategoryId: p.subCategoryId, parentId: sub?.parentId, categoryOrder: c.sort,
@@ -443,6 +478,8 @@
     search.autofocus = !!choose;
     const controls = el("search", "pk-row pk-filters");
     const groups = row(), grid = el("div", "pk-grid");
+    groups.classList.add("pk-groups");
+    let catMap = {...categories};
     const file = el("input");
     file.type = "file";
     file.accept = ".json,.md,application/json";
@@ -513,19 +550,29 @@
           tools.append(button(`Download previews (${missing})`, downloadMissing, "", "Download preview images from imported preset URLs for offline use"));
         }
       }
-      if (kind !== "card") tools.append(button(`+ New ${kind}`, () => edit(o, {kind, category, media: o.media}), "pk-primary"));
+      if (kind !== "card") tools.append(button(`+ New ${kind}`, () => edit(o, {kind, category, media: o.media}, undefined, catMap), "pk-primary"));
       controls.replaceChildren(search);
+      catMap = collectCategories(catalog, o.media);
       const list = records();
       function filter(key, title, entries) {
         if (!Object.hasOwn(entries, filters[key])) filters[key] = "";
         controls.append(select(title, {"": title, ...entries}, filters[key], value => {
           filters[key] = value;
-          render();
+          if (key === "category") {
+            filters.subcategory = "";
+            build();
+          } else {
+            render();
+          }
         }));
       }
-      const distinct = key => Object.fromEntries(unique(list.map(x => x[key])).sort().map(v => [v, v]));
+      const distinct = (key, src = list) => Object.fromEntries(unique(src.map(x => x[key])).sort().map(v => [v, v]));
       if (!category && o.media === "both") filter("media", "All media", media);
-      if (!category && kind === "preset") filter("category", "All categories", categories);
+      if (!category && kind === "preset") {
+        filter("category", "All categories", catMap);
+        const subSrc = filters.category ? list.filter(x => x.category === filters.category) : list;
+        if (subSrc.some(x => x.subcategory)) filter("subcategory", "Subcategories", distinct("subcategory", subSrc));
+      }
       if (kind === "preset") filter("source", "All sources", sources);
       if (!category && list.some(x => x.model)) filter("model", "All models", distinct("model"));
       if (list.some(x => x.collection)) filter("collection", "Collections", distinct("collection"));
@@ -536,7 +583,13 @@
       filter("view", "All active", {favorite: "Favorites", recent: "Recently used", archived: "Archived"});
       groups.replaceChildren();
       if (category) {
-        const names = unique(list.map(x => x.subcategory));
+        const subOrder = new Map();
+        for (const x of list) {
+          if (!x.subcategory) continue;
+          const ord = Number.isFinite(x.sourceInfo?.subcategoryOrder) ? x.sourceInfo.subcategoryOrder : 99999;
+          if (!subOrder.has(x.subcategory) || ord < subOrder.get(x.subcategory)) subOrder.set(x.subcategory, ord);
+        }
+        const names = [...subOrder.keys()].sort((a, b) => subOrder.get(a) - subOrder.get(b) || a.localeCompare(b));
         if (names.length) for (const name of ["", ...names]) {
           groups.append(toggle(name || "All", name === sub, () => { sub = name; build(); }));
         }
@@ -548,15 +601,16 @@
       const active = selected.some(p => p.id === x.id);
       const text = x.text || x.description || "Add a description";
       const srcLabel = builtin(x) ? "Built-in" : x.sourcePack === "topview" ? "TopView" : null;
-      const meta = [x.assetType, categories[x.category], x.subcategory, media[x.media], x.model,
-        x.collection, srcLabel, kind === "card" && (installed(x) ? "Installed" : "Missing")].filter(Boolean);
+      const catLabel = catMap[x.category] || localLabel(x.sourceInfo?.category) || (x.category ? humanize(x.category) : "");
+      const meta = unique([x.assetType, catLabel, x.subcategory, media[x.media], x.model,
+        x.collection, srcLabel, kind === "card" && (installed(x) ? "Installed" : "Missing")]);
       const asset = inventory.find(a => a.id === x.id);
       const open = () => {
         if (kind === "card") {
           const {unsaved, ...item} = x;
-          edit(o, asset ? {...item, model: asset.model, media: asset.media, assetType: asset.assetType} : item, asset);
+          edit(o, asset ? {...item, model: asset.model, media: asset.media, assetType: asset.assetType} : item, asset, catMap);
         } else if (choose && !x.archived) choose(x);
-        else edit(o, builtin(x) ? copy(x) : x);
+        else edit(o, builtin(x) ? copy(x) : x, undefined, catMap);
       };
       const main = button("", open, "pk-main", text);
       if (imageData(x.thumbnail)) {
@@ -586,8 +640,8 @@
       named(star, `Favorite ${x.title}`);
       const actions = row(star);
       if (kind !== "card") {
-        if (choose && !builtin(x)) actions.append(button("Edit", () => edit(o, x)));
-        actions.append(button("Duplicate", () => edit(o, copy(x))));
+        if (choose && !builtin(x)) actions.append(button("Edit", () => edit(o, x, undefined, catMap)));
+        actions.append(button("Duplicate", () => edit(o, copy(x), undefined, catMap)));
       } else actions.append(button("Edit card", open));
       if (!builtin(x) && !x.unsaved) {
         actions.append(button(x.archived ? "Restore" : "Archive", () => save(o, {...x, archived: !x.archived})));
@@ -613,7 +667,7 @@
         if (filters.source && sourceOf(x) !== filters.source) return false;
         if (filters.status === "installed" && !installed(x) || filters.status === "missing" && installed(x) ||
             filters.status === "description" && x.description || filters.status === "preview" && hasPhoto(x)) return false;
-        if (["media", "model", "category", "collection", "assetType"].some(key => filters[key] && filters[key] !== x[key])) return false;
+        if (["media", "model", "category", "subcategory", "collection", "assetType"].some(key => filters[key] && filters[key] !== x[key])) return false;
         const haystack = [x.title, x.text, x.description, x.tags, x.collection, x.triggers, x.model, x.subcategory, x.category].join(" ").toLowerCase();
         return query.every(q => haystack.includes(q));
       });
@@ -704,6 +758,8 @@
     const editor = el("div", "pk-editor", tags, slotHint, input, toolbar);
     head.classList.add("pk-head");
     const catButtons = new Map();
+    let catMap = {...categories};
+    let catKey = "";
 
     function currentSnapshot(finalOverride) {
       return {
@@ -907,7 +963,7 @@
       void runCompose();
     }
     function library(category) {
-      const m = modal(category ? categories[category] : "Prompt library", category ? "pk-side" : "pk-library");
+      const m = modal(category ? (catMap[category] || humanize(category)) : "Prompt library", category ? "pk-side" : "pk-library");
       const controller = new AbortController();
       m.dialog.addEventListener("close", () => controller.abort(), {once: true});
       browser(o, m.body, controller.signal, x => {
@@ -975,18 +1031,36 @@
       headBtn("save", "Save", savePrompt, "Save as a prompt or template"),
       undoBtn
     );
-    for (const [key, title] of Object.entries(categories)) {
-      if (o.media === "image" && ["movement", "editing", "sound", "continuity"].includes(key)) continue;
-      const b = el("button", "pk-icon-btn");
-      b.type = "button";
-      b.setAttribute("aria-label", `${title} presets`);
-      b.setAttribute("aria-pressed", "false");
-      b.title = title;
-      b.append(icon(key));
-      b.addEventListener("click", () => library(key));
-      catButtons.set(key, b);
-      catGroup.append(b);
+    function renderCategoryButtons() {
+      const sig = Object.entries(catMap).map(([k, v]) => `${k}=${v}`).join("\n");
+      if (sig === catKey) return;
+      catKey = sig;
+      catButtons.clear();
+      catGroup.replaceChildren();
+      for (const [key, title] of Object.entries(catMap)) {
+        if (o.media === "image" && ["movement", "editing", "sound", "continuity"].includes(key)) continue;
+        const b = el("button", "pk-icon-btn");
+        b.type = "button";
+        b.setAttribute("aria-label", `${title} presets`);
+        b.setAttribute("aria-pressed", "false");
+        b.title = title;
+        b.append(icon(key));
+        b.addEventListener("click", () => library(key));
+        if (!("focusGroup" in HTMLElement.prototype)) b.tabIndex = catButtons.size ? -1 : 0;
+        catButtons.set(key, b);
+        catGroup.append(b);
+      }
+      draw();
     }
+    async function syncCategories() {
+      try {
+        const items = await o.invoke({action: "list", kind: "preset"});
+        if (signal.aborted) return;
+        catMap = collectCategories(items, o.media);
+        renderCategoryButtons();
+      } catch { /* Keep built-in categories if catalog is busy. */ }
+    }
+    renderCategoryButtons();
     const previewBtn = button("Preview", () => preview({}), "pk-preview-btn", "Inspect the composed prompt sent to the model");
     previewBtn.prepend(icon("preview"));
     endGroup.append(previewBtn);
@@ -1002,10 +1076,12 @@
       }
     }, {signal});
     input.addEventListener("input", draw, {signal});
-    window.addEventListener("focus", draw, {signal});
+    window.addEventListener("focus", () => { draw(); void syncCategories(); }, {signal});
+    window.addEventListener("prompt-catalog-change", () => { void syncCategories(); }, {signal});
     wireToolbarFocus(toolbar, signal);
     root.append(head, editor);
     draw();
+    void syncCategories();
     return {
       refresh: draw,
       compose: () => compose(),
