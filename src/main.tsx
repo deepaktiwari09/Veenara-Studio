@@ -7,6 +7,7 @@ import {
   ListOrdered,
   LayoutGrid,
   LibraryBig,
+  NotebookPen,
   Settings,
   Download,
   Wrench,
@@ -26,6 +27,7 @@ import { version } from "../package.json";
 import { Models, type ModelsTab } from "./Models";
 import motionIcon from "./motion.svg";
 import { Library } from "./Library";
+import { PromptLibrary } from "./PromptLibrary";
 import { useStudioHelp } from "./Help";
 import { EngineQueue, required } from "./EngineQueue";
 import "./studio.css";
@@ -292,7 +294,7 @@ function Studio() {
   });
   const toggleLabel = collapsed ? "Expand sidebar" : "Collapse sidebar";
   const [page, setPage] = useState<
-    "Applications" | "AI models" | "Library" | "Settings" | "Queue"
+    "Applications" | "AI models" | "Library" | "Prompt Library" | "Settings" | "Queue"
   >(() => {
     const saved = localStorage.getItem("startPage");
     return saved === "AI models" ||
@@ -454,6 +456,7 @@ function Studio() {
           [
             ["Applications", LayoutGrid],
             ["Library", LibraryBig],
+            ["Prompt Library", NotebookPen],
             ["AI models", Boxes],
             ["Queue", ListOrdered],
             ["Settings", Settings],
@@ -506,6 +509,7 @@ function Studio() {
           }))}
         />
       )}
+      {page === "Prompt Library" && <PromptLibrary />}
       <Library
         active={page === "Library"}
         help={help.icon("Library")}

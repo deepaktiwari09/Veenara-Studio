@@ -1,8 +1,10 @@
-# Veenara Motion 0.6.2 · Windows x64
+# Veenara Motion 0.7.0 · Windows x64
 
-[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.9.5/Veenara-Motion-0.6.2-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.5) · [Architecture](ARCHITECTURE.md)
+[Download installer](https://github.com/deepaktiwari09/Veenara-Studio/releases/download/v1.10.0/Veenara-Motion-0.7.0-Windows-x64.exe) · [Checksums and release notes](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.10.0) · [Architecture](ARCHITECTURE.md)
 
-**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.9.5, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
+Use Studio 1.10.0 and Canvas 1.6.0 to share a local Prompt Library. In Motion, combine lens, movement, light and editing presets and add thumbnail cards for your video models and LoRAs.
+
+**Powered by MiniMax H3.** Choose **Applications → Motion → Install** or **Update** in Studio 1.10.0, import the six-editor kit, or run the direct installer. Windows WebView2 is required. **Native Vulkan is the default engine** and needs no ComfyUI server. The installer itself contains no inference runtime, model weights or cloud credentials.
 
 ## 25-second native duration & Extend · Motion 0.6.2
 

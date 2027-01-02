@@ -564,8 +564,8 @@ mod tests {
         .unwrap();
         for (product, version) in [
             (&PRODUCTS[3], "0.1.0"),
-            (&PRODUCTS[4], "1.5.1"),
-            (&PRODUCTS[5], "0.6.2"),
+            (&PRODUCTS[4], "1.6.0"),
+            (&PRODUCTS[5], "0.7.0"),
         ] {
             let catalog = releases::catalog(product, dir.path()).unwrap();
             let available = options(&State::Missing, &catalog, dir.path());
@@ -619,6 +619,10 @@ mod tests {
         );
         assert_eq!(
             actions(Version::new(0, 6, 2)),
+            [Action::Update, Action::Uninstall, Action::Download]
+        );
+        assert_eq!(
+            actions(Version::new(0, 7, 0)),
             [Action::Repair, Action::Uninstall, Action::Download]
         );
     }

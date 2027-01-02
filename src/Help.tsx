@@ -19,6 +19,7 @@ import { sections, topics, type Section } from "./helpTopics";
 const icons = {
   Applications: LayoutGrid,
   Library: LibraryBig,
+  "Prompt Library": LibraryBig,
   "AI models": Boxes,
   Queue: ListOrdered,
   Settings,

@@ -1,6 +1,7 @@
 export const sections = [
   "Applications",
   "Library",
+  "Prompt Library",
   "AI models",
   "Queue",
   "Settings",
@@ -60,6 +61,12 @@ export const topics: Record<Section, Guide[]> = {
       "Uninstall removes the application and keeps its data. Confirm only after saving and closing the editor.",
       "For installations managed outside Studio, use Uninstall in Windows. Review any data removal options there.",
     ),
+  ],
+  "Prompt Library": [
+    guide("Reuse a look across Canvas and Motion", "presets templates lora prompts",
+      "Save a prompt for both media types in Canvas, then open the library beside the prompt in Motion.",
+      "Use model cards to describe checkpoints and LoRAs. Add trigger words, recommended strengths and a thumbnail.",
+      "To share the library with agents, enable Prompt Library in Connections. Editor access is controlled separately."),
   ],
   Library: [
     guide(

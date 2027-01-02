@@ -16,11 +16,16 @@ use windows_sys::Win32::{
     UI::WindowsAndMessaging::*,
 };
 
+#[path = "prompt_tools.rs"]
+mod prompt_tools;
+
 #[derive(Default, Serialize, Deserialize)]
 struct Policy {
     film: bool,
     #[serde(default)]
     projects: bool,
+    #[serde(default)]
+    prompts: bool,
     background: bool,
 }
 fn config() -> Result<PathBuf> {
@@ -72,6 +77,24 @@ pub(crate) fn setup_canvas() -> Result<()> {
     ensure!(output.status.success(), "Canvas setup requires CPython 3.12 x64. {}",
         String::from_utf8_lossy(&output.stderr).chars().take(800).collect::<String>());
     Ok(())
+}
+
+#[tauri::command]
+pub async fn prompt_inventory(tool: String) -> Result<Value, String> {
+    local::blocking(move || {
+        let product = match tool.as_str() {
+            "canvas.get_capabilities" => &PRODUCTS[4],
+            "motion.list_loras" | "motion.list_base_models" => &PRODUCTS[5],
+            _ => bail!("Unknown inventory request"),
+        };
+        ensure!(standalone_access(&local::home()?, product.id, None)? != "off", "Editor access disabled");
+        let exe = standalone_exe(product).context("Editor unavailable")?;
+        let result = sound::editor_rpc(&exe, json!({
+            "jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":tool,"arguments":{}}
+        }), product)?;
+        ensure!(result["isError"] != true, "Editor inventory unavailable");
+        Ok(serde_json::from_str(result["content"][0]["text"].as_str().context("Missing inventory")?)?)
+    }).await
 }
 
 #[tauri::command]
@@ -271,11 +294,13 @@ fn connection_state(
                 let (id, mode) = key.split_once(':').unwrap();
                 standalone_access(&root, id, Some(mode))?;
             }
-            "film" | "background" | "projects" => {
+            "film" | "background" | "projects" | "prompts" => {
                 if key == "film" {
                     p.film = on
                 } else if key == "projects" {
                     p.projects = on
+                } else if key == "prompts" {
+                    p.prompts = on
                 } else {
                     p.background = on
                 }
@@ -317,7 +342,7 @@ fn connection_state(
             "canvasInstalled": standalone_exe(&PRODUCTS[4]).is_some(),
             "motion": standalone_access(&root, "motion", None).unwrap_or_else(|_| "off".into()),
             "motionInstalled": standalone_exe(&PRODUCTS[5]).is_some(),
-            "film":p.film,"projects":p.projects,"background":p.background,
+            "film":p.film,"projects":p.projects,"prompts":p.prompts,"background":p.background,
             "sound":access.as_ref().copied().unwrap_or(false),"warning":access.err().map(|e|e.to_string()),
             "filmStatus":status(film),"soundStatus":status(sound),"config":serde_json::to_string_pretty(&config)?
         }),
@@ -397,6 +422,16 @@ fn tools(method: &str, params: &Value) -> Result<Value> {
     let list = method == "tools/list";
     let name = params["name"].as_str().unwrap_or_default();
     let mut catalog = vec![];
+    if p.prompts {
+        if list {
+            catalog.extend(prompt_tools::catalog());
+        } else if prompt_tools::NAMES.contains(&name) {
+            drop(_guard);
+            let args = params.get("arguments").cloned().unwrap_or_else(|| json!({}));
+            let result = prompt_tools::call(name, args, crate::prompts::run)?;
+            return Ok(json!({"content":[{"type":"text","text":result.to_string()}]}));
+        }
+    }
     for product in &PRODUCTS[2..] {
         let prefix = format!("{}.", product.id);
         if !(list || name.starts_with(&prefix))
@@ -555,6 +590,13 @@ pub fn serve() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn legacy_project_access_does_not_expose_prompts() {
+        let policy: Policy = serde_json::from_value(json!({
+            "film":true, "projects":true, "background":false
+        })).unwrap();
+        assert!(!policy.prompts);
+    }
     #[test]
     #[ignore = "packaged Canvas with isolated VEENARA_CANVAS_HOME"]
     fn canvas_adapter_bridge() -> Result<()> {

@@ -13,6 +13,7 @@ type State = {
   motionInstalled: boolean;
   film: boolean;
   projects: boolean;
+  prompts: boolean;
   sound: boolean;
   background: boolean;
   filmStatus: string;
@@ -60,9 +61,9 @@ export function Connections({ busy }: { busy: boolean }) {
       </p>
       {data && (
         <>
-          {(["film", "sound", "background", "projects"] as const).map((key) => {
+          {(["film", "sound", "background", "projects", "prompts"] as const).map((key) => {
             const status =
-              key === "background" || key === "projects"
+              key === "background" || key === "projects" || key === "prompts"
                 ? ""
                 : data[`${key}Status`];
             return (
@@ -86,7 +87,7 @@ export function Connections({ busy }: { busy: boolean }) {
                       ? "Sound local clients"
                       : key === "projects"
                         ? "Approved project timing"
-                        : "Launch editors minimized when needed"}
+                        : key === "prompts" ? "Prompt Library" : "Launch editors minimized when needed"}
                   <small>
                     {key === "film"
                       ? "Connected clients can read and edit Film projects through Studio."
@@ -94,7 +95,7 @@ export function Connections({ busy }: { busy: boolean }) {
                         ? "Uses Sound’s own access switch. Existing job and microphone approvals apply."
                         : key === "projects"
                           ? "Share approved timing maps and asset references with local MCP clients. Drafts stay private."
-                          : "Reuse open editors. Restore a minimized editor from Applications to review jobs."}
+                          : key === "prompts" ? "Allow local MCP clients to read prompts, presets and model cards and compose text without generating media." : "Reuse open editors. Restore a minimized editor from Applications to review jobs."}
                   </small>
                 </span>
                 {status && <small>{status}</small>}

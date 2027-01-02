@@ -2,7 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.9.5) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.10.0) · [Motion setup](MOTION.md)
+
+## 1.10.0 · Prompt Library
+
+Update Canvas to 1.6.0 and Motion to 0.7.0. Save prompts for both editors, compose with 114 original visual presets and document models, checkpoints and LoRAs with thumbnails and usage notes. Studio can be closed while editing. Enable **Prompt Library** in Connections for read-only MCP search and composition. Use the prompt pack export separately from media Library backups.
 
 ## 1.9.5 · Motion 0.6.2 (25 s clips & Extend)
 

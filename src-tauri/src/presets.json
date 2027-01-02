@@ -1,0 +1,1142 @@
+[
+  {
+    "id": "builtin:style:daylight-documentary",
+    "kind": "preset",
+    "title": "Daylight documentary",
+    "text": "Use natural skin and surface texture, restrained contrast and a little grain in the shadows.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "Live action",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMzEiIGN5PSIyNCIgcj0iMTUiIGZpbGw9IiNmZmM0NzUiLz48cGF0aCBmaWxsPSIjMjM0NjYwIiBkPSJNMCA3MkwyNSAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxMTI3M2IiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjZmZjNDc1IiBkPSJNNTQgMTAwUTExMyA4OCA2OSA3NlE5NyA4MyA4NyAxMDBaIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:style:silver-print",
+    "kind": "preset",
+    "title": "Silver print",
+    "text": "Render in black and white with luminous midtones, velvety blacks and fine silver grain.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "Live action",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSIzMSIgcj0iMTYiIGZpbGw9IiNmZmY2ZGYiLz48cGF0aCBmaWxsPSIjNDQ0OTU4IiBkPSJNMCA3MkwzNCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxODFiMjQiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMCA4N0gxMTlNMTYgOTNIODBNODcgODRoNjQiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:style:faded-travel-slide",
+    "kind": "preset",
+    "title": "Faded travel slide",
+    "text": "Give reds a sun-bleached warmth, shift deep shadows toward blue and let bright edges bloom slightly.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "Live action",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODkiIGN5PSIzOCIgcj0iMTciIGZpbGw9IiNmZmVhOTMiLz48cGF0aCBmaWxsPSIjOTkzZjUyIiBkPSJNMCA3Mkw0MyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMzNDIzNDEiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmVhOTMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTEgMjJoMzFNMjEgMTZoMzciLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:style:studio-catalogue",
+    "kind": "preset",
+    "title": "Studio catalogue",
+    "text": "Show true material colors, clean contours and tiny surface details with a polished commercial finish.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "Live action",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTE4IiBjeT0iMjUiIHI9IjE4IiBmaWxsPSIjZmZlOWMzIi8+PHBhdGggZmlsbD0iIzE0Njc3OSIgZD0iTTAgNzJMNTIgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMGEzNTQ5IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZTljMyIgZD0iTTYyIDc4VjQxaDI0djM3TTkyIDc4VjUyaDEzdjI2Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:style:gouache-shapes",
+    "kind": "preset",
+    "title": "Gouache shapes",
+    "text": "Build the image from overlapping opaque brush shapes with dry, broken edges and flecks of paper showing through.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "2D animation",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDUiIGN5PSIzMiIgcj0iMTkiIGZpbGw9IiNmZGQ1OTUiLz48cGF0aCBmaWxsPSIjNTU0ODkyIiBkPSJNMCA3Mkw2MSAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMyNDFmNGMiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZGQ1OTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNSA4OGw0OS05LTE4IDkgMzktMy0zMiA5Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:style:ink-and-wash",
+    "kind": "preset",
+    "title": "Ink and wash",
+    "text": "Draw loose tapered ink contours over pale pools of watercolor that collect along the edges.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "2D animation",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNzQiIGN5PSIzOSIgcj0iMjAiIGZpbGw9IiNmZmZmZjIiLz48cGF0aCBmaWxsPSIjMzA1NDgxIiBkPSJNMCA3Mkw3MCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxNjJlNDkiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTMgNzRRMzAgNDggMjAgMjJNMjAgNTNsMTYtMjQiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:style:two-ink-poster",
+    "kind": "preset",
+    "title": "Two-ink poster",
+    "text": "Reduce the scene to navy and vermilion shapes on cream paper, using sparse halftone dots for midtones.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "2D animation",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTAzIiBjeT0iMjYiIHI9IjE1IiBmaWxsPSIjZmY1NzQxIi8+PHBhdGggZmlsbD0iI2E3NDM0NCIgZD0iTTAgNzJMNzkgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTYyZDRiIiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY1NzQxIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE4IDE2aDFtNyAwaDFtNyAwaDFNMjIgMjRoMW03IDBoMSIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:style:painted-cels",
+    "kind": "preset",
+    "title": "Painted cels",
+    "text": "Pair crisp character outlines and single-step shadow shapes with a softly painted background.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "2D animation",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VmYjQ4YSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTMyIiBjeT0iMzMiIHI9IjE2IiBmaWxsPSIjZmZmZmNlIi8+PHBhdGggZmlsbD0iIzk2NDk2MCIgZD0iTTAgNzJMMjggMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjNDkyODQ2IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZmZjZSIgZD0iTTkyIDgzbDEyLTQyIDEzIDQyIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:style:clay-workshop",
+    "kind": "preset",
+    "title": "Clay workshop",
+    "text": "Sculpt rounded forms in matte clay with shallow finger marks and small irregularities at the seams.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "3D animation",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzkwYjk4MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNTkiIGN5PSI0MCIgcj0iMTciIGZpbGw9IiNmNmNlNzQiLz48cGF0aCBmaWxsPSIjMzY2MTU1IiBkPSJNMCA3MkwzNyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxMjM3MzUiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjZjZjZTc0IiBkPSJNMzMgODJRMTQgNDAgMzggNDNRNjEgNDQgNDQgODJaIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:style:folded-paper",
+    "kind": "preset",
+    "title": "Folded paper",
+    "text": "Construct the scene from folded colored card with visible cut edges and narrow shadows between layers.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "3D animation",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2Q2ODY5MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODgiIGN5PSIyNyIgcj0iMTgiIGZpbGw9IiNmZmQ4YTYiLz48cGF0aCBmaWxsPSIjNzE0ODg2IiBkPSJNMCA3Mkw0NiAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMzNjFjNGIiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjZmZkOGE2IiBkPSJNOTEgODZMNzggNDggMTExIDcyWiIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:style:faceted-miniature",
+    "kind": "preset",
+    "title": "Faceted miniature",
+    "text": "Model broad triangular planes with subtle color changes across facets and compact toy-like proportions.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "3D animation",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzQ4OGFiNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTE3IiBjeT0iMzQiIHI9IjE5IiBmaWxsPSIjOTlmZmRjIi8+PHBhdGggZmlsbD0iIzE2NTM4NCIgZD0iTTAgNzJMNTUgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMDkyYjQ4IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzk5ZmZkYyIgZD0iTTI5IDY2TDU1IDMyIDY5IDUzWiIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:style:glazed-porcelain",
+    "kind": "preset",
+    "title": "Glazed porcelain",
+    "text": "Use smooth ceramic forms, fine painted details and glossy highlights that follow each curve.",
+    "category": "style",
+    "media": "both",
+    "subcategory": "3D animation",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ExZDRjZSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDQiIGN5PSI0MSIgcj0iMjAiIGZpbGw9IiNmZmY1ZTQiLz48cGF0aCBmaWxsPSIjNDU2Njk2IiBkPSJNMCA3Mkw2NCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMyOTM0NjAiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjZmZmNWU0IiBkPSJNMzggODZRMTMgNjkgNDIgNTBMMzggMzhINThMNTQgNTBRODMgNjkgNTggODZaIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:8-mm-fisheye",
+    "kind": "preset",
+    "title": "8 mm fisheye",
+    "text": "Use an 8 mm fisheye view with a bulging center and strongly bowed lines near the edges.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Wide",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMxMTI3M2IiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIxNCIgZmlsbD0iI2ZmYzQ3NSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjEyIiBmaWxsPSIjMjM0NjYwIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iOC43NiIgZmlsbD0iIzExMjczYiIvPjxjaXJjbGUgY3g9Ijc2LjY0IiBjeT0iNDYuNCIgcj0iMi43NjAwMDAwMDAwMDAwMDAyIiBmaWxsPSIjNTQ4YmExIi8+PGNpcmNsZSBjeD0iODMuMjQiIGN5PSI1My43MiIgcj0iMS4wOCIgZmlsbD0iI2ZmYzQ3NSIvPjx0ZXh0IHg9IjgwIiB5PSI1NiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNiI+ODwvdGV4dD48L3N2Zz4="
+  },
+  {
+    "id": "builtin:camera:14-mm-ultra-wide",
+    "kind": "preset",
+    "title": "14 mm ultra-wide",
+    "text": "Use a rectilinear 14 mm lens close to the foreground, stretching the corners while keeping straight edges straight.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Wide",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMxODFiMjQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIxNiIgZmlsbD0iI2ZmZjZkZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjE0IiBmaWxsPSIjNDQ0OTU4Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMTAuMjE5OTk5OTk5OTk5OTk5IiBmaWxsPSIjMTgxYjI0Ii8+PGNpcmNsZSBjeD0iNzYuMDgiIGN5PSI0NS44IiByPSIzLjIyIiBmaWxsPSIjOTg5ZGE3Ii8+PGNpcmNsZSBjeD0iODMuNzgiIGN5PSI1NC4zNCIgcj0iMS4yNiIgZmlsbD0iI2ZmZjZkZiIvPjx0ZXh0IHg9IjgwIiB5PSI1NiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNiI+MTQ8L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:20-mm-interior",
+    "kind": "preset",
+    "title": "20 mm interior",
+    "text": "Use a level 20 mm view to show the full width of the space and the depth behind the subject.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Wide",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMzNDIzNDEiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIxOCIgZmlsbD0iI2ZmZWE5MyIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjE2IiBmaWxsPSIjOTkzZjUyIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMTEuNjgiIGZpbGw9IiMzNDIzNDEiLz48Y2lyY2xlIGN4PSI3NS41MiIgY3k9IjQ1LjIiIHI9IjMuNjgiIGZpbGw9IiNlYzg2NjUiLz48Y2lyY2xlIGN4PSI4NC4zMiIgY3k9IjU0Ljk2IiByPSIxLjQ0IiBmaWxsPSIjZmZlYTkzIi8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij4yMDwvdGV4dD48L3N2Zz4="
+  },
+  {
+    "id": "builtin:camera:24-mm-in-close",
+    "kind": "preset",
+    "title": "24 mm in close",
+    "text": "Move a 24 mm lens in close so nearby details loom large against a deep, expansive setting.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Wide",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMwYTM1NDkiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIyMCIgZmlsbD0iI2ZmZTljMyIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjE4IiBmaWxsPSIjMTQ2Nzc5Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMTMuMTQiIGZpbGw9IiMwYTM1NDkiLz48Y2lyY2xlIGN4PSI3NC45NiIgY3k9IjQ0LjYiIHI9IjQuMTQwMDAwMDAwMDAwMDAxIiBmaWxsPSIjNTViZmIzIi8+PGNpcmNsZSBjeD0iODQuODYiIGN5PSI1NS41OCIgcj0iMS42MTk5OTk5OTk5OTk5OTk5IiBmaWxsPSIjZmZlOWMzIi8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij4yNDwvdGV4dD48L3N2Zz4="
+  },
+  {
+    "id": "builtin:camera:28-mm-street",
+    "kind": "preset",
+    "title": "28 mm street",
+    "text": "Use a 28 mm lens at conversational distance, leaving room for activity on either side.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Wide",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMyNDFmNGMiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIyMiIgZmlsbD0iI2ZkZDU5NSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjIwIiBmaWxsPSIjNTU0ODkyIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMTQuNiIgZmlsbD0iIzI0MWY0YyIvPjxjaXJjbGUgY3g9Ijc0LjQiIGN5PSI0NCIgcj0iNC42MDAwMDAwMDAwMDAwMDA1IiBmaWxsPSIjYzM5OGM2Ii8+PGNpcmNsZSBjeD0iODUuNCIgY3k9IjU2LjIiIHI9IjEuNzk5OTk5OTk5OTk5OTk5OCIgZmlsbD0iI2ZkZDU5NSIvPjx0ZXh0IHg9IjgwIiB5PSI1NiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNiI+Mjg8L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:35-mm",
+    "kind": "preset",
+    "title": "35 mm",
+    "text": "Use a 35 mm lens for a natural view of the subject in its surroundings with gentle foreground emphasis.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Wide",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMxNjJlNDkiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIyNCIgZmlsbD0iI2ZmZmZmMiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjIyIiBmaWxsPSIjMzA1NDgxIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMTYuMDYiIGZpbGw9IiMxNjJlNDkiLz48Y2lyY2xlIGN4PSI3My44NCIgY3k9IjQzLjQiIHI9IjUuMDYwMDAwMDAwMDAwMDAwNSIgZmlsbD0iIzk3YzJkZCIvPjxjaXJjbGUgY3g9Ijg1Ljk0IiBjeT0iNTYuODIiIHI9IjEuOTgiIGZpbGw9IiNmZmZmZjIiLz48dGV4dCB4PSI4MCIgeT0iNTYiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTYiPjM1PC90ZXh0Pjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:camera:40-mm-candid",
+    "kind": "preset",
+    "title": "40 mm candid",
+    "text": "Use a 40 mm view with modest depth separation and enough context to read nearby gestures.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Normal",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMxNjJkNGIiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIyNiIgZmlsbD0iI2ZmNTc0MSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjI0IiBmaWxsPSIjYTc0MzQ0Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMTcuNTIiIGZpbGw9IiMxNjJkNGIiLz48Y2lyY2xlIGN4PSI3My4yOCIgY3k9IjQyLjgiIHI9IjUuNTIwMDAwMDAwMDAwMDAwNSIgZmlsbD0iI2ZmZWRiZiIvPjxjaXJjbGUgY3g9Ijg2LjQ4IiBjeT0iNTcuNDQiIHI9IjIuMTYiIGZpbGw9IiNmZjU3NDEiLz48dGV4dCB4PSI4MCIgeT0iNTYiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTYiPjQwPC90ZXh0Pjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:camera:50-mm-natural",
+    "kind": "preset",
+    "title": "50 mm natural",
+    "text": "Frame with a 50 mm lens at a comfortable distance for balanced proportions and a softly receding background.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Normal",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VmYjQ4YSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiM0OTI4NDYiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIyOCIgZmlsbD0iI2ZmZmZjZSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjI2IiBmaWxsPSIjOTY0OTYwIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMTguOTgiIGZpbGw9IiM0OTI4NDYiLz48Y2lyY2xlIGN4PSI3Mi43MiIgY3k9IjQyLjIiIHI9IjUuOTgiIGZpbGw9IiNlZmI0OGEiLz48Y2lyY2xlIGN4PSI4Ny4wMiIgY3k9IjU4LjA2IiByPSIyLjM0IiBmaWxsPSIjZmZmZmNlIi8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij41MDwvdGV4dD48L3N2Zz4="
+  },
+  {
+    "id": "builtin:camera:58-mm-vintage",
+    "kind": "preset",
+    "title": "58 mm vintage",
+    "text": "Use a fast 58 mm lens with a sharp center and softly swirling highlights around the edges.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Normal",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzkwYjk4MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMxMjM3MzUiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIzMCIgZmlsbD0iI2Y2Y2U3NCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjI4IiBmaWxsPSIjMzY2MTU1Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjAuNDM5OTk5OTk5OTk5OTk4IiBmaWxsPSIjMTIzNzM1Ii8+PGNpcmNsZSBjeD0iNzIuMTYiIGN5PSI0MS42IiByPSI2LjQ0IiBmaWxsPSIjOTBiOTgxIi8+PGNpcmNsZSBjeD0iODcuNTYiIGN5PSI1OC42OCIgcj0iMi41MiIgZmlsbD0iI2Y2Y2U3NCIvPjx0ZXh0IHg9IjgwIiB5PSI1NiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNiI+NTg8L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:70-mm-detail",
+    "kind": "preset",
+    "title": "70 mm detail",
+    "text": "Step back with a 70 mm lens to isolate a small interaction while keeping nearby details legible.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Telephoto",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2Q2ODY5MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMzNjFjNGIiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIzMiIgZmlsbD0iI2ZmZDhhNiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjMwIiBmaWxsPSIjNzE0ODg2Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjEuOSIgZmlsbD0iIzM2MWM0YiIvPjxjaXJjbGUgY3g9IjcxLjYiIGN5PSI0MSIgcj0iNi45IiBmaWxsPSIjZDY4NjkxIi8+PGNpcmNsZSBjeD0iODguMSIgY3k9IjU5LjMiIHI9IjIuNjk5OTk5OTk5OTk5OTk5NyIgZmlsbD0iI2ZmZDhhNiIvPjx0ZXh0IHg9IjgwIiB5PSI1NiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNiI+NzA8L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:85-mm-portrait",
+    "kind": "preset",
+    "title": "85 mm portrait",
+    "text": "Use an 85 mm portrait lens with the eyes in precise focus and a smooth falloff toward the background.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Telephoto",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzQ4OGFiNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMwOTJiNDgiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIzNCIgZmlsbD0iIzk5ZmZkYyIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjMyIiBmaWxsPSIjMTY1Mzg0Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjMuMzYiIGZpbGw9IiMwOTJiNDgiLz48Y2lyY2xlIGN4PSI3MS4wMzk5OTk5OTk5OTk5OSIgY3k9IjQwLjQiIHI9IjcuMzYiIGZpbGw9IiM0ODhhYjciLz48Y2lyY2xlIGN4PSI4OC42NCIgY3k9IjU5LjkyIiByPSIyLjg4IiBmaWxsPSIjOTlmZmRjIi8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij44NTwvdGV4dD48L3N2Zz4="
+  },
+  {
+    "id": "builtin:camera:105-mm-close-portrait",
+    "kind": "preset",
+    "title": "105 mm close portrait",
+    "text": "Frame tightly from a little farther back with a 105 mm lens, keeping facial proportions relaxed.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Telephoto",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ExZDRjZSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMyOTM0NjAiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIzNiIgZmlsbD0iI2ZmZjVlNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjM0IiBmaWxsPSIjNDU2Njk2Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjQuODIiIGZpbGw9IiMyOTM0NjAiLz48Y2lyY2xlIGN4PSI3MC40OCIgY3k9IjM5LjgiIHI9IjcuODIiIGZpbGw9IiNhMWQ0Y2UiLz48Y2lyY2xlIGN4PSI4OS4xOCIgY3k9IjYwLjU0IiByPSIzLjA2IiBmaWxsPSIjZmZmNWU0Ii8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij4xMDU8L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:135-mm-layers",
+    "kind": "preset",
+    "title": "135 mm layers",
+    "text": "Use a 135 mm lens from a distance so foreground and background shapes stack tightly around the subject.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Telephoto",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMxMTI3M2IiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSIzOCIgZmlsbD0iI2ZmYzQ3NSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjM2IiBmaWxsPSIjMjM0NjYwIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjYuMjgiIGZpbGw9IiMxMTI3M2IiLz48Y2lyY2xlIGN4PSI2OS45MiIgY3k9IjM5LjIiIHI9IjguMjgwMDAwMDAwMDAwMDAxIiBmaWxsPSIjNTQ4YmExIi8+PGNpcmNsZSBjeD0iODkuNzIiIGN5PSI2MS4xNiIgcj0iMy4yMzk5OTk5OTk5OTk5OTk4IiBmaWxsPSIjZmZjNDc1Ii8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij4xMzU8L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:200-mm-isolation",
+    "kind": "preset",
+    "title": "200 mm isolation",
+    "text": "Shoot from far back with a 200 mm lens, isolating the subject against broad soft fields of color.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Telephoto",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMxODFiMjQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSI0MCIgZmlsbD0iI2ZmZjZkZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjM4IiBmaWxsPSIjNDQ0OTU4Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjcuNzQiIGZpbGw9IiMxODFiMjQiLz48Y2lyY2xlIGN4PSI2OS4zNiIgY3k9IjM4LjYiIHI9IjguNzQiIGZpbGw9IiM5ODlkYTciLz48Y2lyY2xlIGN4PSI5MC4yNiIgY3k9IjYxLjc4IiByPSIzLjQyIiBmaWxsPSIjZmZmNmRmIi8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij4yMDA8L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:400-mm-distant-view",
+    "kind": "preset",
+    "title": "400 mm distant view",
+    "text": "Use a distant 400 mm viewpoint to fill the frame with faraway action and flatten the space behind it.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Telephoto",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMzNDIzNDEiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSI0MiIgZmlsbD0iI2ZmZWE5MyIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjQwIiBmaWxsPSIjOTkzZjUyIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjkuMiIgZmlsbD0iIzM0MjM0MSIvPjxjaXJjbGUgY3g9IjY4LjgiIGN5PSIzOCIgcj0iOS4yMDAwMDAwMDAwMDAwMDEiIGZpbGw9IiNlYzg2NjUiLz48Y2lyY2xlIGN4PSI5MC44IiBjeT0iNjIuNCIgcj0iMy41OTk5OTk5OTk5OTk5OTk2IiBmaWxsPSIjZmZlYTkzIi8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij40MDA8L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:100-mm-macro",
+    "kind": "preset",
+    "title": "100 mm macro",
+    "text": "Use a 100 mm macro lens at life size, with a thin band of sharp focus across the finest surface texture.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Specialty",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMwYTM1NDkiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSI0MiIgZmlsbD0iI2ZmZTljMyIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjQwIiBmaWxsPSIjMTQ2Nzc5Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjkuMiIgZmlsbD0iIzBhMzU0OSIvPjxjaXJjbGUgY3g9IjY4LjgiIGN5PSIzOCIgcj0iOS4yMDAwMDAwMDAwMDAwMDEiIGZpbGw9IiM1NWJmYjMiLz48Y2lyY2xlIGN4PSI5MC44IiBjeT0iNjIuNCIgcj0iMy41OTk5OTk5OTk5OTk5OTk2IiBmaWxsPSIjZmZlOWMzIi8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij4xMDA8L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:tilt-shift-miniature",
+    "kind": "preset",
+    "title": "Tilt-shift miniature",
+    "text": "Tilt the focus plane to leave a narrow sharp strip across the scene, blurring the near and far edges like a scale model.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Specialty",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMyNDFmNGMiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSI0MiIgZmlsbD0iI2ZkZDU5NSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjQwIiBmaWxsPSIjNTU0ODkyIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjkuMiIgZmlsbD0iIzI0MWY0YyIvPjxjaXJjbGUgY3g9IjY4LjgiIGN5PSIzOCIgcj0iOS4yMDAwMDAwMDAwMDAwMDEiIGZpbGw9IiNjMzk4YzYiLz48Y2lyY2xlIGN4PSI5MC44IiBjeT0iNjIuNCIgcj0iMy41OTk5OTk5OTk5OTk5OTk2IiBmaWxsPSIjZmRkNTk1Ii8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij5USUxUPC90ZXh0Pjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:camera:anamorphic-glass",
+    "kind": "preset",
+    "title": "Anamorphic glass",
+    "text": "Use anamorphic optics with oval out-of-focus highlights and thin horizontal flares from bright points.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Specialty",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMxNjJlNDkiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSI0MiIgZmlsbD0iI2ZmZmZmMiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjQwIiBmaWxsPSIjMzA1NDgxIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjkuMiIgZmlsbD0iIzE2MmU0OSIvPjxjaXJjbGUgY3g9IjY4LjgiIGN5PSIzOCIgcj0iOS4yMDAwMDAwMDAwMDAwMDEiIGZpbGw9IiM5N2MyZGQiLz48Y2lyY2xlIGN4PSI5MC44IiBjeT0iNjIuNCIgcj0iMy41OTk5OTk5OTk5OTk5OTk2IiBmaWxsPSIjZmZmZmYyIi8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij4yOjE8L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:camera:split-diopter",
+    "kind": "preset",
+    "title": "Split diopter",
+    "text": "Keep a near detail on one side and the distant subject on the other sharply focused, with a soft seam between them.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Specialty",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiMxNjJkNGIiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSI0MiIgZmlsbD0iI2ZmNTc0MSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjQwIiBmaWxsPSIjYTc0MzQ0Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjkuMiIgZmlsbD0iIzE2MmQ0YiIvPjxjaXJjbGUgY3g9IjY4LjgiIGN5PSIzOCIgcj0iOS4yMDAwMDAwMDAwMDAwMDEiIGZpbGw9IiNmZmVkYmYiLz48Y2lyY2xlIGN4PSI5MC44IiBjeT0iNjIuNCIgcj0iMy41OTk5OTk5OTk5OTk5OTk2IiBmaWxsPSIjZmY1NzQxIi8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij5TUExJVDwvdGV4dD48L3N2Zz4="
+  },
+  {
+    "id": "builtin:camera:pinhole",
+    "kind": "preset",
+    "title": "Pinhole",
+    "text": "Give the scene a pinhole camera look with even softness through depth and pronounced darkening at the corners.",
+    "category": "camera",
+    "media": "both",
+    "subcategory": "Specialty",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VmYjQ4YSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDciIGZpbGw9IiM0OTI4NDYiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSI0MiIgZmlsbD0iI2ZmZmZjZSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTAiIHI9IjQwIiBmaWxsPSIjOTY0OTYwIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iMjkuMiIgZmlsbD0iIzQ5Mjg0NiIvPjxjaXJjbGUgY3g9IjY4LjgiIGN5PSIzOCIgcj0iOS4yMDAwMDAwMDAwMDAwMDEiIGZpbGw9IiNlZmI0OGEiLz48Y2lyY2xlIGN4PSI5MC44IiBjeT0iNjIuNCIgcj0iMy41OTk5OTk5OTk5OTk5OTk2IiBmaWxsPSIjZmZmZmNlIi8+PHRleHQgeD0iODAiIHk9IjU2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij5QSU48L3RleHQ+PC9zdmc+"
+  },
+  {
+    "id": "builtin:movement:slow-push-in",
+    "kind": "preset",
+    "title": "Slow push-in",
+    "text": "Ease the camera slowly forward toward the subject, letting foreground edges drift outward.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Dolly",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMzEiIGN5PSIyNCIgcj0iMTUiIGZpbGw9IiNmZmM0NzUiLz48cGF0aCBmaWxsPSIjMjM0NjYwIiBkPSJNMCA3MkwyNSAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxMTI3M2IiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTEyNzNiOTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMjczYiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik04MCA4MVYyMm0tMTQgMTQgMTQtMTQgMTQgMTQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTgwIDgxVjIybS0xNCAxNCAxNC0xNCAxNCAxNCIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:movement:pull-back-reveal",
+    "kind": "preset",
+    "title": "Pull-back reveal",
+    "text": "Start tight and roll backward to reveal the surrounding space, settling into a wide view.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Dolly",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSIzMSIgcj0iMTYiIGZpbGw9IiNmZmY2ZGYiLz48cGF0aCBmaWxsPSIjNDQ0OTU4IiBkPSJNMCA3MkwzNCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxODFiMjQiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTgxYjI0OTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE4MWIyNCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik04MCAxOVY3OG0tMTQtMTQgMTQgMTQgMTQtMTQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTgwIDE5Vjc4bS0xNC0xNCAxNCAxNCAxNC0xNCIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:movement:track-left",
+    "kind": "preset",
+    "title": "Track left",
+    "text": "Slide the camera left at a steady pace, letting nearby forms cross the frame faster than the background.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Dolly",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODkiIGN5PSIzOCIgcj0iMTciIGZpbGw9IiNmZmVhOTMiLz48cGF0aCBmaWxsPSIjOTkzZjUyIiBkPSJNMCA3Mkw0MyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMzNDIzNDEiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMzQyMzQxOTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0MjM0MSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMjYgNTBIMzRsMTUtMTVNMzQgNTBsMTUgMTUiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyNiA1MEgzNGwxNS0xNU0zNCA1MGwxNSAxNSIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:movement:track-right",
+    "kind": "preset",
+    "title": "Track right",
+    "text": "Slide the camera right with a level horizon and clear foreground parallax.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Dolly",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTE4IiBjeT0iMjUiIHI9IjE4IiBmaWxsPSIjZmZlOWMzIi8+PHBhdGggZmlsbD0iIzE0Njc3OSIgZD0iTTAgNzJMNTIgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMGEzNTQ5IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzBhMzU0OTk5IiBkPSJNMCAwSDE2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwYTM1NDkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMzQgNTBIMTI2bC0xNS0xNU0xMjYgNTBsLTE1IDE1Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zNCA1MEgxMjZsLTE1LTE1TTEyNiA1MGwtMTUgMTUiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:movement:side-by-side-follow",
+    "kind": "preset",
+    "title": "Side-by-side follow",
+    "text": "Travel alongside the moving subject at matching speed, keeping its profile steady as the background slips past.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Dolly",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDUiIGN5PSIzMiIgcj0iMTkiIGZpbGw9IiNmZGQ1OTUiLz48cGF0aCBmaWxsPSIjNTU0ODkyIiBkPSJNMCA3Mkw2MSAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMyNDFmNGMiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMjQxZjRjOTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MWY0YyIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zMCA0MkgxMjBsLTEyLTEyTTEyMCA0MmwtMTIgMTJNNDUgNjVIOTkiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTMwIDQySDEyMGwtMTItMTJNMTIwIDQybC0xMiAxMk00NSA2NUg5OSIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:movement:trailing-follow",
+    "kind": "preset",
+    "title": "Trailing follow",
+    "text": "Follow just behind the subject, maintaining a consistent gap through changes of direction.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Dolly",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNzQiIGN5PSIzOSIgcj0iMjAiIGZpbGw9IiNmZmZmZjIiLz48cGF0aCBmaWxsPSIjMzA1NDgxIiBkPSJNMCA3Mkw3MCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxNjJlNDkiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTYyZTQ5OTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE2MmU0OSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01MyA3OSA3NSAyOWwtMTUgN003NSAyOWw1IDE2TTkwIDc1bDEyLTI2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01MyA3OSA3NSAyOWwtMTUgN003NSAyOWw1IDE2TTkwIDc1bDEyLTI2Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:movement:pan-left",
+    "kind": "preset",
+    "title": "Pan left",
+    "text": "Rotate left from a fixed position and ease to a stop on the new point of interest.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Pivot",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTAzIiBjeT0iMjYiIHI9IjE1IiBmaWxsPSIjZmY1NzQxIi8+PHBhdGggZmlsbD0iI2E3NDM0NCIgZD0iTTAgNzJMNzkgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTYyZDRiIiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE2MmQ0Yjk5IiBkPSJNMCAwSDE2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxNjJkNGIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTI5IDYwUTgwIDE5IDMxIDYwbDQtMTdNMzEgNjBsMTggMiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTI5IDYwUTgwIDE5IDMxIDYwbDQtMTdNMzEgNjBsMTggMiIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:movement:pan-right",
+    "kind": "preset",
+    "title": "Pan right",
+    "text": "Turn smoothly to the right from a fixed base, keeping the horizon level throughout.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Pivot",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VmYjQ4YSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTMyIiBjeT0iMzMiIHI9IjE2IiBmaWxsPSIjZmZmZmNlIi8+PHBhdGggZmlsbD0iIzk2NDk2MCIgZD0iTTAgNzJMMjggMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjNDkyODQ2IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzQ5Mjg0Njk5IiBkPSJNMCAwSDE2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM0OTI4NDYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMzEgNjBRODAgMTkgMTI5IDYwbC00LTE3TTEyOSA2MGwtMTggMiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMzEgNjBRODAgMTkgMTI5IDYwbC00LTE3TTEyOSA2MGwtMTggMiIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:movement:tilt-up",
+    "kind": "preset",
+    "title": "Tilt up",
+    "text": "Tilt from the base of the subject to its highest detail without moving the camera position.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Pivot",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzkwYjk4MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNTkiIGN5PSI0MCIgcj0iMTciIGZpbGw9IiNmNmNlNzQiLz48cGF0aCBmaWxsPSIjMzY2MTU1IiBkPSJNMCA3MkwzNyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxMjM3MzUiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTIzNzM1OTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzczNSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02OSA4MVExMTAgNTAgNjkgMTlsMiAxN002OSAxOWwxNyAzIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02OSA4MVExMTAgNTAgNjkgMTlsMiAxN002OSAxOWwxNyAzIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:movement:tilt-down",
+    "kind": "preset",
+    "title": "Tilt down",
+    "text": "Begin on the upper detail and pivot downward to reveal what lies below.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Pivot",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2Q2ODY5MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODgiIGN5PSIyNyIgcj0iMTgiIGZpbGw9IiNmZmQ4YTYiLz48cGF0aCBmaWxsPSIjNzE0ODg2IiBkPSJNMCA3Mkw0NiAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMzNjFjNGIiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMzYxYzRiOTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM2MWM0YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02OSAxOVExMTAgNTAgNjkgODFsMi0xN002OSA4MWwxNy0zIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02OSAxOVExMTAgNTAgNjkgODFsMi0xN002OSA4MWwxNy0zIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:movement:whip-pan",
+    "kind": "preset",
+    "title": "Whip pan",
+    "text": "Snap the camera sideways in a brief streak of motion blur, then land sharply on the next subject.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Pivot",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzQ4OGFiNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTE3IiBjeT0iMzQiIHI9IjE5IiBmaWxsPSIjOTlmZmRjIi8+PHBhdGggZmlsbD0iIzE2NTM4NCIgZD0iTTAgNzJMNTUgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMDkyYjQ4IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzA5MmI0ODk5IiBkPSJNMCAwSDE2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwOTJiNDgiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMjIgMzZoNDZNMzggNTBoOTRsLTE2LTE1TTEzMiA1MGwtMTYgMTVNMjMgNjRoNDYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTIyIDM2aDQ2TTM4IDUwaDk0bC0xNi0xNU0xMzIgNTBsLTE2IDE1TTIzIDY0aDQ2Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:movement:quarter-orbit",
+    "kind": "preset",
+    "title": "Quarter orbit",
+    "text": "Sweep through a quarter circle around the subject at a constant radius, shifting from front to profile.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Arc and lift",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ExZDRjZSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDQiIGN5PSI0MSIgcj0iMjAiIGZpbGw9IiNmZmY1ZTQiLz48cGF0aCBmaWxsPSIjNDU2Njk2IiBkPSJNMCA3Mkw2NCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMyOTM0NjAiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMjkzNDYwOTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI5MzQ2MCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0yNyA0M0MxMiA4NyAxMzggODUgMTI4IDQ1bC0xMiAxMk0xMjggNDVsOSAxNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMjcgNDNDMTIgODcgMTM4IDg1IDEyOCA0NWwtMTIgMTJNMTI4IDQ1bDkgMTQiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:movement:full-orbit",
+    "kind": "preset",
+    "title": "Full orbit",
+    "text": "Circle the subject once at an even speed and return to the starting view with the subject centered.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Arc and lift",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNzMiIGN5PSIyOCIgcj0iMTUiIGZpbGw9IiNmZmM0NzUiLz48cGF0aCBmaWxsPSIjMjM0NjYwIiBkPSJNMCA3Mkw3MyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxMTI3M2IiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTEyNzNiOTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMjczYiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02NyAyOUMtNSAzNyAyNSA4MyA5OCA3MVMxMzEgMjEgODggMjhsMTMtMTFNODggMjhsMTQgMTAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTY3IDI5Qy01IDM3IDI1IDgzIDk4IDcxUzEzMSAyMSA4OCAyOGwxMy0xMU04OCAyOGwxNCAxMCIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:movement:crane-rise",
+    "kind": "preset",
+    "title": "Crane rise",
+    "text": "Lift the camera above the foreground while gently tilting down to uncover the layout beyond.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Arc and lift",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTAyIiBjeT0iMzUiIHI9IjE2IiBmaWxsPSIjZmZmNmRmIi8+PHBhdGggZmlsbD0iIzQ0NDk1OCIgZD0iTTAgNzJMODIgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTgxYjI0IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE4MWIyNDk5IiBkPSJNMCAwSDE2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxODFiMjQiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMzIgNzZRMTA3IDc2IDExNSAyMmwtMTcgMTFNMTE1IDIybDEwIDE2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zMiA3NlExMDcgNzYgMTE1IDIybC0xNyAxMU0xMTUgMjJsMTAgMTYiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:movement:descending-approach",
+    "kind": "preset",
+    "title": "Descending approach",
+    "text": "Glide down from above toward eye level, slowing as the subject fills the frame.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Arc and lift",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTMxIiBjeT0iNDIiIHI9IjE3IiBmaWxsPSIjZmZlYTkzIi8+PHBhdGggZmlsbD0iIzk5M2Y1MiIgZD0iTTAgNzJMMzEgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMzQyMzQxIiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzM0MjM0MTk5IiBkPSJNMCAwSDE2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMzNDIzNDEiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMzIgMjRRMTA3IDI0IDExNSA3OGwtMTctMTFNMTE1IDc4bDEwLTE2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zMiAyNFExMDcgMjQgMTE1IDc4bC0xNy0xMU0xMTUgNzhsMTAtMTYiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:movement:overhead-drift",
+    "kind": "preset",
+    "title": "Overhead drift",
+    "text": "Look straight down and float forward in a smooth line, keeping the ground plane parallel to the frame.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Arc and lift",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNTgiIGN5PSIyOSIgcj0iMTgiIGZpbGw9IiNmZmU5YzMiLz48cGF0aCBmaWxsPSIjMTQ2Nzc5IiBkPSJNMCA3Mkw0MCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMwYTM1NDkiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMGEzNTQ5OTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMzU0OSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zOCA3OCAxMjEgMjNsLTE5LTFNMTIxIDIzbC01IDE4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zOCA3OCAxMjEgMjNsLTE5LTFNMTIxIDIzbC01IDE4Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:movement:zoom-in",
+    "kind": "preset",
+    "title": "Zoom in",
+    "text": "Keep the camera planted and gradually narrow the field of view onto one telling detail.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Optical",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODciIGN5PSIzNiIgcj0iMTkiIGZpbGw9IiNmZGQ1OTUiLz48cGF0aCBmaWxsPSIjNTU0ODkyIiBkPSJNMCA3Mkw0OSAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMyNDFmNGMiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMjQxZjRjOTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MWY0YyIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zMCAyMGwyOSAyMEg0NE01OSA0MFYyNU0xMzAgODBsLTI5LTIwaDE1TTEwMSA2MHYxNSIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMzAgMjBsMjkgMjBINDRNNTkgNDBWMjVNMTMwIDgwbC0yOS0yMGgxNU0xMDEgNjB2MTUiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:movement:dolly-zoom",
+    "kind": "preset",
+    "title": "Dolly zoom",
+    "text": "Move backward while zooming in to hold the subject at a constant size as the background swells.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Optical",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iNDMiIHI9IjIwIiBmaWxsPSIjZmZmZmYyIi8+PHBhdGggZmlsbD0iIzMwNTQ4MSIgZD0iTTAgNzJMNTggMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTYyZTQ5IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE2MmU0OTk5IiBkPSJNMCAwSDE2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxNjJlNDkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNzIgNTBIMjdsMTItMTNNMjcgNTBsMTIgMTNNODggNTBoNDVsLTEyLTEzTTEzMyA1MGwtMTIgMTMiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTcyIDUwSDI3bDEyLTEzTTI3IDUwbDEyIDEzTTg4IDUwaDQ1bC0xMi0xM00xMzMgNTBsLTEyIDEzIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:movement:focus-handoff",
+    "kind": "preset",
+    "title": "Focus handoff",
+    "text": "Hold the framing still and shift focus smoothly from a foreground detail to the subject behind it.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Optical",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDMiIGN5PSIzMCIgcj0iMTUiIGZpbGw9IiNmZjU3NDEiLz48cGF0aCBmaWxsPSIjYTc0MzQ0IiBkPSJNMCA3Mkw2NyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxNjJkNGIiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTYyZDRiOTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE2MmQ0YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik00OCA1MGExMyAxMyAwIDEgMCAwIDFNMTA0IDUwYTIyIDIyIDAgMSAwIDAgMU02OSA1MGgxMSIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNDggNTBhMTMgMTMgMCAxIDAgMCAxTTEwNCA1MGEyMiAyMiAwIDEgMCAwIDFNNjkgNTBoMTEiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:movement:locked-tripod",
+    "kind": "preset",
+    "title": "Locked tripod",
+    "text": "Keep the frame completely fixed while the action unfolds within it.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Support",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VmYjQ4YSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNzIiIGN5PSIzNyIgcj0iMTYiIGZpbGw9IiNmZmZmY2UiLz48cGF0aCBmaWxsPSIjOTY0OTYwIiBkPSJNMCA3Mkw3NiAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiM0OTI4NDYiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjNDkyODQ2OTkiIGQ9Ik0wIDBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ5Mjg0NiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01NCAyM2g1MnYzMkg1NHpNODAgNTV2MjRNNjIgNzlsMTgtMjQgMTggMjQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTU0IDIzaDUydjMySDU0ek04MCA1NXYyNE02MiA3OWwxOC0yNCAxOCAyNCIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:movement:quiet-handheld",
+    "kind": "preset",
+    "title": "Quiet handheld",
+    "text": "Add small breathing shifts and occasional gentle corrections as the operator follows the action.",
+    "category": "movement",
+    "media": "video",
+    "subcategory": "Support",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzkwYjk4MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTAxIiBjeT0iMjQiIHI9IjE3IiBmaWxsPSIjZjZjZTc0Ii8+PHBhdGggZmlsbD0iIzM2NjE1NSIgZD0iTTAgNzJMMjUgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTIzNzM1IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzEyMzczNTk5IiBkPSJNMCAwSDE2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM3MzUiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMjMgNTJxMTAtMjMgMTkgMXQyMCAwIDE5LTQgMjEgNCAxOC00IDE4IDQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTIzIDUycTEwLTIzIDE5IDF0MjAgMCAxOS00IDIxIDQgMTgtNCAxOCA0Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:lighting:soft-side-light",
+    "kind": "preset",
+    "title": "Soft side light",
+    "text": "Let a large soft source from one side shape the subject, with a gradual transition into open shadow.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Soft",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmYzQ3NTY2IiBkPSJNMTIgMEgzMkwxNDUgMTAwSDE2WiIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iMTkiIHI9IjE2IiBmaWxsPSIjZmZjNDc1Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTAxKSBzY2FsZSgyLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjMjM0NjYwIi8+PHBhdGggZmlsbD0iIzIzNDY2MCIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NSAxMDMpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMxMTI3M2IiLz48cGF0aCBmaWxsPSIjMTEyNzNiIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:lighting:overcast-wrap",
+    "kind": "preset",
+    "title": "Overcast wrap",
+    "text": "Wrap the scene in broad skylight, keeping colors clear and shadows faint beneath objects.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Soft",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZjZkZjY2IiBkPSJNNzAgMEg5MEwxNDUgMTAwSDE2WiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iMTkiIHI9IjE2IiBmaWxsPSIjZmZmNmRmIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTAxKSBzY2FsZSgyLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjNDQ0OTU4Ii8+PHBhdGggZmlsbD0iIzQ0NDk1OCIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NSAxMDMpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMxODFiMjQiLz48cGF0aCBmaWxsPSIjMTgxYjI0IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:lighting:high-key-bounce",
+    "kind": "preset",
+    "title": "High-key bounce",
+    "text": "Bounce white light from several directions for bright midtones and delicate contact shadows.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Soft",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZWE5MzY2IiBkPSJNMTEwIDBIMTMwTDE0NSAxMDBIMTZaIi8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMTkiIHI9IjE2IiBmaWxsPSIjZmZlYTkzIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTAxKSBzY2FsZSgyLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjOTkzZjUyIi8+PHBhdGggZmlsbD0iIzk5M2Y1MiIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NSAxMDMpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMzNDIzNDEiLz48cGF0aCBmaWxsPSIjMzQyMzQxIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:lighting:late-sun",
+    "kind": "preset",
+    "title": "Late sun",
+    "text": "Rake low amber sunlight across the scene, casting long shadows with cooler blue fill.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Warm",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzBhMzU0OSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZTljMzY2IiBkPSJNMiAwSDIyTDE0NSAxMDBIMTZaIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxOSIgcj0iMTYiIGZpbGw9IiNmZmU5YzMiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCAxMDEpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMxNDY3NzkiLz48cGF0aCBmaWxsPSIjMTQ2Nzc5IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg1IDEwMykgc2NhbGUoMi4xKSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0zMCIgcj0iNiIgZmlsbD0iIzBhMzU0OSIvPjxwYXRoIGZpbGw9IiMwYTM1NDkiIGQ9Ik0tOSAwbDItMTlxNy0xMCAxNCAwTDkgMFoiLz48L2c+PC9zdmc+"
+  },
+  {
+    "id": "builtin:lighting:practical-pools",
+    "kind": "preset",
+    "title": "Practical pools",
+    "text": "Let warm lamps create separate pools of light with dim space between them.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Warm",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzI0MWY0YyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZkZDU5NTY2IiBkPSJNMzUgMEg1NUwxNDUgMTAwSDE2WiIvPjxjaXJjbGUgY3g9IjQ1IiBjeT0iMTkiIHI9IjE2IiBmaWxsPSIjZmRkNTk1Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTAxKSBzY2FsZSgyLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjNTU0ODkyIi8+PHBhdGggZmlsbD0iIzU1NDg5MiIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NSAxMDMpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMyNDFmNGMiLz48cGF0aCBmaWxsPSIjMjQxZjRjIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:lighting:candle-glow",
+    "kind": "preset",
+    "title": "Candle glow",
+    "text": "Light nearby surfaces from a small low amber source, with brightness falling away quickly into darkness.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Warm",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE2MmU0OSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZmZmMjY2IiBkPSJNNDYgMEg2NkwxNDUgMTAwSDE2WiIvPjxjaXJjbGUgY3g9IjU2IiBjeT0iNzAiIHI9IjciIGZpbGw9IiNmZmZmZjIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCAxMDEpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMzMDU0ODEiLz48cGF0aCBmaWxsPSIjMzA1NDgxIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg1IDEwMykgc2NhbGUoMi4xKSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0zMCIgcj0iNiIgZmlsbD0iIzE2MmU0OSIvPjxwYXRoIGZpbGw9IiMxNjJlNDkiIGQ9Ik0tOSAwbDItMTlxNy0xMCAxNCAwTDkgMFoiLz48L2c+PC9zdmc+"
+  },
+  {
+    "id": "builtin:lighting:blue-hour",
+    "kind": "preset",
+    "title": "Blue hour",
+    "text": "Balance cool twilight from above against the last narrow band of warmth near the horizon.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Cool",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE2MmQ0YiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmNTc0MTY2IiBkPSJNMTIwIDBIMTQwTDE0NSAxMDBIMTZaIi8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTkiIHI9IjE2IiBmaWxsPSIjZmY1NzQxIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTAxKSBzY2FsZSgyLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjYTc0MzQ0Ii8+PHBhdGggZmlsbD0iI2E3NDM0NCIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NSAxMDMpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMxNjJkNGIiLz48cGF0aCBmaWxsPSIjMTYyZDRiIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:lighting:moonlit-rim",
+    "kind": "preset",
+    "title": "Moonlit rim",
+    "text": "Trace the upper edges with cool backlight and keep a faint blue reflection in the shadows.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Cool",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VmYjQ4YSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzQ5Mjg0NiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZmZjZTY2IiBkPSJNODAgMEgxMDBMMTQ1IDEwMEgxNloiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjE5IiByPSIxNiIgZmlsbD0iI2ZmZmZjZSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwIDEwMSkgc2NhbGUoMi4xKSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0zMCIgcj0iNiIgZmlsbD0iIzk2NDk2MCIvPjxwYXRoIGZpbGw9IiM5NjQ5NjAiIGQ9Ik0tOSAwbDItMTlxNy0xMCAxNCAwTDkgMFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzUgMTAzKSBzY2FsZSgyLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjNDkyODQ2Ii8+PHBhdGggZmlsbD0iIzQ5Mjg0NiIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:lighting:hard-split",
+    "kind": "preset",
+    "title": "Hard split",
+    "text": "Light one side directly and let the opposite half fall into dense shadow with a crisp dividing line.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Dramatic",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzkwYjk4MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzEyMzczNSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2Y2Y2U3NDY2IiBkPSJNMiAwSDIyTDE0NSAxMDBIMTZaIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxOSIgcj0iMTYiIGZpbGw9IiNmNmNlNzQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCAxMDEpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMzNjYxNTUiLz48cGF0aCBmaWxsPSIjMzY2MTU1IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg1IDEwMykgc2NhbGUoMi4xKSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0zMCIgcj0iNiIgZmlsbD0iIzEyMzczNSIvPjxwYXRoIGZpbGw9IiMxMjM3MzUiIGQ9Ik0tOSAwbDItMTlxNy0xMCAxNCAwTDkgMFoiLz48L2c+PC9zdmc+"
+  },
+  {
+    "id": "builtin:lighting:slatted-shadows",
+    "kind": "preset",
+    "title": "Slatted shadows",
+    "text": "Cast narrow parallel bars of light diagonally across the subject and the surface behind it.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Dramatic",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2Q2ODY5MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzM2MWM0YiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZDhhNjY2IiBkPSJNMjIgMEg0MkwxNDUgMTAwSDE2WiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMTkiIHI9IjE2IiBmaWxsPSIjZmZkOGE2Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTAxKSBzY2FsZSgyLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjNzE0ODg2Ii8+PHBhdGggZmlsbD0iIzcxNDg4NiIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NSAxMDMpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMzNjFjNGIiLz48cGF0aCBmaWxsPSIjMzYxYzRiIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM2MWM0YiIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTMgMGw0OCAxMDBNNTAgMGw0OCAxMDBNODcgMGw0OCAxMDBNMTI0IDBsNDggMTAwIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:lighting:silhouette",
+    "kind": "preset",
+    "title": "Silhouette",
+    "text": "Expose for a bright background and let the subject read as a clean dark outline.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Dramatic",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzQ4OGFiNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzA5MmI0OCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzk5ZmZkYzY2IiBkPSJNNzAgMEg5MEwxNDUgMTAwSDE2WiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNDgiIHI9IjM5IiBmaWxsPSIjOTlmZmRjIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTAxKSBzY2FsZSgyLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjMTY1Mzg0Ii8+PHBhdGggZmlsbD0iIzE2NTM4NCIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NSAxMDMpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMwOTJiNDgiLz48cGF0aCBmaWxsPSIjMDkyYjQ4IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:lighting:two-color-edge",
+    "kind": "preset",
+    "title": "Two-color edge",
+    "text": "Place cyan light along one edge and coral along the other, leaving the center comparatively neutral.",
+    "category": "lighting",
+    "media": "both",
+    "subcategory": "Dramatic",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ExZDRjZSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzI5MzQ2MCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZjVlNDY2IiBkPSJNMTI2IDBIMTQ2TDE0NSAxMDBIMTZaIi8+PGNpcmNsZSBjeD0iMTM2IiBjeT0iMTkiIHI9IjE2IiBmaWxsPSIjZmZmNWU0Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTAxKSBzY2FsZSgyLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjZmY3NjZjIi8+PHBhdGggZmlsbD0iI2ZmNzY2YyIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NSAxMDMpIHNjYWxlKDIuMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMyOTM0NjAiLz48cGF0aCBmaWxsPSIjMjkzNDYwIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:composition:rule-of-thirds",
+    "kind": "preset",
+    "title": "Rule of thirds",
+    "text": "Place the main point of interest at a thirds intersection and align the strongest horizontal with a third line.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Placement",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMzEiIGN5PSIyNCIgcj0iMTUiIGZpbGw9IiNmZmM0NzUiLz48cGF0aCBmaWxsPSIjMjM0NjYwIiBkPSJNMCA3MkwyNSAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxMTI3M2IiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MyA2Nikgc2NhbGUoMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiNmZmM0NzUiLz48cGF0aCBmaWxsPSIjZmZjNDc1IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01MyAwdjEwME0xMDcgMHYxMDBNMCAzM2gxNjBNMCA2NmgxNjAiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:composition:mirror-balance",
+    "kind": "preset",
+    "title": "Mirror balance",
+    "text": "Center the subject on a vertical axis and balance the shapes on either side like reflections.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Placement",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSIzMSIgcj0iMTYiIGZpbGw9IiNmZmY2ZGYiLz48cGF0aCBmaWxsPSIjNDQ0OTU4IiBkPSJNMCA3MkwzNCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxODFiMjQiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCA4NSkgc2NhbGUoMS44KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0zMCIgcj0iNiIgZmlsbD0iI2ZmZjZkZiIvPjxwYXRoIGZpbGw9IiNmZmY2ZGYiIGQ9Ik0tOSAwbDItMTlxNy0xMCAxNCAwTDkgMFoiLz48L2c+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTgwIDB2MTAwIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:composition:negative-space",
+    "kind": "preset",
+    "title": "Negative space",
+    "text": "Place the subject near one edge and leave a broad uninterrupted area on the opposite side.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Placement",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODkiIGN5PSIzOCIgcj0iMTciIGZpbGw9IiNmZmVhOTMiLz48cGF0aCBmaWxsPSIjOTkzZjUyIiBkPSJNMCA3Mkw0MyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMzNDIzNDEiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOSA4MCkgc2NhbGUoMSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiNmZmVhOTMiLz48cGF0aCBmaWxsPSIjZmZlYTkzIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:composition:look-room",
+    "kind": "preset",
+    "title": "Look room",
+    "text": "Place the subject off center with open space in the direction of its gaze.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Placement",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTE4IiBjeT0iMjUiIHI9IjE4IiBmaWxsPSIjZmZlOWMzIi8+PHBhdGggZmlsbD0iIzE0Njc3OSIgZD0iTTAgNzJMNTIgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMGEzNTQ5IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE1IDc1KSBzY2FsZSgxLjQpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjZmZlOWMzIi8+PHBhdGggZmlsbD0iI2ZmZTljMyIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTAyIDM0SDY1bDgtN002NSAzNGw4IDciLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:composition:leading-lines",
+    "kind": "preset",
+    "title": "Leading lines",
+    "text": "Align converging edges so they guide the eye from the lower corners to the subject.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Depth",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDUiIGN5PSIzMiIgcj0iMTkiIGZpbGw9IiNmZGQ1OTUiLz48cGF0aCBmaWxsPSIjNTU0ODkyIiBkPSJNMCA3Mkw2MSAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMyNDFmNGMiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCA3MSkgc2NhbGUoMS4xKSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0zMCIgcj0iNiIgZmlsbD0iI2ZkZDU5NSIvPjxwYXRoIGZpbGw9IiNmZGQ1OTUiIGQ9Ik0tOSAwbDItMTlxNy0xMCAxNCAwTDkgMFoiLz48L2c+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTUgMTAwbDY5LTMwTTE1NSAxMDAgODYgNzAiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:composition:frame-within-a-frame",
+    "kind": "preset",
+    "title": "Frame within a frame",
+    "text": "Use nearby edges to form a second frame around the subject, keeping the opening uncluttered.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Depth",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNzQiIGN5PSIzOSIgcj0iMjAiIGZpbGw9IiNmZmZmZjIiLz48cGF0aCBmaWxsPSIjMzA1NDgxIiBkPSJNMCA3Mkw3MCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxNjJlNDkiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCA3OCkgc2NhbGUoMS4zKSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0zMCIgcj0iNiIgZmlsbD0iI2ZmZmZmMiIvPjxwYXRoIGZpbGw9IiNmZmZmZjIiIGQ9Ik0tOSAwbDItMTlxNy0xMCAxNCAwTDkgMFoiLz48L2c+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTI1IDEyaDExMHY3NkgyNVoiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:composition:three-planes",
+    "kind": "preset",
+    "title": "Three planes",
+    "text": "Layer a partial foreground silhouette, a clear middle-distance subject and a quieter distant backdrop.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Depth",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTAzIiBjeT0iMjYiIHI9IjE1IiBmaWxsPSIjZmY1NzQxIi8+PHBhdGggZmlsbD0iI2E3NDM0NCIgZD0iTTAgNzJMNzkgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTYyZDRiIiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTAgODApIHNjYWxlKDEuNCkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiNmZjU3NDEiLz48cGF0aCBmaWxsPSIjZmY1NzQxIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyIDE1OCkgc2NhbGUoNCkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiNhNzQzNDQiLz48cGF0aCBmaWxsPSIjYTc0MzQ0IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:composition:diagonal-sweep",
+    "kind": "preset",
+    "title": "Diagonal sweep",
+    "text": "Arrange the main shapes along a rising diagonal from lower left to upper right.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Depth",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VmYjQ4YSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTMyIiBjeT0iMzMiIHI9IjE2IiBmaWxsPSIjZmZmZmNlIi8+PHBhdGggZmlsbD0iIzk2NDk2MCIgZD0iTTAgNzJMMjggMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjNDkyODQ2IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQgNjkpIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjZmZmZmNlIi8+PHBhdGggZmlsbD0iI2ZmZmZjZSIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNiA5MyAxNTQgNyIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:composition:wide-establishing-view",
+    "kind": "preset",
+    "title": "Wide establishing view",
+    "text": "Show the full setting with the subject small enough to reveal its scale and position within the space.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Framing",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzkwYjk4MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNTkiIGN5PSI0MCIgcj0iMTciIGZpbGw9IiNmNmNlNzQiLz48cGF0aCBmaWxsPSIjMzY2MTU1IiBkPSJNMCA3MkwzNyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxMjM3MzUiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCA3Nykgc2NhbGUoMC40OCkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiNmNmNlNzQiLz48cGF0aCBmaWxsPSIjZjZjZTc0IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:composition:full-figure",
+    "kind": "preset",
+    "title": "Full figure",
+    "text": "Fit the entire figure in view with clear space above the head and visible ground beneath the feet.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Framing",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2Q2ODY5MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODgiIGN5PSIyNyIgcj0iMTgiIGZpbGw9IiNmZmQ4YTYiLz48cGF0aCBmaWxsPSIjNzE0ODg2IiBkPSJNMCA3Mkw0NiAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMzNjFjNGIiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCA5MCkgc2NhbGUoMikiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiNmZmQ4YTYiLz48cGF0aCBmaWxsPSIjZmZkOGE2IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:composition:medium-shot",
+    "kind": "preset",
+    "title": "Medium shot",
+    "text": "Frame from the waist up with enough space for both hands to gesture.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Framing",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzQ4OGFiNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTE3IiBjeT0iMzQiIHI9IjE5IiBmaWxsPSIjOTlmZmRjIi8+PHBhdGggZmlsbD0iIzE2NTM4NCIgZD0iTTAgNzJMNTUgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMDkyYjQ4IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTEyKSBzY2FsZSgyLjcpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjOTlmZmRjIi8+PHBhdGggZmlsbD0iIzk5ZmZkYyIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:composition:tight-close-up",
+    "kind": "preset",
+    "title": "Tight close-up",
+    "text": "Fill the frame with the face, placing the eyes just above center and keeping the background minimal.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Framing",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ExZDRjZSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDQiIGN5PSI0MSIgcj0iMjAiIGZpbGw9IiNmZmY1ZTQiLz48cGF0aCBmaWxsPSIjNDU2Njk2IiBkPSJNMCA3Mkw2NCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMyOTM0NjAiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCAxNzUpIHNjYWxlKDQuMykiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiNmZmY1ZTQiLz48cGF0aCBmaWxsPSIjZmZmNWU0IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9IjY4IiBjeT0iNDMiIHI9IjMiIGZpbGw9IiMyOTM0NjAiLz48Y2lyY2xlIGN4PSI5MiIgY3k9IjQzIiByPSIzIiBmaWxsPSIjMjkzNDYwIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:composition:extreme-detail",
+    "kind": "preset",
+    "title": "Extreme detail",
+    "text": "Crop tightly around one expressive detail so texture and shape carry the image.",
+    "category": "composition",
+    "media": "both",
+    "subcategory": "Framing",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNzMiIGN5PSIyOCIgcj0iMTUiIGZpbGw9IiNmZmM0NzUiLz48cGF0aCBmaWxsPSIjMjM0NjYwIiBkPSJNMCA3Mkw3MyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxMTI3M2IiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MCAzMDcpIHNjYWxlKDgpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjZmZjNDc1Ii8+PHBhdGggZmlsbD0iI2ZmYzQ3NSIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48Y2lyY2xlIGN4PSI2OCIgY3k9IjQzIiByPSIzIiBmaWxsPSIjMTEyNzNiIi8+PGNpcmNsZSBjeD0iOTIiIGN5PSI0MyIgcj0iMyIgZmlsbD0iIzExMjczYiIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:angle:eye-level",
+    "kind": "preset",
+    "title": "Eye level",
+    "text": "Place the lens at the subject's eye height for a direct, level encounter.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Height",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzIzNDY2MCIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZmM0NzU5OSIgZD0iTTI0IDQyTDgwIDI4IDExMyA2OFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA4Mikgc2NhbGUoMS40NSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMxMTI3M2IiLz48cGF0aCBmaWxsPSIjMTEyNzNiIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9IjI0IiBjeT0iNDIiIHI9IjkiIGZpbGw9IiMxMTI3M2IiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjQyIiByPSI0IiBmaWxsPSIjZmZjNDc1Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:angle:low-angle",
+    "kind": "preset",
+    "title": "Low angle",
+    "text": "Look upward from below the subject, letting its upper outline rise against the background.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Height",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzQ0NDk1OCIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZmY2ZGY5OSIgZD0iTTI4IDc5TDgwIDI4IDExMyA2OFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA4Mikgc2NhbGUoMS40NSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMxODFiMjQiLz48cGF0aCBmaWxsPSIjMTgxYjI0IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9IjI4IiBjeT0iNzkiIHI9IjkiIGZpbGw9IiMxODFiMjQiLz48Y2lyY2xlIGN4PSIyOCIgY3k9Ijc5IiByPSI0IiBmaWxsPSIjZmZmNmRmIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:angle:ground-level",
+    "kind": "preset",
+    "title": "Ground level",
+    "text": "Set the lens just above the ground so the surface stretches toward the subject.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Height",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzk5M2Y1MiIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZmVhOTM5OSIgZD0iTTIyIDkzTDgwIDI4IDExMyA2OFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA4Mikgc2NhbGUoMS40NSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMzNDIzNDEiLz48cGF0aCBmaWxsPSIjMzQyMzQxIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9IjIyIiBjeT0iOTMiIHI9IjkiIGZpbGw9IiMzNDIzNDEiLz48Y2lyY2xlIGN4PSIyMiIgY3k9IjkzIiByPSI0IiBmaWxsPSIjZmZlYTkzIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:angle:high-angle",
+    "kind": "preset",
+    "title": "High angle",
+    "text": "Look down at a slant from above head height, revealing the space immediately around the subject.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Height",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE0Njc3OSIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZmU5YzM5OSIgZD0iTTI5IDE4TDgwIDI4IDExMyA2OFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA4Mikgc2NhbGUoMS40NSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMwYTM1NDkiLz48cGF0aCBmaWxsPSIjMGEzNTQ5IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9IjI5IiBjeT0iMTgiIHI9IjkiIGZpbGw9IiMwYTM1NDkiLz48Y2lyY2xlIGN4PSIyOSIgY3k9IjE4IiByPSI0IiBmaWxsPSIjZmZlOWMzIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:angle:straight-overhead",
+    "kind": "preset",
+    "title": "Straight overhead",
+    "text": "Aim vertically downward so the arrangement reads as a flat map of shapes.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Height",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzU1NDg5MiIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZGQ1OTU5OSIgZD0iTTk2IDEyTDgwIDI4IDExMyA2OFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA4Mikgc2NhbGUoMS40NSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMyNDFmNGMiLz48cGF0aCBmaWxsPSIjMjQxZjRjIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9Ijk2IiBjeT0iMTIiIHI9IjkiIGZpbGw9IiMyNDFmNGMiLz48Y2lyY2xlIGN4PSI5NiIgY3k9IjEyIiByPSI0IiBmaWxsPSIjZmRkNTk1Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:angle:worm-s-eye-view",
+    "kind": "preset",
+    "title": "Worm's-eye view",
+    "text": "Aim almost straight up from beneath the subject, with vertical lines converging overhead.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Height",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzMwNTQ4MSIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZmZmZjI5OSIgZD0iTTg0IDkyTDgwIDI4IDExMyA2OFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA4Mikgc2NhbGUoMS40NSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMxNjJlNDkiLz48cGF0aCBmaWxsPSIjMTYyZTQ5IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9Ijg0IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiMxNjJlNDkiLz48Y2lyY2xlIGN4PSI4NCIgY3k9IjkyIiByPSI0IiBmaWxsPSIjZmZmZmYyIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:angle:front-on",
+    "kind": "preset",
+    "title": "Front on",
+    "text": "Face the subject squarely with the lens aligned to its central axis.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Viewpoint",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2E3NDM0NCIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZjU3NDE5OSIgZD0iTTQ3IDQ0TDgwIDI4IDExMyA2OFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA4Mikgc2NhbGUoMS40NSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMxNjJkNGIiLz48cGF0aCBmaWxsPSIjMTYyZDRiIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9IjQ3IiBjeT0iNDQiIHI9IjkiIGZpbGw9IiMxNjJkNGIiLz48Y2lyY2xlIGN4PSI0NyIgY3k9IjQ0IiByPSI0IiBmaWxsPSIjZmY1NzQxIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:angle:three-quarter-view",
+    "kind": "preset",
+    "title": "Three-quarter view",
+    "text": "View the subject from about 45 degrees to the front, showing both front and side surfaces.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Viewpoint",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VmYjQ4YSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzk2NDk2MCIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZmZmY2U5OSIgZD0iTTQyIDIyTDgwIDI4IDExMyA2OFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA4Mikgc2NhbGUoMS40NSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiM0OTI4NDYiLz48cGF0aCBmaWxsPSIjNDkyODQ2IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjIiIHI9IjkiIGZpbGw9IiM0OTI4NDYiLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjIyIiByPSI0IiBmaWxsPSIjZmZmZmNlIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:angle:side-profile",
+    "kind": "preset",
+    "title": "Side profile",
+    "text": "Look squarely at the side of the subject to emphasize its silhouette.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Viewpoint",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzkwYjk4MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzM2NjE1NSIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmNmNlNzQ5OSIgZD0iTTEyOCA0M0w4MCAyOCAxMTMgNjhaIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgODIpIHNjYWxlKDEuNDUpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjMTIzNzM1Ii8+PHBhdGggZmlsbD0iIzEyMzczNSIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48Y2lyY2xlIGN4PSIxMjgiIGN5PSI0MyIgcj0iOSIgZmlsbD0iIzEyMzczNSIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjQzIiByPSI0IiBmaWxsPSIjZjZjZTc0Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:angle:over-the-shoulder",
+    "kind": "preset",
+    "title": "Over the shoulder",
+    "text": "Look past a near shoulder toward the other participant, keeping the shoulder at the edge of the frame.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Viewpoint",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2Q2ODY5MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzcxNDg4NiIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZmQ4YTY5OSIgZD0iTTIxIDM4TDgwIDI4IDExMyA2OFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA4Mikgc2NhbGUoMS40NSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMzNjFjNGIiLz48cGF0aCBmaWxsPSIjMzYxYzRiIiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9IjIxIiBjeT0iMzgiIHI9IjkiIGZpbGw9IiMzNjFjNGIiLz48Y2lyY2xlIGN4PSIyMSIgY3k9IjM4IiByPSI0IiBmaWxsPSIjZmZkOGE2Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUgMTMxKSBzY2FsZSgyLjUpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjMzYxYzRiIi8+PHBhdGggZmlsbD0iIzM2MWM0YiIgZD0iTS05IDBsMi0xOXE3LTEwIDE0IDBMOSAwWiIvPjwvZz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:angle:first-person",
+    "kind": "preset",
+    "title": "First person",
+    "text": "Show the scene through the participant's own eyes, with any visible hands entering from below.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Viewpoint",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzQ4OGFiNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE2NTM4NCIgZD0iTTAgNzlIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiM5OWZmZGM5OSIgZD0iTTQ1IDY1TDgwIDI4IDExMyA2OFoiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA4Mikgc2NhbGUoMS40NSkiPjxjaXJjbGUgY3g9IjAiIGN5PSItMzAiIHI9IjYiIGZpbGw9IiMwOTJiNDgiLz48cGF0aCBmaWxsPSIjMDkyYjQ4IiBkPSJNLTkgMGwyLTE5cTctMTAgMTQgMEw5IDBaIi8+PC9nPjxjaXJjbGUgY3g9IjQ1IiBjeT0iNjUiIHI9IjkiIGZpbGw9IiMwOTJiNDgiLz48Y2lyY2xlIGN4PSI0NSIgY3k9IjY1IiByPSI0IiBmaWxsPSIjOTlmZmRjIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:angle:dutch-tilt",
+    "kind": "preset",
+    "title": "Dutch tilt",
+    "text": "Roll the camera about fifteen degrees so the horizon slopes and verticals lean together.",
+    "category": "angle",
+    "media": "both",
+    "subcategory": "Viewpoint",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ExZDRjZSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTUgODAgNTApIj48cGF0aCBmaWxsPSIjNDU2Njk2IiBkPSJNMCA3OUgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZjVlNDk5IiBkPSJNMjYgMjlMODAgMjggMTEzIDY4WiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2IDgyKSBzY2FsZSgxLjQ1KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0zMCIgcj0iNiIgZmlsbD0iIzI5MzQ2MCIvPjxwYXRoIGZpbGw9IiMyOTM0NjAiIGQ9Ik0tOSAwbDItMTlxNy0xMCAxNCAwTDkgMFoiLz48L2c+PGNpcmNsZSBjeD0iMjYiIGN5PSIyOSIgcj0iOSIgZmlsbD0iIzI5MzQ2MCIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMjkiIHI9IjQiIGZpbGw9IiNmZmY1ZTQiLz48L2c+PC9zdmc+"
+  },
+  {
+    "id": "builtin:editing:cut-on-action",
+    "kind": "preset",
+    "title": "Cut on action",
+    "text": "Cut to a closer view midway through the gesture and let the movement finish in the new framing.",
+    "category": "editing",
+    "media": "video",
+    "subcategory": "Cuts",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMzEiIGN5PSIyNCIgcj0iMTUiIGZpbGw9IiNmZmM0NzUiLz48cGF0aCBmaWxsPSIjMjM0NjYwIiBkPSJNMCA3MkwyNSAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxMTI3M2IiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTEyNzNiIiBkPSJNMCA2MEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmYzQ3NSIgZD0iTTIwIDcxaDQ3LjR2MTVIMjBaIi8+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTcwLjQgNzFoNjYuNnYxNUg3MC40WiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNjguOSA2NHYyOCIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:editing:reaction-cut",
+    "kind": "preset",
+    "title": "Reaction cut",
+    "text": "After the key action, cut to the observer and hold long enough to catch the first change of expression.",
+    "category": "editing",
+    "media": "video",
+    "subcategory": "Cuts",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSIzMSIgcj0iMTYiIGZpbGw9IiNmZmY2ZGYiLz48cGF0aCBmaWxsPSIjNDQ0OTU4IiBkPSJNMCA3MkwzNCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxODFiMjQiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTgxYjI0IiBkPSJNMCA2MEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZjZkZiIgZD0iTTIwIDcxaDY0LjJ2MTVIMjBaIi8+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTg3LjIgNzFoNDkuOHYxNUg4Ny4yWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNODUuNyA2NHYyOCIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:editing:detail-insert",
+    "kind": "preset",
+    "title": "Detail insert",
+    "text": "Briefly cut to the detail that explains the action, then return to the original framing.",
+    "category": "editing",
+    "media": "video",
+    "subcategory": "Cuts",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODkiIGN5PSIzOCIgcj0iMTciIGZpbGw9IiNmZmVhOTMiLz48cGF0aCBmaWxsPSIjOTkzZjUyIiBkPSJNMCA3Mkw0MyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMzNDIzNDEiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMzQyMzQxIiBkPSJNMCA2MEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZWE5MyIgZD0iTTIwIDcxaDQ1djE1SDIwWiIvPjxwYXRoIGZpbGw9IiNlYzg2NjUiIGQ9Ik02OCA3MWgyMXYxNUg2OFoiLz48cGF0aCBmaWxsPSIjZmZlYTkzIiBkPSJNOTIgNzFoNDV2MTVIOTJaIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02Ni41IDY0djI4Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:editing:shape-match",
+    "kind": "preset",
+    "title": "Shape match",
+    "text": "Cut between two similar shapes at the same screen position so one visually replaces the other.",
+    "category": "editing",
+    "media": "video",
+    "subcategory": "Cuts",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTE4IiBjeT0iMjUiIHI9IjE4IiBmaWxsPSIjZmZlOWMzIi8+PHBhdGggZmlsbD0iIzE0Njc3OSIgZD0iTTAgNzJMNTIgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMGEzNTQ5IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzBhMzU0OSIgZD0iTTAgNjBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZmU5YzMiIGQ9Ik0yMCA3MWg1N3YxNUgyMFoiLz48cGF0aCBmaWxsPSIjNTViZmIzIiBkPSJNODAgNzFoNTd2MTVIODBaIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik03OC41IDY0djI4Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:editing:jump-cuts",
+    "kind": "preset",
+    "title": "Jump cuts",
+    "text": "Skip the pauses between successive stages of the action while keeping the viewpoint fixed.",
+    "category": "editing",
+    "media": "video",
+    "subcategory": "Cuts",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDUiIGN5PSIzMiIgcj0iMTkiIGZpbGw9IiNmZGQ1OTUiLz48cGF0aCBmaWxsPSIjNTU0ODkyIiBkPSJNMCA3Mkw2MSAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMyNDFmNGMiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMjQxZjRjIiBkPSJNMCA2MEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZkZDU5NSIgZD0iTTIwIDcxaDE2LjJ2MTVIMjBaIi8+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTM5LjIgNzFoMTYuMnYxNUgzOS4yWiIvPjxwYXRoIGZpbGw9IiNmZGQ1OTUiIGQ9Ik01OC40MDAwMDAwMDAwMDAwMDYgNzFoMTYuMnYxNUg1OC40MDAwMDAwMDAwMDAwMDZaIi8+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTc3LjYwMDAwMDAwMDAwMDAxIDcxaDE2LjJ2MTVINzcuNjAwMDAwMDAwMDAwMDFaIi8+PHBhdGggZmlsbD0iI2ZkZDU5NSIgZD0iTTk2LjgwMDAwMDAwMDAwMDAxIDcxaDE2LjJ2MTVIOTYuODAwMDAwMDAwMDAwMDFaIi8+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTExNi4wMDAwMDAwMDAwMDAwMSA3MWgyMXYxNUgxMTYuMDAwMDAwMDAwMDAwMDFaIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zNy43IDY0djI4Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:editing:foreground-wipe",
+    "kind": "preset",
+    "title": "Foreground wipe",
+    "text": "Hide the cut as a nearby object fills the frame, revealing the next view as it clears.",
+    "category": "editing",
+    "media": "video",
+    "subcategory": "Transitions",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNzQiIGN5PSIzOSIgcj0iMjAiIGZpbGw9IiNmZmZmZjIiLz48cGF0aCBmaWxsPSIjMzA1NDgxIiBkPSJNMCA3Mkw3MCAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxNjJlNDkiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTYyZTQ5IiBkPSJNMCA2MEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZmZmMiIgZD0iTTIwIDcxaDc1djE1SDIwWiIvPjxwYXRoIGZpbGw9IiM5N2MyZGQiIGQ9Ik05OCA3MWgzOXYxNUg5OFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTk2LjUgNjR2MjgiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:editing:soft-dissolve",
+    "kind": "preset",
+    "title": "Soft dissolve",
+    "text": "Let the outgoing image fade through the incoming one with a brief overlap of their outlines.",
+    "category": "editing",
+    "media": "video",
+    "subcategory": "Transitions",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTAzIiBjeT0iMjYiIHI9IjE1IiBmaWxsPSIjZmY1NzQxIi8+PHBhdGggZmlsbD0iI2E3NDM0NCIgZD0iTTAgNzJMNzkgMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTYyZDRiIiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE2MmQ0YiIgZD0iTTAgNjBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZjU3NDEiIGQ9Ik0yMCA3MWg1OS40djE1SDIwWiIvPjxwYXRoIGZpbGw9IiNmZmVkYmYiIGQ9Ik04Mi40IDcxaDU0LjU5OTk5OTk5OTk5OTk5NHYxNUg4Mi40WiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNODAuOSA2NHYyOCIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:editing:dip-to-black",
+    "kind": "preset",
+    "title": "Dip to black",
+    "text": "Fade down to a moment of black before the next image appears.",
+    "category": "editing",
+    "media": "video",
+    "subcategory": "Transitions",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VmYjQ4YSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iMTMyIiBjeT0iMzMiIHI9IjE2IiBmaWxsPSIjZmZmZmNlIi8+PHBhdGggZmlsbD0iIzk2NDk2MCIgZD0iTTAgNzJMMjggMzIgOTUgNzMgMTI4IDQzIDE2MCA2MVYxMDBIMFoiLz48cGF0aCBmaWxsPSIjNDkyODQ2IiBkPSJNMCA2OFE0MyA1NyA4NSA3OEwxNjAgNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzQ5Mjg0NiIgZD0iTTAgNjBIMTYwVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZmZmY2UiIGQ9Ik0yMCA3MWg0My44djE1SDIwWiIvPjxwYXRoIGZpbGw9ImJsYWNrIiBkPSJNNjYuOCA3MWgyMy40djE1SDY2LjhaIi8+PHBhdGggZmlsbD0iI2ZmZmZjZSIgZD0iTTkzLjE5OTk5OTk5OTk5OTk5IDcxaDQzLjh2MTVIOTMuMTk5OTk5OTk5OTk5OTlaIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02NS4zIDY0djI4Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:editing:single-take",
+    "kind": "preset",
+    "title": "Single take",
+    "text": "Let the entire action play out in one continuous shot with no cuts or time skips.",
+    "category": "editing",
+    "media": "video",
+    "subcategory": "Pacing",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzkwYjk4MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNTkiIGN5PSI0MCIgcj0iMTciIGZpbGw9IiNmNmNlNzQiLz48cGF0aCBmaWxsPSIjMzY2MTU1IiBkPSJNMCA3MkwzNyAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMxMjM3MzUiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMTIzNzM1IiBkPSJNMCA2MEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2Y2Y2U3NCIgZD0iTTIwIDcxaDExN3YxNUgyMFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEzOC41IDY0djI4Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:editing:hold-the-aftermath",
+    "kind": "preset",
+    "title": "Hold the aftermath",
+    "text": "Stay on the final composition for a quiet beat after the action ends.",
+    "category": "editing",
+    "media": "video",
+    "subcategory": "Pacing",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2Q2ODY5MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODgiIGN5PSIyNyIgcj0iMTgiIGZpbGw9IiNmZmQ4YTYiLz48cGF0aCBmaWxsPSIjNzE0ODg2IiBkPSJNMCA3Mkw0NiAzMiA5NSA3MyAxMjggNDMgMTYwIDYxVjEwMEgwWiIvPjxwYXRoIGZpbGw9IiMzNjFjNGIiIGQ9Ik0wIDY4UTQzIDU3IDg1IDc4TDE2MCA2MFYxMDBIMFoiLz48cGF0aCBmaWxsPSIjMzYxYzRiIiBkPSJNMCA2MEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iI2ZmZDhhNiIgZD0iTTIwIDcxaDI3djE1SDIwWiIvPjxwYXRoIGZpbGw9IiNkNjg2OTEiIGQ9Ik01MCA3MWg4N3YxNUg1MFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTQ4LjUgNjR2MjgiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:sound:location-bed",
+    "kind": "preset",
+    "title": "Location bed",
+    "text": "Keep a low continuous layer of environmental sound appropriate to the setting, with occasional distant activity.",
+    "category": "sound",
+    "media": "video",
+    "subcategory": "Ambience",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzExMjczYiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDIiIGZpbGw9IiMyMzQ2NjAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNSA0OHY0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZjNDc1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEwIDQxdjE4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZjNDc1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1IDM4djI0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZjNDc1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTIwIDQydjE2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZjNDc1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTI1IDQ2djgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMzAgNDB2MjAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMzUgMzh2MjQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNDAgNDN2MTQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNDUgNDV2MTAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNTAgMzl2MjIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNTUgMzl2MjIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNjAgNDV2MTAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNjUgNDN2MTQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNzAgMzh2MjQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNzUgNDB2MjAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmM0NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNODAgNDd2NiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU0OGJhMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik04NSA0MXYxOCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU0OGJhMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik05MCAzOHYyNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU0OGJhMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik05NSA0MXYxOCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU0OGJhMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMDAgNDd2NiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU0OGJhMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMDUgNDB2MjAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NDhiYTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTEwIDM4djI0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTQ4YmExIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTExNSA0MnYxNiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU0OGJhMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMjAgNDZ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU0OGJhMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMjUgMzl2MjIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NDhiYTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTMwIDM5djIyIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTQ4YmExIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEzNSA0NHYxMiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU0OGJhMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNDAgNDR2MTIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NDhiYTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTQ1IDM5djIyIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTQ4YmExIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1MCAzOXYyMiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU0OGJhMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNTUgNDZ2OCIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:sound:through-glass",
+    "kind": "preset",
+    "title": "Through glass",
+    "text": "Muffle exterior sounds as heard through a closed window, leaving nearby interior sounds crisp.",
+    "category": "sound",
+    "media": "video",
+    "subcategory": "Ambience",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE4MWIyNCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDIiIGZpbGw9IiM0NDQ5NTgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNSA0M3YxNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMCA0MnYxNiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNSA0NXYxMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0yMCA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTI1IDQydjE2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTMwIDQzdjE0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTM1IDQ2djgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNDAgNDV2MTAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNDUgNDJ2MTYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNTAgNDN2MTQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNTUgNDd2NiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02MCA0NHYxMiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02NSA0MnYxNiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik03MCA0NHYxMiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik03NSA0OHY0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTgwIDQzdjE0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTg5ZGE3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTg1IDQydjE2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTg5ZGE3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTkwIDQ1djEwIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTg5ZGE3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTk1IDQ3djYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM5ODlkYTciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTAwIDQzdjE0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTg5ZGE3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEwNSA0MnYxNiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk4OWRhNyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMTAgNDZ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk4OWRhNyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMTUgNDZ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk4OWRhNyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMjAgNDJ2MTYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM5ODlkYTciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTI1IDQzdjE0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTg5ZGE3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEzMCA0N3Y2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTg5ZGE3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEzNSA0NXYxMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk4OWRhNyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNDAgNDJ2MTYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM5ODlkYTciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTQ1IDQzdjE0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTg5ZGE3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1MCA0OHY0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTg5ZGE3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1NSA0NHYxMiIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:sound:open-air",
+    "kind": "preset",
+    "title": "Open air",
+    "text": "Let distant sounds carry across open space with little reverberation and a light wash of air.",
+    "category": "sound",
+    "media": "video",
+    "subcategory": "Ambience",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzM0MjM0MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDIiIGZpbGw9IiM5OTNmNTIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmVhOTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNSAzM3YzNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZWE5MyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMCA0M3YxNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZWE5MyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNSA0MHYyMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZWE5MyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0yMCAzMXYzOCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZWE5MyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0yNSAzNHYzMiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZWE5MyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zMCA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlYTkzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTM1IDM3djI2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlYTkzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTQwIDMxdjM4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlYTkzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTQ1IDM2djI4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlYTkzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTUwIDQ3djYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmVhOTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNTUgMzV2MzAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmVhOTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNjAgMzF2MzgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmVhOTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNjUgMzh2MjQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmVhOTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNzAgNDR2MTIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmVhOTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNzUgMzN2MzQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmVhOTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNODAgMzJ2MzYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlYzg2NjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNODUgNDF2MTgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlYzg2NjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNOTAgNDF2MTgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlYzg2NjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNOTUgMzJ2MzYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlYzg2NjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTAwIDMzdjM0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWM4NjY1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEwNSA0NHYxMiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjODY2NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMTAgMzl2MjIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlYzg2NjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTE1IDMxdjM4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWM4NjY1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyMCAzNXYzMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjODY2NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMjUgNDd2NiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjODY2NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMzAgMzZ2MjgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlYzg2NjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTM1IDMxdjM4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWM4NjY1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE0MCAzN3YyNiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjODY2NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNDUgNDZ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjODY2NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNTAgMzR2MzIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNlYzg2NjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTU1IDMxdjM4Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:sound:close-foley",
+    "kind": "preset",
+    "title": "Close Foley",
+    "text": "Bring out small sounds of touch, fabric and surface contact in sync with visible movement.",
+    "category": "sound",
+    "media": "video",
+    "subcategory": "Detail",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzBhMzU0OSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDIiIGZpbGw9IiMxNDY3NzkiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmU5YzMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNSA0M3YxNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZTljMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMCA0NXYxMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZTljMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNSA0M3YxNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZTljMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0yMCA0NHYxMiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZTljMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0yNSA0OHY0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlOWMzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTMwIDQ0djEyIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlOWMzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTM1IDQzdjE0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlOWMzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTQwIDI2djQ4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlOWMzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTQ1IDQ3djYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmU5YzMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNTAgNDR2MTIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmU5YzMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNTUgNDN2MTQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmU5YzMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNjAgNDZ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZTljMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02NSA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlOWMzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTcwIDQzdjE0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlOWMzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTc1IDE0djcyIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlOWMzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTgwIDQ3djYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NWJmYjMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNODUgNDV2MTAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NWJmYjMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNOTAgNDN2MTQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NWJmYjMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNOTUgNDR2MTIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NWJmYjMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTAwIDQ4djQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NWJmYjMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTA1IDQ1djEwIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTViZmIzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTExMCAxMHY4MCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU1YmZiMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMTUgNDV2MTAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NWJmYjMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTIwIDQ4djQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NWJmYjMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTI1IDQ0djEyIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTViZmIzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEzMCA0M3YxNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU1YmZiMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMzUgNDV2MTAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NWJmYjMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTQwIDQ3djYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1NWJmYjMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTQ1IDE0djcyIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTViZmIzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1MCA0M3YxNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU1YmZiMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNTUgNDZ2OCIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:sound:footfall-texture",
+    "kind": "preset",
+    "title": "Footfall texture",
+    "text": "Match each footstep to the visible surface, with a heavier landing and a lighter scuff on release.",
+    "category": "sound",
+    "media": "video",
+    "subcategory": "Detail",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzI0MWY0YyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDIiIGZpbGw9IiM1NTQ4OTIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZGQ1OTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNSAyMnY1NiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZkZDU5NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMCAyM3Y1NCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZkZDU5NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNSAzOHYyNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZkZDU5NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0yMCA0NXYxMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZkZDU5NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0yNSA0MHYyMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZkZDU5NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zMCA0MnYxNiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZkZDU5NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zNSA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmRkNTk1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTQwIDQ3djYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZGQ1OTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNDUgNDZ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZkZDU5NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01MCA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmRkNTk1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTU1IDM5djIyIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmRkNTk1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTYwIDM1djMwIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmRkNTk1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTY1IDMwdjQwIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmRkNTk1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTcwIDM4djI0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmRkNTk1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTc1IDQ3djYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZGQ1OTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNODAgNDR2MTIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNjMzk4YzYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNODUgNDN2MTQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNjMzk4YzYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNOTAgNDZ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2MzOThjNiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik05NSA0OHY0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzM5OGM2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEwMCA0N3Y2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzM5OGM2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEwNSAxNHY3MiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2MzOThjNiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMTAgMzV2MzAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNjMzk4YzYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTE1IDQzdjE0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzM5OGM2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyMCAzN3YyNiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2MzOThjNiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMjUgMzl2MjIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNjMzk4YzYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTMwIDQ2djgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNjMzk4YzYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTM1IDQ2djgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNjMzk4YzYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTQwIDQ1djEwIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzM5OGM2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE0NSA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzM5OGM2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1MCA0OHY0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzM5OGM2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1NSAyOHY0NCIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:sound:dialogue-first",
+    "kind": "preset",
+    "title": "Dialogue first",
+    "text": "Keep speech clear and close, lowering background sounds gently under each line.",
+    "category": "sound",
+    "media": "video",
+    "subcategory": "Detail",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE2MmU0OSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDIiIGZpbGw9IiMzMDU0ODEiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZjIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNSA0M3YxNCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMCA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmYyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1IDQ2djgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZjIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMjAgNDN2MTQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZjIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMjUgNDR2MTIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZjIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMzAgNDd2NiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zNSA0NXYxMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik00MCAxOHY2NCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik00NSAyM3Y1NCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01MCA0NXYxMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01NSAyN3Y0NiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02MCAxN3Y2NiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02NSAyN3Y0NiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik03MCA0NXYxMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik03NSAyM3Y1NCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik04MCAxN3Y2NiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk3YzJkZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik04NSAzMXYzOCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk3YzJkZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik05MCA0MHYyMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk3YzJkZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik05NSAyMXY1OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk3YzJkZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMDAgMTl2NjIiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM5N2MyZGQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTA1IDM2djI4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTdjMmRkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTExMCAzNXYzMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk3YzJkZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMTUgMTh2NjQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM5N2MyZGQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTIwIDIxdjU4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTdjMmRkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyNSA0N3Y2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTdjMmRkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEzMCA0NXYxMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk3YzJkZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMzUgNDN2MTQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM5N2MyZGQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTQwIDQ0djEyIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTdjMmRkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE0NSA0OHY0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTdjMmRkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1MCA0NHYxMiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk3YzJkZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNTUgNDN2MTQiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:sound:subjective-hush",
+    "kind": "preset",
+    "title": "Subjective hush",
+    "text": "Let the surrounding noise recede at the key moment, leaving only the nearest sound in focus.",
+    "category": "sound",
+    "media": "video",
+    "subcategory": "Detail",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE2MmQ0YiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1MCIgcj0iNDIiIGZpbGw9IiNhNzQzNDQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZjU3NDEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNSA0MnYxNiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNTc0MSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMCAzNnYyOCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNTc0MSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xNSAyNXY1MCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNTc0MSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0yMCAyOXY0MiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNTc0MSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0yNSA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY1NzQxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTMwIDMzdjM0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY1NzQxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTM1IDI1djUwIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY1NzQxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTQwIDMydjM2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY1NzQxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTQ1IDQ2djgiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZjU3NDEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNTAgMzB2NDAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZjU3NDEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNTUgMjV2NTAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZjU3NDEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNjAgMzV2MzAiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZjU3NDEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNjUgNDJ2MTYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZjU3NDEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNzAgMjh2NDQiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZjU3NDEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNzUgNDZ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNTc0MSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik04MCA0N3Y2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTg1IDQ3djYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmVkYmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNOTAgNDZ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZWRiZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik05NSA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEwMCA0OHY0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEwNSA0N3Y2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTExMCA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTExNSA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyMCA0OHY0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyNSA0N3Y2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEzMCA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEzNSA0N3Y2Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE0MCA0OHY0Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE0NSA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1MCA0NnY4Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE1NSA0N3Y2Ii8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:continuity:identity-lock",
+    "kind": "preset",
+    "title": "Identity lock",
+    "text": "Keep facial structure, hairline, distinguishing marks and body proportions consistent through every turn.",
+    "category": "continuity",
+    "media": "video",
+    "subcategory": "Appearance",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU0OGJhMSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzExMjczYiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSI1MCIgcj0iMjYiIGZpbGw9IiMyMzQ2NjAiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MiA1MCkiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNLTYgMGE2IDYgMCAxIDAgMC0xTS0xMSAxNXExMS0xNCAyMiAwIi8+PC9nPjxjaXJjbGUgY3g9IjExOCIgY3k9IjUwIiByPSIyNiIgZmlsbD0iIzU0OGJhMSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExOCA1MCkiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMjczYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0tNiAwYTYgNiAwIDEgMCAwLTFNLTExIDE1cTExLTE0IDIyIDAiLz48L2c+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZjNDc1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTY5IDUwaDIyIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:continuity:wardrobe-match",
+    "kind": "preset",
+    "title": "Wardrobe match",
+    "text": "Preserve garment colors, seams, layers and the side on which each accessory is worn.",
+    "category": "continuity",
+    "media": "video",
+    "subcategory": "Appearance",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk4OWRhNyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE4MWIyNCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSI1MCIgcj0iMjYiIGZpbGw9IiM0NDQ5NTgiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MiA1MCkiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNLTYtMTBsLTEwIDYgNSA2IDMtMnYxMkg4VjBsMyAyIDUtNi0xMC02UTAgMC02LTEwWiIvPjwvZz48Y2lyY2xlIGN4PSIxMTgiIGN5PSI1MCIgcj0iMjYiIGZpbGw9IiM5ODlkYTciLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTggNTApIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxODFiMjQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNLTYtMTBsLTEwIDYgNSA2IDMtMnYxMkg4VjBsMyAyIDUtNi0xMC02UTAgMC02LTEwWiIvPjwvZz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNjkgNTBoMjIiLz48L3N2Zz4="
+  },
+  {
+    "id": "builtin:continuity:stable-lighting",
+    "kind": "preset",
+    "title": "Stable lighting",
+    "text": "Keep the light direction, shadow softness and color temperature consistent as the camera changes position.",
+    "category": "continuity",
+    "media": "video",
+    "subcategory": "Appearance",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2VjODY2NSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzM0MjM0MSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSI1MCIgcj0iMjYiIGZpbGw9IiM5OTNmNTIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MiA1MCkiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMC0xNHY0TTAgMTB2NE0tMTQgMGg0TTEwIDBoNE0tNiAwYTYgNiAwIDEgMCAwLTEiLz48L2c+PGNpcmNsZSBjeD0iMTE4IiBjeT0iNTAiIHI9IjI2IiBmaWxsPSIjZWM4NjY1Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE4IDUwKSI+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzQyMzQxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTAtMTR2NE0wIDEwdjRNLTE0IDBoNE0xMCAwaDRNLTYgMGE2IDYgMCAxIDAgMC0xIi8+PC9nPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZWE5MyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02OSA1MGgyMiIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:continuity:screen-direction",
+    "kind": "preset",
+    "title": "Screen direction",
+    "text": "Keep travel in the same screen direction across cuts and stay on one side of the action axis.",
+    "category": "continuity",
+    "media": "video",
+    "subcategory": "Action",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzU1YmZiMyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzBhMzU0OSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSI1MCIgcj0iMjYiIGZpbGw9IiMxNDY3NzkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MiA1MCkiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNLTEzIDBoMjZMNC05TTEzIDAgNCA5Ii8+PC9nPjxjaXJjbGUgY3g9IjExOCIgY3k9IjUwIiByPSIyNiIgZmlsbD0iIzU1YmZiMyIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExOCA1MCkiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMzU0OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0tMTMgMGgyNkw0LTlNMTMgMCA0IDkiLz48L2c+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlOWMzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTY5IDUwaDIyIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:continuity:prop-tracking",
+    "kind": "preset",
+    "title": "Prop tracking",
+    "text": "Keep each object in the same hand and orientation until a visible action changes it.",
+    "category": "continuity",
+    "media": "video",
+    "subcategory": "Action",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2MzOThjNiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzI0MWY0YyIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSI1MCIgcj0iMjYiIGZpbGw9IiM1NTQ4OTIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MiA1MCkiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNLTEwLTEwSDEwVjEwSC0xMFoiLz48L2c+PGNpcmNsZSBjeD0iMTE4IiBjeT0iNTAiIHI9IjI2IiBmaWxsPSIjYzM5OGM2Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE4IDUwKSI+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQxZjRjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTS0xMC0xMEgxMFYxMEgtMTBaIi8+PC9nPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZkZDU5NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik02OSA1MGgyMiIvPjwvc3ZnPg=="
+  },
+  {
+    "id": "builtin:continuity:continue-the-motion",
+    "kind": "preset",
+    "title": "Continue the motion",
+    "text": "Start from the preceding final pose and carry the movement forward at its existing speed without restarting.",
+    "category": "continuity",
+    "media": "video",
+    "subcategory": "Action",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzk3YzJkZCIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE2MmU0OSIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSI1MCIgcj0iMjYiIGZpbGw9IiMzMDU0ODEiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MiA1MCkiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNLTgtMTEgOSAwLTggMTFaIi8+PC9nPjxjaXJjbGUgY3g9IjExOCIgY3k9IjUwIiByPSIyNiIgZmlsbD0iIzk3YzJkZCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExOCA1MCkiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE2MmU0OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0tOC0xMSA5IDAtOCAxMVoiLz48L2c+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmYyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTY5IDUwaDIyIi8+PC9zdmc+"
+  },
+  {
+    "id": "builtin:continuity:seamless-loop",
+    "kind": "preset",
+    "title": "Seamless loop",
+    "text": "Return to the opening arrangement with matching movement direction and speed so the last frame flows into the first.",
+    "category": "continuity",
+    "media": "video",
+    "subcategory": "Action",
+    "thumbnail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZWRiZiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PHBhdGggZmlsbD0iIzE2MmQ0YiIgZD0iTTAgMEgxNjBWMTAwSDBaIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSI1MCIgcj0iMjYiIGZpbGw9IiNhNzQzNDQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MiA1MCkiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTAtNWExMSAxMSAwIDEgMCAwIDEwTTEwLTVWLTEzTTEwLTVIMiIvPjwvZz48Y2lyY2xlIGN4PSIxMTgiIGN5PSI1MCIgcj0iMjYiIGZpbGw9IiNmZmVkYmYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTggNTApIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxNjJkNGIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTAtNWExMSAxMSAwIDEgMCAwIDEwTTEwLTVWLTEzTTEwLTVIMiIvPjwvZz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZjU3NDEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNjkgNTBoMjIiLz48L3N2Zz4="
+  }
+]
