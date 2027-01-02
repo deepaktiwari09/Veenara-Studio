@@ -4,6 +4,10 @@ An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09
 
 [Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest) · [Motion setup](MOTION.md)
 
+## 1.11.1 · Canvas 1080p defaults, 3K, variations, text on image & multi-angle studio
+
+Ships signed **Veenara Canvas 1.7.1** with default `1920 × 1080` (`16:9`) across all models, `3K` (`3072 px`) resolution support, **Variations** (`1`–`6` diverse reproducible seeds), **Text on image** with model-aware typography prompting, and **Photo Angle Studio** with catalog angle presets, preview thumbnails, multi-select, and sequential 1-by-1 generation. Carries **Motion 0.8.0** unchanged.
+
 ## 1.11.0 · Project workspaces and timelines
 
 Update Canvas to 1.7.0 and Motion to 0.8.0 from Applications. Both editors now have project galleries, multi-select history, editable timelines and automatic sampling. Canvas accepts image references; Motion can extend shots with references and save standalone continuations.
@@ -218,7 +222,7 @@ Studio validates ECDSA P-256 manifests with the public key in `src-tauri/release
 For each new stable `vX.Y.Z` release, sign the final Windows x64 NSIS asset and attach **both** the EXE and its adjacent `.exe.json` to the same GitHub release before publishing. Example from the Studio checkout:
 
 ```powershell
-$exe = 'C:\releases\Veenara-Studio-1.11.0-Windows-x64.exe'
+$exe = 'C:\releases\Veenara-Studio-1.11.1-Windows-x64.exe'
 .\scripts\sign-release.ps1 -Installer $exe -Output "$exe.json"
 ```
 

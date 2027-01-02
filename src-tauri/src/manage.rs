@@ -564,7 +564,7 @@ mod tests {
         .unwrap();
         for (product, version) in [
             (&PRODUCTS[3], "0.1.0"),
-            (&PRODUCTS[4], "1.7.0"),
+            (&PRODUCTS[4], "1.7.1"),
             (&PRODUCTS[5], "0.8.0"),
         ] {
             let catalog = releases::catalog(product, dir.path()).unwrap();
