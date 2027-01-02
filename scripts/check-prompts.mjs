@@ -32,6 +32,9 @@ edition = "2021"
 [dependencies]
 rusqlite = { version = "0.37", features = ["bundled"] }
 serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
 `);
   writeFileSync(join(root, "src", "lib.rs"), String.raw`
 mod canvas;

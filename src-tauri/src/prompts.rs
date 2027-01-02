@@ -5,10 +5,118 @@ use std::{collections::HashMap, env, fs, path::PathBuf, sync::OnceLock, time::Du
 
 const CONFLICT: &str = "Revision conflict: reload the entry or save a copy.";
 const READ_ONLY: &str = "Built-in presets are read-only. Save a copy instead.";
+const MAX_THUMB_BYTES: u64 = 2 * 1024 * 1024;
+const MAX_THUMBS_BATCH: usize = 128;
 
 #[tauri::command]
 pub fn prompt_catalog(request: Value) -> Result<Value, String> {
     run(request)
+}
+
+pub fn library_root() -> Result<PathBuf, String> {
+    let root = PathBuf::from(env::var_os("LOCALAPPDATA").ok_or("Missing LOCALAPPDATA")?)
+        .join("OpenSchooler/Veenara/PromptLibrary");
+    fs::create_dir_all(&root).map_err(error)?;
+    Ok(root)
+}
+
+pub fn thumbs_dir() -> Result<PathBuf, String> {
+    let dir = library_root()?.join("thumbs");
+    fs::create_dir_all(&dir).map_err(error)?;
+    Ok(dir)
+}
+
+pub fn valid_thumb_key(key: &str) -> bool {
+    let len = key.len();
+    if !(5..=128).contains(&len) || key.contains("..") {
+        return false;
+    }
+    let bytes = key.as_bytes();
+    if !bytes[0].is_ascii_alphanumeric() {
+        return false;
+    }
+    if !bytes
+        .iter()
+        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
+    {
+        return false;
+    }
+    let lower = key.to_ascii_lowercase();
+    lower.ends_with(".webp")
+        || lower.ends_with(".jpg")
+        || lower.ends_with(".jpeg")
+        || lower.ends_with(".png")
+}
+
+fn thumb_mime(key: &str) -> Option<&'static str> {
+    let lower = key.to_ascii_lowercase();
+    if lower.ends_with(".webp") {
+        Some("image/webp")
+    } else if lower.ends_with(".jpg") || lower.ends_with(".jpeg") {
+        Some("image/jpeg")
+    } else if lower.ends_with(".png") {
+        Some("image/png")
+    } else {
+        None
+    }
+}
+
+fn b64_encode(input: &[u8]) -> String {
+    const TABLE: &[u8; 64] =
+        b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(((input.len() + 2) / 3) * 4);
+    for chunk in input.chunks(3) {
+        let b0 = chunk[0] as usize;
+        let b1 = if chunk.len() > 1 { chunk[1] as usize } else { 0 };
+        let b2 = if chunk.len() > 2 { chunk[2] as usize } else { 0 };
+        let n = (b0 << 16) | (b1 << 8) | b2;
+        out.push(TABLE[(n >> 18) & 63] as char);
+        out.push(TABLE[(n >> 12) & 63] as char);
+        out.push(if chunk.len() > 1 {
+            TABLE[(n >> 6) & 63] as char
+        } else {
+            '='
+        });
+        out.push(if chunk.len() > 2 {
+            TABLE[n & 63] as char
+        } else {
+            '='
+        });
+    }
+    out
+}
+
+fn load_thumbs(dir: &std::path::Path, keys: &[Value]) -> Result<Value, String> {
+    if keys.len() > MAX_THUMBS_BATCH {
+        return Err(format!("Too many thumbnail keys (max {MAX_THUMBS_BATCH})."));
+    }
+    let mut map = serde_json::Map::new();
+    for value in keys {
+        let Some(key) = value.as_str() else {
+            continue;
+        };
+        if !valid_thumb_key(key) || map.contains_key(key) {
+            continue;
+        }
+        let Some(mime) = thumb_mime(key) else {
+            continue;
+        };
+        let path = dir.join(key);
+        let Ok(meta) = fs::metadata(&path) else {
+            continue;
+        };
+        if !meta.is_file() || meta.len() == 0 || meta.len() > MAX_THUMB_BYTES {
+            continue;
+        }
+        let Ok(bytes) = fs::read(&path) else {
+            continue;
+        };
+        map.insert(
+            key.to_owned(),
+            Value::String(format!("data:{mime};base64,{}", b64_encode(&bytes))),
+        );
+    }
+    Ok(Value::Object(map))
 }
 
 fn error(e: impl std::fmt::Display) -> String {
@@ -33,9 +141,13 @@ pub fn run(request: Value) -> Result<Value, String> {
         })
         .as_ref()
         .map_err(Clone::clone)?;
-    let root = PathBuf::from(env::var_os("LOCALAPPDATA").ok_or("Missing LOCALAPPDATA")?)
-        .join("OpenSchooler/Veenara/PromptLibrary");
-    fs::create_dir_all(&root).map_err(error)?;
+    let root = library_root()?;
+    if request["action"] == "thumbs" {
+        let keys = request["keys"]
+            .as_array()
+            .ok_or("Expected keys array")?;
+        return load_thumbs(&thumbs_dir()?, keys);
+    }
     let mut db = Connection::open(root.join("catalog.sqlite")).map_err(error)?;
     initialize(&mut db)?;
     dispatch(&mut db, presets, request)
@@ -134,6 +246,14 @@ fn dispatch(db: &mut Connection, builtins: &[Value], mut request: Value) -> Resu
                             .any(|p| thumb.starts_with(*p)))
                     {
                         return Err("Use a JPEG, PNG or WebP data URI up to 512 KiB".into());
+                    }
+                }
+                if !item["thumbKey"].is_null() {
+                    let key = item["thumbKey"].as_str().ok_or("Invalid thumbnail key")?;
+                    if key.is_empty() {
+                        item.as_object_mut().unwrap().remove("thumbKey");
+                    } else if !valid_thumb_key(key) {
+                        return Err("Invalid cached thumbnail filename.".into());
                     }
                 }
                 if item["id"].is_null() {
@@ -487,5 +607,32 @@ mod tests {
         req["mode"] = json!("extend");
         let result = dispatch(&mut db, &pack, req).unwrap();
         assert!(result["text"].as_str().unwrap().contains("Push in\n35 mm"));
+    }
+
+    #[test]
+    fn thumb_keys_validate_and_batch_load_safely() {
+        assert!(valid_thumb_key("topview_angle_a01.webp"));
+        assert!(valid_thumb_key("a.png"));
+        assert!(!valid_thumb_key("../secret.webp"));
+        assert!(!valid_thumb_key("sub/file.webp"));
+        assert!(!valid_thumb_key("bad\\file.png"));
+        assert!(!valid_thumb_key("bad.svg"));
+        assert!(!valid_thumb_key(".hidden.png"));
+        assert_eq!(b64_encode(b""), "");
+        assert_eq!(b64_encode(b"f"), "Zg==");
+        assert_eq!(b64_encode(b"fo"), "Zm8=");
+        assert_eq!(b64_encode(b"foo"), "Zm9v");
+        assert_eq!(b64_encode(b"foobar"), "Zm9vYmFy");
+
+        let mut db = database();
+        let bad = json!({"action":"save","item":{"kind":"preset","id":"p1","thumbKey":"../a.webp"}});
+        assert!(dispatch(&mut db, &[], bad).is_err());
+
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(dir.path().join("ok.webp"), b"RIFF1234WEBP").unwrap();
+        let out = load_thumbs(dir.path(), &[json!("ok.webp"), json!("../bad.webp"), json!("missing.png")]).unwrap();
+        assert_eq!(out["ok.webp"], "data:image/webp;base64,UklGRjEyMzRXRUJQ");
+        assert!(out.get("../bad.webp").is_none());
+        assert!(out.get("missing.png").is_none());
     }
 }

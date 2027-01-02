@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 
 const families = {
   h3: "MiniMax H3 Image", krea2: "Krea 2", anima: "Anima", qwen: "Qwen Image",
@@ -7,6 +8,7 @@ const families = {
 };
 type Item = { id: string; name: string; title?: string; model: string; fileStamp?: string };
 type Inventory = { items?: Item[]; baseModels?: Record<string, Item[]> };
+type PosterProgress = { done: number; total: number; cached: number; failed: number };
 const inventory = (tool: string) => invoke<Inventory>("prompt_inventory", { tool });
 const asset = (media: string, model: string, assetType: string, title: string, key?: string, fileStamp?: string) =>
   ({ id: [media, assetType, model, key].filter(Boolean).join(":"), title, media, model, assetType, fileStamp });
@@ -16,6 +18,8 @@ export function PromptLibrary() {
   const [partial, setPartial] = useState(false);
   useEffect(() => {
     const node = host.current!;
+    let unlisten: (() => void) | undefined;
+    let disposed = false;
     async function assets() {
       const entries = Object.entries(families).map(([k,v]) => asset("image", k, "family", v));
       entries.push(asset("video", "h3", "family", "MiniMax H3 Video"));
@@ -37,14 +41,33 @@ export function PromptLibrary() {
         entries.push(asset("video", "h3", "lora", item.title || item.name, item.id));
       return entries;
     }
+    const listeners = new Set<(p: PosterProgress) => void>();
+    listen<PosterProgress>("prompt-posters-progress", e => {
+      for (const fn of listeners) fn(e.payload);
+    }).then(fn => {
+      if (disposed) fn();
+      else unlisten = fn;
+    }).catch(() => {});
     const kit = (window as unknown as { PromptKit: {
       mount(node: HTMLElement, options: object): { destroy?: () => void } | undefined;
     }}).PromptKit;
     const panel = kit.mount(node, {
       media: "both", assets, getContext: () => ({ model: "", mode: "", settings: {} }),
       invoke: (request: unknown) => invoke("prompt_catalog", { request }),
+      downloadPosters: (ids: string[] | null) => invoke("prompt_download_posters", { ids }),
+      cancelPosters: () => invoke("prompt_cancel_posters"),
+      onPosterProgress: (fn: (p: PosterProgress) => void) => {
+        listeners.add(fn);
+        return () => { listeners.delete(fn); };
+      },
     });
-    return () => { panel?.destroy?.(); node.replaceChildren(); };
+    return () => {
+      disposed = true;
+      unlisten?.();
+      listeners.clear();
+      panel?.destroy?.();
+      node.replaceChildren();
+    };
   }, []);
   return <main style={{paddingInline: "clamp(1rem, 3vw, 2.5rem)"}}>
     <h1>Prompt Library</h1>

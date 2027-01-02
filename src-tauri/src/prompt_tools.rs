@@ -138,6 +138,7 @@ fn strip_thumbnails(value: &mut Value) {
     match value {
         Value::Object(map) => {
             map.remove("thumbnail");
+            map.remove("thumbKey");
             for child in map.values_mut() {
                 strip_thumbnails(child);
             }

@@ -13,17 +13,32 @@
     lighting: "M17 12a5 5 0 1 0-10 0 5 5 0 0 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1",
     composition: "M3 4h18v16H3ZM9 4v16m6-16v16M3 10h18M3 15h18",
     angle: "M20 5 3 19h18M10 13q3 2 3 6", editing: "M3 4h18v16H3ZM7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4",
-    library: "M4 4v16M9 4v16m5-15 6 14", save: "M5 3h14v18l-7-5-7 5Z"
+    library: "M4 4v16M9 4v16m5-15 6 14", save: "M5 3h14v18l-7-5-7 5Z",
+    undo: "M9 14 4 9l5-5M4 9h10a6 6 0 1 1 0 12h-3",
+    preview: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
   };
   const media = {both: "Image & video", image: "Image", video: "Video"};
   const kinds = {prompt: "Prompts", preset: "Presets", card: "Model cards"};
+  const sources = {topview: "TopView", builtin: "Built-in", personal: "Personal"};
   const mounted = new WeakMap();
+  const thumbCache = new Map();
+  const missingThumbs = new Set();
   const unique = values => [...new Set(values.filter(Boolean))];
   const words = value => unique(String(value || "").split(",").map(s => s.trim()));
   const builtin = x => x.builtin || x.builtIn || /^builtin[:/.-]/.test(x.id);
   const fits = (x, m) => !x.media || m === "both" || x.media === "both" || x.media === m;
   const slotsIn = text => unique(Array.from(String(text).matchAll(/\[([^\[\]\n]+)\]/g), m => m[1].trim()));
-  const changed = detail => window.dispatchEvent(new CustomEvent("prompt-catalog-change", {detail}));
+  const imageData = src => typeof src === "string" && /^data:image\/(?:png|jpeg|webp);base64,/.test(src);
+  const validThumbKey = key => typeof key === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._-]{4,127}$/.test(key) &&
+    !key.includes("..") && /\.(webp|jpe?g|png)$/i.test(key);
+  const hasPhoto = x => Boolean(validThumbKey(x.thumbKey) || imageData(x.thumbnail));
+  const sourceOf = x => builtin(x) ? "builtin" : x.sourcePack === "topview" ? "topview" : "personal";
+  const remotePoster = x => !builtin(x) && !x.archived && typeof x.sourceInfo?.poster === "string" &&
+    x.sourceInfo.poster.startsWith("https://");
+  const changed = detail => {
+    missingThumbs.clear();
+    window.dispatchEvent(new CustomEvent("prompt-catalog-change", {detail}));
+  };
   const recent = new Map();
   const stars = new Set();
   try {
@@ -48,7 +63,7 @@
   function icon(key) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     const path = document.createElementNS(svg.namespaceURI, "path");
-    path.setAttribute("d", icons[key]);
+    path.setAttribute("d", icons[key] || icons.style);
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
     svg.append(path);
@@ -126,11 +141,41 @@
   function copy(item) {
     const {id, rev, builtin, builtIn, sourcePack, archived, ...rest} = item;
     if (!imageData(rest.thumbnail)) delete rest.thumbnail;
+    if (!validThumbKey(rest.thumbKey)) delete rest.thumbKey;
     return {...rest, title: `${item.title} · Copy`};
   }
-  const imageData = src => typeof src === "string" && /^data:image\/(?:png|jpeg|webp);base64,/.test(src);
   function image(src) {
     return Object.assign(el("img"), {alt: "", width: 240, height: 128, loading: "lazy", src});
+  }
+  async function loadThumbs(o, items, signal, grid) {
+    const keys = unique(items.map(x => validThumbKey(x.thumbKey) ? x.thumbKey : "")
+      .filter(k => k && !thumbCache.has(k) && !missingThumbs.has(k)));
+    if (!keys.length) return;
+    for (let i = 0; i < keys.length; i += 64) {
+      if (signal.aborted) return;
+      const chunk = keys.slice(i, i + 64);
+      let loaded = {};
+      try {
+        loaded = await o.invoke({action: "thumbs", keys: chunk}) || {};
+      } catch {
+        return;
+      }
+      if (signal.aborted) return;
+      for (const key of chunk) {
+        const src = loaded[key];
+        if (imageData(src)) {
+          thumbCache.set(key, src);
+          for (const slot of grid.querySelectorAll(`[data-thumb-key="${CSS.escape(key)}"]`)) {
+            slot.replaceWith(image(src));
+          }
+        } else {
+          missingThumbs.add(key);
+          for (const slot of grid.querySelectorAll(`[data-thumb-key="${CSS.escape(key)}"]`)) {
+            slot.remove();
+          }
+        }
+      }
+    }
   }
   async function resize(file) {
     const bitmap = await createImageBitmap(file);
@@ -201,7 +246,10 @@
     add("collection", "Collection");
     const favorite = check("Favorite", item.favorite);
     const cover = el("div", "pk-cover");
-    const paint = () => cover.replaceChildren(imageData(item.thumbnail) ? image(item.thumbnail) : note("No cover"));
+    const paint = () => {
+      const src = imageData(item.thumbnail) ? item.thumbnail : (validThumbKey(item.thumbKey) ? thumbCache.get(item.thumbKey) : null);
+      cover.replaceChildren(src ? image(src) : note(validThumbKey(item.thumbKey) ? "Cached preview" : "No cover"));
+    };
     paint();
     const file = el("input");
     file.type = "file";
@@ -213,9 +261,10 @@
       const src = await o.capture();
       if (!imageData(src)) throw Error("No frame available.");
       item.thumbnail = src;
+      delete item.thumbKey;
       paint();
     }));
-    tools.append(button("Remove", () => { delete item.thumbnail; paint(); }));
+    tools.append(button("Remove", () => { delete item.thumbnail; delete item.thumbKey; paint(); }));
     m.body.append(form, favorite, row(cover, tools));
     const recipe = item.settings && !card && !preset ? check("Include generation settings", !!item.id) : null;
     if (recipe) m.body.append(recipe, note(JSON.stringify(item.settings)));
@@ -239,7 +288,7 @@
     file.addEventListener("change", async () => {
       if (!file.files[0]) return;
       commit.disabled = upload.disabled = true;
-      try { item.thumbnail = await resize(file.files[0]); paint(); }
+      try { item.thumbnail = await resize(file.files[0]); delete item.thumbKey; paint(); }
       catch (e) { fail(file, e); }
       finally { file.value = ""; commit.disabled = upload.disabled = false; }
     });
@@ -254,7 +303,7 @@
       assetType: asset.assetType, media: asset.media}, asset);
   }
 
-  // Source URLs are metadata only. Never request remote artwork from an imported pack.
+  // Source URLs are saved as metadata; Studio can optionally cache them locally into PromptLibrary/thumbs.
   function topView(data, issues) {
     const map = new Map();
     for (const c of data.categories) {
@@ -300,19 +349,32 @@
       return true;
     });
     const duplicate = items.filter(x => known.has(x.id));
+    const hasPosters = items.some(remotePoster);
     const m = modal("Import preview");
     const policy = select("Duplicates", {skip: "Skip existing", update: "Update existing", copy: "Make copies (skip cards)"}, data ? "update" : "skip");
+    const fetchPosters = hasPosters && o.downloadPosters
+      ? check("Download preview images locally for offline use", true)
+      : null;
     m.body.append(el("strong", "", `${items.length} entries · ${duplicate.length} existing · ${raw.length - items.length} skipped`),
       note(Object.entries(media).map(([key, title]) => `${title}: ${items.filter(x => x.media === key).length}`).join("  ·  ")),
-      label("Duplicates", policy), note("Built-ins and personal edits to source packs are protected."),
-      note([...issues].join(" · ")), note(items.slice(0, 12).map(x => x.title).join(" · ")));
+      label("Duplicates", policy), note("Built-ins and personal edits to source packs are protected."));
+    if (fetchPosters) m.body.append(fetchPosters);
+    else if (hasPosters) m.body.append(note("To download preview images for offline use in all apps, open Studio → Prompt Library and click Download previews."));
+    if (issues.size) m.body.append(note([...issues].join(" · ")));
+    m.body.append(note(items.slice(0, 12).map(x => x.title).join(" · ")));
     const progress = note("");
     m.body.append(progress);
+    let downloading = false;
+    const stopDownload = () => { if (downloading) o.cancelPosters?.(); };
+    m.dialog.addEventListener("close", stopDownload, {once: true});
     const start = button("Import", async () => {
       let count = 0;
+      const savedIds = [];
       const choice = policy.value;
       start.hidden = true;
       policy.disabled = true;
+      if (fetchPosters) fetchPosters.firstChild.disabled = true;
+      let off;
       try {
         for (const entry of items) {
           if (!m.dialog.open) break;
@@ -321,6 +383,7 @@
           delete item.rev;
           delete item.installed;
           if (!imageData(item.thumbnail)) delete item.thumbnail;
+          if (!validThumbKey(item.thumbKey)) delete item.thumbKey;
           if (existing) {
             if (choice === "skip" || builtin(existing)) continue;
             if (choice === "copy") {
@@ -333,11 +396,28 @@
               item.rev = existing.rev;
             }
           }
-          await o.invoke({action: "save", item});
+          const saved = await o.invoke({action: "save", item});
+          if (saved?.id && remotePoster(saved)) savedIds.push(saved.id);
           progress.textContent = `Imported ${++count} entries`;
         }
-        progress.textContent = `Imported ${count} · Skipped ${items.length - count}`;
-      } finally { if (count) changed(); }
+        if (m.dialog.open && fetchPosters?.firstChild.checked && savedIds.length) {
+          downloading = true;
+          progress.textContent = `Imported ${count} · Downloading preview images…`;
+          off = o.onPosterProgress?.(p => {
+            if (!m.dialog.open) return;
+            progress.textContent = `Imported ${count} · Previews ${p.done} / ${p.total} (${p.cached} saved${p.failed ? `, ${p.failed} failed` : ""})`;
+          });
+          const summary = await o.downloadPosters(savedIds);
+          downloading = false;
+          progress.textContent = `Imported ${count} · Previews ${summary.cached}/${summary.total} saved${summary.failed ? `, ${summary.failed} failed` : ""}${summary.canceled ? " (canceled)" : ""}`;
+        } else {
+          progress.textContent = `Imported ${count} · Skipped ${items.length - count}`;
+        }
+      } finally {
+        downloading = false;
+        off?.();
+        if (count) changed();
+      }
     }, "pk-primary");
     m.actions.append(button("Close", m.close), start);
     m.show();
@@ -355,8 +435,8 @@
   function browser(o, root, signal, choose, category, selected = []) {
     let kind = category ? "preset" : "prompt";
     let catalog = [], inventory = [], filtered = [], generation = 0, limit = 48;
-    let filters = {}, sub = "";
-    const tabs = row(), tools = row(), count = note("Loading…");
+    let filters = {}, sub = "", downloading = false;
+    const tabs = row(), tools = row(), count = note("Loading…"), posterStatus = note("");
     const search = named(field(), "Search library");
     search.type = "search";
     search.placeholder = "Search names, text, tags…";
@@ -383,6 +463,31 @@
       return [...byId.values()];
     };
     const installed = x => inventory.some(a => a.id === x.id && a.installed !== false);
+    async function downloadMissing() {
+      if (downloading || !o.downloadPosters) return;
+      downloading = true;
+      posterStatus.textContent = "Downloading preview images…";
+      build();
+      const off = o.onPosterProgress?.(p => {
+        if (!signal.aborted) {
+          posterStatus.textContent = `Downloading previews: ${p.done} / ${p.total} (${p.cached} saved${p.failed ? `, ${p.failed} failed` : ""})`;
+        }
+      });
+      try {
+        const summary = await o.downloadPosters(null);
+        if (!signal.aborted) {
+          posterStatus.textContent = `Previews: ${summary.cached}/${summary.total} saved${summary.failed ? `, ${summary.failed} failed` : ""}${summary.canceled ? " (canceled)" : ""}.`;
+        }
+        changed();
+      } catch (e) {
+        fail(root, e);
+        posterStatus.textContent = "";
+      } finally {
+        downloading = false;
+        off?.();
+        if (!signal.aborted) build();
+      }
+    }
     function build() {
       tabs.replaceChildren();
       tools.replaceChildren();
@@ -400,6 +505,14 @@
         tools.append(file, button("Import", () => file.click(), "", "Local prompt pack or TopView JSON"),
           button("Export", () => exportPack(filtered), "", "Export saved entries matching these filters"));
       }
+      if (kind === "preset" && o.downloadPosters) {
+        const missing = catalog.filter(x => x.kind === "preset" && remotePoster(x) && !validThumbKey(x.thumbKey)).length;
+        if (downloading) {
+          tools.append(button("Cancel previews", () => o.cancelPosters?.()));
+        } else if (missing > 0) {
+          tools.append(button(`Download previews (${missing})`, downloadMissing, "", "Download preview images from imported preset URLs for offline use"));
+        }
+      }
       if (kind !== "card") tools.append(button(`+ New ${kind}`, () => edit(o, {kind, category, media: o.media}), "pk-primary"));
       controls.replaceChildren(search);
       const list = records();
@@ -413,6 +526,7 @@
       const distinct = key => Object.fromEntries(unique(list.map(x => x[key])).sort().map(v => [v, v]));
       if (!category && o.media === "both") filter("media", "All media", media);
       if (!category && kind === "preset") filter("category", "All categories", categories);
+      if (kind === "preset") filter("source", "All sources", sources);
       if (!category && list.some(x => x.model)) filter("model", "All models", distinct("model"));
       if (list.some(x => x.collection)) filter("collection", "Collections", distinct("collection"));
       if (kind === "card") {
@@ -433,8 +547,9 @@
     function tile(x) {
       const active = selected.some(p => p.id === x.id);
       const text = x.text || x.description || "Add a description";
+      const srcLabel = builtin(x) ? "Built-in" : x.sourcePack === "topview" ? "TopView" : null;
       const meta = [x.assetType, categories[x.category], x.subcategory, media[x.media], x.model,
-        x.collection, builtin(x) && "Built-in", kind === "card" && (installed(x) ? "Installed" : "Missing")].filter(Boolean);
+        x.collection, srcLabel, kind === "card" && (installed(x) ? "Installed" : "Missing")].filter(Boolean);
       const asset = inventory.find(a => a.id === x.id);
       const open = () => {
         if (kind === "card") {
@@ -444,7 +559,19 @@
         else edit(o, builtin(x) ? copy(x) : x);
       };
       const main = button("", open, "pk-main", text);
-      if (imageData(x.thumbnail) || (x.builtin && x.thumbnail?.startsWith("data:image/svg+xml;base64,"))) main.append(image(x.thumbnail));
+      if (imageData(x.thumbnail)) {
+        main.append(image(x.thumbnail));
+      } else if (validThumbKey(x.thumbKey)) {
+        if (thumbCache.has(x.thumbKey)) main.append(image(thumbCache.get(x.thumbKey)));
+        else if (!missingThumbs.has(x.thumbKey)) {
+          const placeholder = el("span", "pk-thumb-slot");
+          placeholder.dataset.thumbKey = x.thumbKey;
+          placeholder.setAttribute("aria-hidden", "true");
+          main.append(placeholder);
+        }
+      } else if (x.builtin && x.thumbnail?.startsWith("data:image/svg+xml;base64,")) {
+        main.append(image(x.thumbnail));
+      }
       main.append(el("strong", "", (active ? "✓ " : "") + x.title), note(meta.join(" · ")), el("span", "pk-excerpt", text));
       const star = toggle(favorite(x) ? "★" : "☆", favorite(x), async () => {
         if (builtin(x)) {
@@ -483,18 +610,27 @@
       filtered = records().filter(x => {
         if (!!x.archived !== (filters.view === "archived") || sub && sub !== x.subcategory) return false;
         if (filters.view === "favorite" && !favorite(x) || filters.view === "recent" && !recent.has(x.id)) return false;
+        if (filters.source && sourceOf(x) !== filters.source) return false;
         if (filters.status === "installed" && !installed(x) || filters.status === "missing" && installed(x) ||
-            filters.status === "description" && x.description || filters.status === "preview" && imageData(x.thumbnail)) return false;
+            filters.status === "description" && x.description || filters.status === "preview" && hasPhoto(x)) return false;
         if (["media", "model", "category", "collection", "assetType"].some(key => filters[key] && filters[key] !== x[key])) return false;
         const haystack = [x.title, x.text, x.description, x.tags, x.collection, x.triggers, x.model, x.subcategory, x.category].join(" ").toLowerCase();
         return query.every(q => haystack.includes(q));
       });
       if (filters.view === "recent") filtered.sort((a,b) => recent.get(b.id) - recent.get(a.id));
-      else if (category) filtered.sort((a,b) => (a.sort ?? -1) - (b.sort ?? -1));
+      else if (kind === "preset") {
+        filtered.sort((a, b) =>
+          Number(hasPhoto(b)) - Number(hasPhoto(a)) ||
+          (a.sort ?? 999999) - (b.sort ?? 999999) ||
+          String(a.title || "").localeCompare(String(b.title || ""))
+        );
+      }
+      const visible = filtered.slice(0, limit);
       count.textContent = `${filtered.length} ${filtered.length === 1 ? "entry" : "entries"}`;
-      grid.replaceChildren(...filtered.slice(0, limit).map(tile));
+      grid.replaceChildren(...visible.map(tile));
       if (!filtered.length) grid.append(el("div", "pk-empty", "No matching entries. Try another filter or add a new entry."));
       if (filtered.length > limit) grid.append(button("Show more", () => { limit += 48; render(true); }));
+      void loadThumbs(o, visible, signal, grid);
     }
     async function refresh() {
       const version = ++generation;
@@ -508,7 +644,7 @@
       } catch (e) { fail(root, e); }
     }
     search.addEventListener("input", () => render());
-    root.append(row(tabs, tools), controls, groups, count, grid);
+    root.append(row(tabs, tools), posterStatus, controls, groups, count, grid);
     controls.append(search);
     window.addEventListener("focus", refresh, {signal});
     window.addEventListener("prompt-catalog-change", refresh, {signal});
@@ -516,69 +652,187 @@
     return refresh;
   }
 
-  // Keep the host textarea generation-ready. Composition is transactional until Apply.
+  function wireToolbarFocus(bar, signal) {
+    if ("focusGroup" in HTMLElement.prototype) return;
+    const controls = () => Array.from(bar.querySelectorAll("button")).filter(b => !b.hidden && !b.disabled);
+    const items = controls();
+    items.forEach((b, i) => { b.tabIndex = i ? -1 : 0; });
+    bar.addEventListener("focusin", ({target}) => {
+      const list = controls();
+      if (list.includes(target)) list.forEach(b => { b.tabIndex = b === target ? 0 : -1; });
+    }, {signal});
+    bar.addEventListener("keydown", e => {
+      const list = controls();
+      const idx = list.indexOf(document.activeElement);
+      if (idx < 0 || !list.length) return;
+      const rtl = getComputedStyle(bar).direction === "rtl";
+      const delta = e.key === "ArrowRight" ? (rtl ? -1 : 1) : e.key === "ArrowLeft" ? (rtl ? 1 : -1) : 0;
+      let next = -1;
+      if (delta) next = (idx + delta + list.length) % list.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = list.length - 1;
+      if (next >= 0) {
+        e.preventDefault();
+        list.forEach((b, i) => { b.tabIndex = i === next ? 0 : -1; });
+        list[next].focus();
+      }
+    }, {signal});
+  }
+
+  // Unified prompt box: preset chips live inside the box above the textarea,
+  // while input.value stays purely the user's own prompt text.
   function composer(o, root, signal) {
     const {input} = o;
+    const origRequired = input.required;
+    const origParent = input.parentNode;
+    const origNext = input.nextSibling;
     const history = [];
-    const plain = text => ({text, final: text, presets: [], slots: {}, manual: false});
-    let state = plain(input.value);
-    const toolbar = row(), chips = row(), status = note("");
-    toolbar.classList.add("pk-toolbar");
-    function sync() {
-      if (input.value !== state.final) {
-        state = state.presets.length || slotsIn(state.text).length
-          ? {...state, manual: true, final: input.value} : plain(input.value);
-      }
+    let state = {presets: [], slots: {}, manual: false};
+    const head = row(), tags = el("div", "pk-tags"), slotHint = el("button", "pk-slots-hint");
+    slotHint.type = "button";
+    slotHint.hidden = true;
+    const toolbar = el("div", "pk-toolbar");
+    toolbar.setAttribute("role", "toolbar");
+    toolbar.setAttribute("focusgroup", "toolbar wrap");
+    toolbar.setAttribute("aria-label", "Prompt presets");
+    if (input.id) toolbar.setAttribute("aria-controls", input.id);
+    const catGroup = el("div", "pk-tool-group");
+    catGroup.setAttribute("role", "group");
+    catGroup.setAttribute("aria-label", "Preset categories");
+    const endGroup = el("div", "pk-tool-end");
+    toolbar.append(catGroup, endGroup);
+    const editor = el("div", "pk-editor", tags, slotHint, input, toolbar);
+    head.classList.add("pk-head");
+    const catButtons = new Map();
+
+    function currentSnapshot(finalOverride) {
+      return {
+        text: input.value,
+        final: typeof finalOverride === "string" ? finalOverride : input.value.trim(),
+        presets: structuredClone(state.presets),
+        slots: structuredClone(state.slots),
+        manual: false
+      };
     }
-    function draw() {
-      sync();
-      const context = o.getContext?.() || {};
-      chips.replaceChildren();
-      for (const preset of state.presets) {
-        const inactive = !fits(preset, o.media) || preset.model && preset.model !== context.model ||
-          preset.mode && preset.mode !== context.mode;
-        const b = button(`${preset.title}${inactive ? " · inactive" : ""} ×`, () => remove(preset.category),
-          "pk-chip", `Remove ${preset.title}`);
-        chips.append(b);
-      }
-      if (state.presets.length || state.manual || slotsIn(state.text).length) {
-        chips.append(button("Plain text", () => apply(plain(input.value)), "", "Keep the current text and detach presets"));
-      }
-      if (history.length) chips.append(button("Undo", () => apply(history.pop(), false)));
-      status.textContent = state.manual ? "Manual edit · preview before rebuilding from presets." : "";
+    function pushHistory() {
+      history.push(currentSnapshot());
+      if (history.length > 30) history.shift();
     }
-    function apply(next, push = true) {
-      sync();
-      if (push) {
-        history.push(state);
-        if (history.length > 30) history.shift();
-      }
-      state = next;
-      input.value = next.final;
+    function setText(next) {
+      input.value = next;
       input.dispatchEvent(new Event("input", {bubbles: true}));
       input.dispatchEvent(new Event("change", {bubbles: true}));
+    }
+    function applyState(nextText, nextPresets, nextSlots = {}, push = true) {
+      if (push) pushHistory();
+      state = {
+        presets: structuredClone(nextPresets || []),
+        slots: structuredClone(nextSlots || {}),
+        manual: false
+      };
+      if (nextText !== input.value) setText(nextText);
       draw();
     }
-    function remove(category) {
-      sync();
-      preview({...state, presets: state.presets.filter(p => p.category !== category)}, null, true);
+    function isInactive(preset, context) {
+      return !fits(preset, o.media) ||
+        Boolean(preset.model && preset.model !== context.model) ||
+        Boolean(preset.mode && preset.mode !== context.mode);
     }
-    function preview(source, entry, rebuild = false, done) {
-      const draft = structuredClone({slots: {}, presets: [], ...source});
-      if (rebuild && draft.manual && !window.confirm("Rebuild from the original text and presets? This replaces your manual edits when applied.")) return;
-      const m = modal("Final prompt");
-      const base = field(draft.text, 3), final = field(draft.final, 5);
+    function missingSlots() {
+      const all = unique([
+        ...slotsIn(input.value),
+        ...state.presets.flatMap(p => slotsIn(p.text || ""))
+      ]);
+      return all.filter(k => !String(state.slots[k] ?? "").trim());
+    }
+    function draw() {
+      const context = o.getContext?.() || {};
+      input.required = origRequired && state.presets.length === 0;
+      tags.replaceChildren();
+      const activeCats = new Set();
+      for (const preset of state.presets) {
+        const inactive = isInactive(preset, context);
+        if (!inactive) activeCats.add(preset.category);
+        const hintParts = [preset.title];
+        if (inactive) hintParts.push(`Inactive for ${context.model || o.media}${context.mode ? ` (${context.mode})` : ""}`);
+        if (preset.text) hintParts.push(preset.text);
+        const chip = el("span", `pk-chip${inactive ? " pk-inactive" : ""}`);
+        const main = el("button", "pk-chip-main");
+        main.type = "button";
+        main.title = hintParts.join("\n");
+        const titleSpan = el("span", "", preset.title);
+        main.append(icon(preset.category), titleSpan);
+        if (inactive) main.setAttribute("aria-label", `${preset.title} (inactive)`);
+        main.addEventListener("click", () => library(preset.category));
+        const removeBtn = el("button", "pk-chip-remove", "×");
+        removeBtn.type = "button";
+        named(removeBtn, `Remove ${preset.title}`);
+        removeBtn.title = `Remove ${preset.title}`;
+        removeBtn.addEventListener("click", () => {
+          applyState(input.value, state.presets.filter(p => p.id !== preset.id), state.slots, true);
+          input.focus();
+        });
+        chip.append(main, removeBtn);
+        tags.append(chip);
+      }
+      for (const [key, b] of catButtons) {
+        b.setAttribute("aria-pressed", String(activeCats.has(key)));
+      }
+      const missing = missingSlots();
+      slotHint.hidden = missing.length === 0;
+      if (missing.length) {
+        slotHint.textContent = `Fill ${missing.length} template field${missing.length === 1 ? "" : "s"} (${missing.join(", ")}) in Preview`;
+      }
+      undoBtn.hidden = history.length === 0;
+    }
+    async function compose(override) {
+      const text = override ? override.text : input.value;
+      const presets = override ? override.presets : state.presets;
+      const slots = override ? override.slots : state.slots;
+      if (!presets.length && !slotsIn(text).length) {
+        return {text: text.trim(), unresolved: [], warnings: []};
+      }
+      const context = o.getContext?.() || {};
+      const result = await o.invoke({
+        action: "compose", media: o.media, model: context.model, mode: context.mode,
+        text, presetIds: presets.map(p => p.id), slots
+      });
+      return {
+        text: String(result.text || ""),
+        unresolved: Array.isArray(result.unresolved) ? result.unresolved : [],
+        warnings: Array.isArray(result.warnings) ? result.warnings : []
+      };
+    }
+    function preview(source, entry, done) {
+      const draft = structuredClone({
+        text: input.value,
+        presets: state.presets,
+        slots: state.slots,
+        ...source
+      });
+      const m = modal("Composed prompt");
+      const base = field(draft.text, 3), final = field("", 5);
       const fields = el("div", "pk-form"), warnings = note(""), summary = note("");
-      const tags = row(...draft.presets.map(p => el("span", "pk-chip", p.title)));
-      let manual = draft.manual && !rebuild, version = 0;
+      const tagList = row(...draft.presets.map(p => {
+        const chip = el("span", "pk-chip");
+        chip.append(icon(p.category), el("span", "", p.title));
+        return chip;
+      }));
+      let manual = false, version = 0;
       const context = o.getContext?.() || {};
       const settings = entry?.settings;
       const compatible = settings && o.applySettings && (!entry.model || entry.model === context.model) &&
         (!entry.mode || entry.mode === context.mode) && (!entry.settingsMedia || entry.settingsMedia === o.media);
       const submit = async withSettings => {
-        if (!final.value.trim() || slotsIn(final.value).length) throw Error("Fill every template field before applying.");
+        if (!final.value.trim() || slotsIn(final.value).length) {
+          throw Error("Fill every template field before applying.");
+        }
         if (withSettings) await o.applySettings(settings);
-        apply({...draft, text: base.value, final: final.value, manual});
+        if (manual) {
+          applyState(final.value, [], {}, true);
+        } else {
+          applyState(base.value, draft.presets, draft.slots, true);
+        }
         if (entry) {
           recent.set(entry.id, Date.now());
           remember("pk-recent", recent);
@@ -586,7 +840,7 @@
         m.close();
         done?.();
       };
-      const use = button("Apply text only", () => submit(false), "pk-primary");
+      const use = button("Apply", () => submit(false), "pk-primary");
       const both = button("Apply with settings", () => submit(true));
       m.actions.append(button("Cancel", m.close));
       if (compatible) m.actions.append(both);
@@ -594,8 +848,9 @@
       function validate(unresolved = []) {
         const missing = unique([...slotsIn(final.value), ...unresolved]);
         use.disabled = both.disabled = !!missing.length || !final.value.trim();
+        use.textContent = manual ? "Apply as plain text" : "Apply";
         summary.textContent = missing.length ? `Required: ${missing.join(", ")}` :
-          `${manual ? "Manual edit" : "Composed"} · ${final.value.length} characters`;
+          `${manual ? "Manual edit (tags will flatten)" : "Composed from tags"} · ${final.value.length} characters`;
       }
       const controls = new Map();
       function addSlot(key) {
@@ -606,21 +861,20 @@
         fields.append(label(key, control));
         control.addEventListener("input", () => {
           draft.slots = {...draft.slots, [key]: control.value};
-          if (!manual) compose();
+          if (!manual) runCompose();
         });
       }
-      async function compose() {
+      async function runCompose() {
         const token = ++version;
         use.disabled = both.disabled = true;
-        const keys = slotsIn([base.value, ...draft.presets.map(p => p.text)].join("\n"));
+        const keys = slotsIn([base.value, ...draft.presets.map(p => p.text || "")].join("\n"));
         for (const [key, control] of controls) if (!keys.includes(key)) {
           control.parentNode.remove();
           controls.delete(key);
         }
         keys.forEach(addSlot);
         try {
-          const result = await o.invoke({action: "compose", media: o.media, model: context.model,
-            mode: context.mode, text: base.value, presetIds: draft.presets.map(p => p.id), slots: draft.slots});
+          const result = await compose({text: base.value, presets: draft.presets, slots: draft.slots});
           if (token !== version || !m.dialog.open) return;
           warnings.textContent = result.warnings.join(" · ");
           result.unresolved.forEach(key => addSlot(key.replace(/^\[|\]$/g, "")));
@@ -628,62 +882,118 @@
           validate(manual ? [] : result.unresolved);
         } catch (e) { if (token === version) fail(m.body, e); }
       }
-      base.addEventListener("input", () => { if (!manual) compose(); });
+      base.addEventListener("input", () => { if (!manual) runCompose(); });
       final.addEventListener("input", () => { version++; manual = true; validate(); });
-      const regenerate = button("Rebuild from fields", () => {
-        if (manual && !window.confirm("Replace the edited final text with a fresh expansion?")) return;
+      const rebuildBtn = button("Rebuild from tags", () => {
+        if (manual && !window.confirm("Replace your manual edit with a fresh composition from tags?")) return;
         manual = false;
-        return compose();
+        return runCompose();
       });
-      m.body.append(label("Free text", base), tags, fields, warnings, label("Final text · editable", final), row(summary, regenerate));
-      if (settings) m.body.append(note(compatible ? `Optional settings: ${JSON.stringify(settings)}` : "Saved settings unavailable for this model or mode."));
-      if (entry?.composition && entry.text) m.body.append(button("Use saved text without presets", () => {
+      const flattenBtn = draft.presets.length ? button("Flatten to plain text", () => {
+        applyState(final.value, [], {}, true);
         m.close();
-        preview(plain(entry.text), {...entry, composition: undefined}, false, done);
+        done?.();
+      }) : null;
+      const foot = row(summary, rebuildBtn);
+      if (flattenBtn) foot.append(flattenBtn);
+      m.body.append(label("Prompt text (stays clean in box)", base), tagList, fields, warnings,
+        label("Composed output sent to model · editable", final), foot);
+      if (settings) m.body.append(note(compatible ? `Optional settings: ${JSON.stringify(settings)}` : "Saved settings unavailable for this model or mode."));
+      if (entry?.composition && entry.text) m.body.append(button("Use saved text without tags", () => {
+        m.close();
+        preview({text: entry.text, presets: [], slots: {}}, {...entry, composition: undefined}, done);
       }));
       m.show();
-      compose();
+      void runCompose();
     }
     function library(category) {
-      sync();
       const m = modal(category ? categories[category] : "Prompt library", category ? "pk-side" : "pk-library");
       const controller = new AbortController();
       m.dialog.addEventListener("close", () => controller.abort(), {once: true});
       browser(o, m.body, controller.signal, x => {
-        if (!x || x.kind === "preset") {
-          const presets = state.presets.filter(p => p.category !== (x?.category || category));
-          if (x) {
-            const {id, title, rev, category, text, media, model, mode} = x;
-            presets.push({id, title, rev, category, text, media, model, mode});
+        if (category || !x || x.kind === "preset") {
+          if (!x) {
+            applyState(input.value, state.presets.filter(p => p.category !== category), state.slots, true);
+            m.close();
+            input.focus();
+            return;
           }
-          preview({...state, presets}, x, true, m.close);
+          const exists = state.presets.some(p => p.id === x.id);
+          let nextPresets;
+          if (exists) {
+            nextPresets = state.presets.filter(p => p.id !== x.id);
+          } else {
+            const {id, title, rev, category: cat, text, media: mScope, model, mode} = x;
+            nextPresets = [
+              ...state.presets.filter(p => p.category !== (cat || category)),
+              {id, title, rev, category: cat || category, text, media: mScope, model, mode}
+            ];
+          }
+          recent.set(x.id, Date.now());
+          remember("pk-recent", recent);
+          applyState(input.value, nextPresets, state.slots, true);
+          m.close();
+          input.focus();
         } else {
           const c = x.composition;
           const valid = c && typeof c.text === "string" && Array.isArray(c.presets) &&
-            c.presets.every(p => p && typeof p.id === "string") && c.slots && typeof c.slots === "object";
-          preview(valid ? {...c, final: x.text} : plain(x.text), x, false, m.close);
+            c.presets.every(p => p && typeof p.id === "string") && c.slots && typeof c.slots === "object" && !c.manual;
+          const nextDraft = valid ? {text: c.text, presets: c.presets, slots: c.slots} : {text: x.text, presets: [], slots: {}};
+          const hasSlots = unique([...slotsIn(nextDraft.text), ...nextDraft.presets.flatMap(p => slotsIn(p.text || ""))]).length > 0;
+          if (x.settings || hasSlots) {
+            preview(nextDraft, x, m.close);
+          } else {
+            recent.set(x.id, Date.now());
+            remember("pk-recent", recent);
+            applyState(nextDraft.text, nextDraft.presets, nextDraft.slots, true);
+            m.close();
+            input.focus();
+          }
         }
       }, category, state.presets);
       m.show();
     }
-    function savePrompt() {
-      sync();
+    async function savePrompt() {
+      const composed = await compose().catch(() => ({text: input.value.trim()}));
       const {model, mode, settings} = o.getContext?.() || {};
-      edit(o, {kind: "prompt", text: state.final, media: o.media, model, mode, settings,
-        settingsMedia: o.media, composition: structuredClone(state)});
+      edit(o, {
+        kind: "prompt", text: composed.text || input.value, media: o.media, model, mode,
+        settings, settingsMedia: o.media, composition: currentSnapshot(composed.text)
+      });
     }
-    function tool(key, title, action, hint) {
-      const b = button(title, action, "", hint);
+    function headBtn(key, title, action, hint) {
+      const b = button(title, action, "pk-ghost", hint);
       b.prepend(icon(key));
-      toolbar.append(b);
+      return b;
     }
-    tool("library", "Library", () => library(), "Search prompts and presets ( / )");
-    tool("save", "Save", savePrompt, "Save as a new prompt or template");
+    const undoBtn = headBtn("undo", "Undo", () => {
+      const prev = history.pop();
+      if (prev) applyState(prev.text, prev.presets, prev.slots, false);
+    }, "Undo last prompt tag change");
+    head.append(
+      headBtn("library", "Library", () => library(), "Search saved prompts and presets ( / )"),
+      headBtn("save", "Save", savePrompt, "Save as a prompt or template"),
+      undoBtn
+    );
     for (const [key, title] of Object.entries(categories)) {
       if (o.media === "image" && ["movement", "editing", "sound", "continuity"].includes(key)) continue;
-      tool(key, title, () => library(key), `Choose ${title.toLowerCase()} preset`);
+      const b = el("button", "pk-icon-btn");
+      b.type = "button";
+      b.setAttribute("aria-label", `${title} presets`);
+      b.setAttribute("aria-pressed", "false");
+      b.title = title;
+      b.append(icon(key));
+      b.addEventListener("click", () => library(key));
+      catButtons.set(key, b);
+      catGroup.append(b);
     }
-    toolbar.append(button("Preview", () => { sync(); preview(state); }, "pk-primary"));
+    const previewBtn = button("Preview", () => preview({}), "pk-preview-btn", "Inspect the composed prompt sent to the model");
+    previewBtn.prepend(icon("preview"));
+    endGroup.append(previewBtn);
+    slotHint.addEventListener("click", () => preview({}));
+    editor.addEventListener("click", e => {
+      if (e.target === editor || e.target === tags) input.focus();
+    });
     input.addEventListener("keydown", e => {
       if (e.key === "/" && !e.isComposing && !e.altKey && !e.ctrlKey && !e.metaKey &&
           (!input.selectionStart || /\s/.test(input.value[input.selectionStart - 1]))) {
@@ -693,10 +1003,28 @@
     }, {signal});
     input.addEventListener("input", draw, {signal});
     window.addEventListener("focus", draw, {signal});
-    root.append(toolbar, chips, status);
+    wireToolbarFocus(toolbar, signal);
+    root.append(head, editor);
     draw();
-    return {refresh: draw, snapshot: () => { sync(); return structuredClone(state); },
-      restore: snapshot => apply(typeof snapshot === "string" ? plain(snapshot) : structuredClone(snapshot))};
+    return {
+      refresh: draw,
+      compose: () => compose(),
+      hasPresets: () => state.presets.length > 0,
+      snapshot: finalOverride => currentSnapshot(finalOverride),
+      restore: snapshot => {
+        if (typeof snapshot === "string") {
+          applyState(snapshot, [], {}, false);
+        } else if (snapshot && typeof snapshot.text === "string" && Array.isArray(snapshot.presets) && !snapshot.manual) {
+          applyState(snapshot.text, snapshot.presets, snapshot.slots || {}, false);
+        } else {
+          applyState(String(snapshot?.final ?? snapshot?.text ?? ""), [], {}, false);
+        }
+      },
+      _unwrap: () => {
+        input.required = origRequired;
+        if (origParent) origParent.insertBefore(input, origNext && origNext.parentNode === origParent ? origNext : null);
+      }
+    };
   }
 
   function mount(host, options) {
@@ -708,6 +1036,7 @@
     const api = studio ? {refresh: browser(options, root, controller.signal)} : composer(options, root, controller.signal);
     api.destroy = () => {
       controller.abort();
+      api._unwrap?.();
       root.remove();
       if (mounted.get(host) === api) mounted.delete(host);
     };

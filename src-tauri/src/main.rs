@@ -10,6 +10,7 @@ mod motion;
 mod motion_setup;
 mod upscale;
 mod offline;
+mod prompt_posters;
 mod prompts;
 mod queue;
 mod releases;
@@ -226,6 +227,8 @@ fn main() {
             launch,
             library::storage,
             prompts::prompt_catalog,
+            prompt_posters::prompt_download_posters,
+            prompt_posters::prompt_cancel_posters,
             mcp::prompt_inventory,
             library::preview_media,
             manage::check_updates,
