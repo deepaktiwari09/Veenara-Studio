@@ -4,6 +4,10 @@ An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09
 
 [Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest) · [Motion setup](MOTION.md)
 
+## 1.10.4 · Canvas 100 px to 4K sizes & ratios
+
+Ships signed **Veenara Canvas 1.6.3** with Ratio (`1:1`–`21:9`, `Custom`), Resolution (`100 px`–`4K DCI / 4096 px`), Width/Height inputs and Swap (`100 × 100` to `4096 × 4096`, up to `16 MP`), rendering at a safe 32-aligned native resolution with automatic Real-ESRGAN (when installed) or Lanczos fitting.
+
 ## 1.10.3 · Dynamic preset categories & subcategory filtering
 
 Update Canvas to 1.6.2 and Motion to 0.7.2. The shared Prompt Library now discovers custom preset categories from imported packs automatically across Studio, Canvas and Motion (with category-scoped subcategory filtering and scrollable drawer pills).
@@ -210,7 +214,7 @@ Studio validates ECDSA P-256 manifests with the public key in `src-tauri/release
 For each new stable `vX.Y.Z` release, sign the final Windows x64 NSIS asset and attach **both** the EXE and its adjacent `.exe.json` to the same GitHub release before publishing. Example from the Studio checkout:
 
 ```powershell
-$exe = 'C:\releases\Veenara-Studio-1.10.3-Windows-x64.exe'
+$exe = 'C:\releases\Veenara-Studio-1.10.4-Windows-x64.exe'
 .\scripts\sign-release.ps1 -Installer $exe -Output "$exe.json"
 ```
 

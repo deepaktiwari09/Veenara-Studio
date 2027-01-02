@@ -115,6 +115,7 @@ impl Package {
             "motion" if version == Version::new(0, 7, 1) => "download/v1.10.2".into(),
             "canvas" if version == Version::new(1, 6, 2) => "download/v1.10.3".into(),
             "motion" if version == Version::new(0, 7, 2) => "download/v1.10.3".into(),
+            "canvas" if version == Version::new(1, 6, 3) => "download/v1.10.4".into(),
             _ if p.mirrored() => "latest/download".into(),
             _ => format!("download/v{version}"),
         };
