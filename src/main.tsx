@@ -28,6 +28,7 @@ import { Models, type ModelsTab } from "./Models";
 import motionIcon from "./motion.svg";
 import { Library } from "./Library";
 import { PromptLibrary } from "./PromptLibrary";
+import { useStudioUpdates } from "./StudioUpdates";
 import { useStudioHelp } from "./Help";
 import { EngineQueue, required } from "./EngineQueue";
 import "./studio.css";
@@ -314,6 +315,7 @@ function Studio() {
   const help = useStudioHelp(page);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState<string | null>("scan");
+  const updates = useStudioUpdates(!!busy, setBusy);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [request, setRequest] = useState<Request | null>(null);
@@ -343,7 +345,10 @@ function Studio() {
     setMessage("");
     setChecks([]);
     try {
-      if (online) setChecks(await invoke<string[]>("check_updates"));
+      if (online) {
+        const [editors] = await Promise.all([invoke<string[]>("check_updates"), updates.check()]);
+        setChecks(editors);
+      }
       const apps = await invoke<Entry[]>("inventory");
       setEntries(apps);
       if (online) setMessage("Update check complete");
@@ -472,6 +477,9 @@ function Studio() {
           >
             <Icon size={21} aria-hidden="true" />
             {!collapsed && name}
+            {name === "Applications" && updates.ready && (
+              <ArrowUpCircle size={16} aria-label="Studio update ready" />
+            )}
             {working === name && (
               <span
                 className="working"
@@ -520,6 +528,7 @@ function Studio() {
         setBusy={setBusy}
       />
       <Models
+        studioUpdates={updates.settings}
         tab={modelsTab}
         setTab={setModelsTab}
         active={page === "AI models" || page === "Settings"}
@@ -568,6 +577,7 @@ function Studio() {
             </button>
           </div>
         </div>
+        {updates.banner}
         {busy === "scan" && !entries.length ? (
           <p role="status">Checking installed editors…</p>
         ) : (
@@ -798,8 +808,8 @@ function Studio() {
         </div>
         <p>
           OpenSchooler’s launcher for Film, Sound, Worlds, Forge, Canvas and Motion. Refresh checks this PC.
-          Check for updates contacts GitHub. Studio keeps verified installers
-          locally for offline use.
+          Manage automatic Studio downloads in Settings. Check for updates contacts GitHub
+          for Studio and its editors.
         </p>
         <hr />
         <strong lang="sa">॥ श्री सरस्वत्यै नमः ॥</strong>

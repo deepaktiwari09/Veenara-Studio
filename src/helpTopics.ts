@@ -50,7 +50,8 @@ export const topics: Record<Section, Guide[]> = {
     guide(
       "Get updates and save installers",
       "github online download refresh versions",
-      "Refresh checks this PC. Check for updates looks up stable releases on GitHub.",
+      "Refresh checks this PC. Check for updates checks Studio and the editors on GitHub.",
+      "Studio automatically downloads verified stable Studio updates at launch and every six hours. Change this in Settings. Choose Restart to update when ready. Editor updates remain manual.",
       "Open Manage and choose Save installer to download a verified copy without running setup.",
       "Save your work and close the editor before choosing Update. Check the version and download size before confirming.",
     ),

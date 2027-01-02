@@ -1,4 +1,5 @@
 use crate::Product;
+pub mod studio;
 use reqwest::blocking::{Client, Response};
 use ring::{digest, signature};
 use semver::Version;
@@ -394,7 +395,6 @@ pub fn catalog(p: &Product, dir: &Path) -> Result<Catalog> {
 
 fn check_release(client: &Client, p: &Product, dir: &Path, release: &Release) -> Result<String> {
     let product = repo(p);
-    let repo = source(p);
     if release.prerelease || release.draft {
         return Err("Release is not stable".into());
     }
@@ -437,14 +437,31 @@ fn check_release(client: &Client, p: &Product, dir: &Path, release: &Release) ->
             p.editions[0].0
         ));
     }
-    let name = format!("{product}-{version}-Windows-x64.exe");
+    let pkg = authenticated_asset(client, p, release, &tag, &version, catalog.get(&version))?;
+    let mut tmp = tempfile::NamedTempFile::new_in(dir).map_err(io)?;
+    serde_json::to_writer(&mut tmp, &pkg).map_err(|e| e.to_string())?;
+    tmp.persist(dir.join(format!("{}.json", pkg.file)))
+        .map_err(|e| e.to_string())?;
+    Ok(format!("{} v{version}", p.editions[0].0))
+}
+
+fn authenticated_asset(
+    client: &Client,
+    p: &Product,
+    release: &Release,
+    tag: &Version,
+    version: &Version,
+    existing: Option<&Package>,
+) -> Result<Package> {
+    let name = format!("{}-{version}-Windows-x64.exe", repo(p));
+    let repo = source(p);
     let asset = release
         .assets
         .iter()
         .find(|a| a.name == name)
         .ok_or("Windows x64 installer missing")?;
     let base = format!("https://github.com/{OWNER}/{repo}/releases/download/v{tag}");
-    let pkg: Package = match catalog.get(&version) {
+    let pkg: Package = match existing {
         Some(existing) => existing.clone(),
         None => {
             let sidecar = format!("{name}.json");
@@ -474,17 +491,13 @@ fn check_release(client: &Client, p: &Product, dir: &Path, release: &Release) ->
             .and_then(|v| v.to_str().ok()?.parse::<u64>().ok())
             .ok_or("Missing GitHub installer size")?,
     };
-    if pkg.validate(p)? != version
+    if &pkg.validate(p)? != version
         || pkg.size != size
         || asset.digest.as_deref() != Some(&format!("sha256:{}", pkg.sha256))
     {
         return Err("GitHub asset does not match the publisher manifest".into());
     }
-    let mut tmp = tempfile::NamedTempFile::new_in(dir).map_err(io)?;
-    serde_json::to_writer(&mut tmp, &pkg).map_err(|e| e.to_string())?;
-    tmp.persist(dir.join(format!("{name}.json")))
-        .map_err(|e| e.to_string())?;
-    Ok(format!("{} v{version}", p.editions[0].0))
+    Ok(pkg)
 }
 
 #[cfg(test)]

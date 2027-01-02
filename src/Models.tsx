@@ -194,6 +194,7 @@ function PackageToolbar({
 }
 
 export function Models({
+  studioUpdates,
   active,
   tab,
   setTab,
@@ -207,6 +208,7 @@ export function Models({
   setBusy,
   sound,
 }: {
+  studioUpdates: React.ReactNode;
   active: boolean;
   tab: ModelsTab;
   setTab: (tab: ModelsTab) => void;
@@ -646,6 +648,7 @@ export function Models({
                 </select>
               </label>
             </section>
+            {studioUpdates}
             <section>
               <button
                 className="ios-row"

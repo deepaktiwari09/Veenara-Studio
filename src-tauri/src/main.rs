@@ -229,6 +229,8 @@ fn main() {
             mcp::prompt_inventory,
             library::preview_media,
             manage::check_updates,
+            releases::studio::studio_update,
+            releases::studio::install_studio_update,
             manage::manage_app,
             manage::windows_apps,
             models::model_inventory,

@@ -2,7 +2,11 @@
 
 An offline Windows launcher for [Veenara Film](https://github.com/deepaktiwari09/Veenara-Film), [Veenara Sound](https://github.com/deepaktiwari09/Veenara-Sound), [Veenara Worlds, Forge, Canvas and Motion](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest).
 
-[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/tag/v1.10.0) · [Motion setup](MOTION.md)
+[Suite architecture and per-app roadmap](ARCHITECTURE.md) · [Windows downloads](https://github.com/deepaktiwari09/Veenara-Studio/releases/latest) · [Motion setup](MOTION.md)
+
+## 1.10.1 · Studio self-updates
+
+Install 1.10.1 manually once. Studio will download verified stable updates from GitHub and offer **Restart to update**. For manual checks only, turn off **Automatically download Studio updates** in Settings.
 
 ## 1.10.0 · Prompt Library
 
@@ -177,7 +181,9 @@ Open Studio to check installations. Expand **Installation details** to see the e
 
 Studio checks Windows uninstall records and standard per-user and Program Files folders. It prefers current editions, falls back to Video Agent Studio and Audio Agent Studio, and excludes preview editions. Versions come from matching Windows registrations. Unregistered installations in default locations can appear without a version.
 
-**Refresh** is local. **Check for updates** checks the latest stable Windows x64 releases on GitHub, using Studio mirrors for Worlds, Forge and Canvas. Each repository is queried once per refresh. On API 403/429, Studio uses GitHub's public release pages and checks exact installer sizes via HEAD. Publisher signatures and SHA-256 checks still apply. Studio never downloads a new installer just because it found an update.
+**Refresh** is local. **Check for updates** checks Studio and the editors for stable Windows x64 releases on GitHub. On API 403/429, Studio falls back to GitHub's public release pages. Editor downloads remain manual.
+
+From 1.10.1, Studio checks for its own updates on startup and every six hours while open. It downloads newer stable installers to `%LOCALAPPDATA%\OpenSchooler\Veenara\StudioUpdates` and verifies the publisher signature, size and SHA-256. Choose **Restart to update** in Applications or Settings to install and relaunch. Close other Studio windows and Studio MCP clients first. Disable **Settings → Automatically download Studio updates** for manual checks only. Earlier Studio versions require one manual upgrade.
 
 ### Installers and offline use
 
@@ -187,16 +193,16 @@ Studio checks Windows uninstall records and standard per-user and Program Files 
 - **Repair** reinstalls the registered version when its manifest is available. This can restore a missing executable. **Uninstall** runs the registered per-user NSIS uninstaller without requesting app-data deletion. Neither operation deletes Studio's installer cache.
 - **Roll back** appears when the current and an older release are cached. Studio verifies both before removing the current application, installs the previous one and attempts to reinstall the original if setup fails. This restores application binaries, not databases. Back up projects first; newer project formats may not open in older versions.
 
-Save your work and close the editor before setup. Studio rejects running editor processes, serializes management operations across instances and checks registration and executable presence after setup. Use **Windows Settings → Apps → Installed apps** for MSI, machine-wide or unrecognized installs. Studio does not update itself in this version.
+Save your work and close the editor before setup. Studio rejects running editor processes, serializes management operations across instances and checks registration and executable presence after setup. Use **Windows Settings → Apps → Installed apps** for MSI, machine-wide or unrecognized installs.
 
-### Publishing a Film or Sound update
+### Publishing a Studio or editor update
 
 Studio validates ECDSA P-256 manifests with the public key in `src-tauri/releases/publisher.bin`. This is separate from Windows Authenticode. The private key is in the signing user's Windows CNG key store as `OpenSchooler.Veenara.Release.v1`, outside Git. Retain access to that Windows profile; losing it requires distributing a Studio build with a new public key. `-Initialize` is only for the original provisioning.
 
 For each new stable `vX.Y.Z` release, sign the final Windows x64 NSIS asset and attach **both** the EXE and its adjacent `.exe.json` to the same GitHub release before publishing. Example from the Studio checkout:
 
 ```powershell
-$exe = 'C:\releases\Veenara-Film-0.97.0-Windows-x64.exe'
+$exe = 'C:\releases\Veenara-Studio-1.10.1-Windows-x64.exe'
 .\scripts\sign-release.ps1 -Installer $exe -Output "$exe.json"
 ```
 

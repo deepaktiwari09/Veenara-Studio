@@ -1,11 +1,11 @@
-# Veenara 1.10.0 · Windows x64
+# Veenara 1.10.1 · Windows x64
 
 The instruments of imagination. Create freely. Work locally. Own your creations.
 
 ## Start here · Windows x64
 
-1. Extract the entire kit to a local drive. Keep the six `.exe.json` manifests beside the editor installers. The Microsoft Edge WebView2 Runtime must already be available for a disconnected installation.
-2. Run `Veenara-Studio-1.10.0-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing.
+1. Extract the entire kit to a local drive. Keep the `.exe.json` manifests beside the installers. The Microsoft Edge WebView2 Runtime must already be available for a disconnected installation.
+2. Run `Veenara-Studio-1.10.1-Windows-x64.exe`. Open **Applications → Offline setup → Import offline kit**. Select the extracted folder. Studio checks publisher signatures and file hashes. The manifests are separate from Windows code signing. For manual checks only, turn off **Automatically download Studio updates** in Settings.
 3. Save work and close the editors. Choose **Install** or **Update** marked **Offline** for Film 0.98.0, Sound 0.16.1, Worlds 1.0.0, Forge 0.1.0, Canvas 1.6.0 and Motion 0.7.0, one at a time. Skip current installations.
 4. Choose **Offline setup → Check offline setup**. A verified installer alone does not mean the editor has been installed.
 
